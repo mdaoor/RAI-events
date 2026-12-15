@@ -216,7 +216,7 @@ on_fail:
 
 Expressions use the safe expression language the RAI server already uses for scan pass rules (comparisons,
 `and`/`or`/`not`, dotted paths, no function calls), extended with `exists`, `count`, `max`, `min`, `avg` over a time
-window. Open question 9 asks whether to also accept CEL.
+window. CEL is not used for now (decided Dec 16); it can be added later if a real control cannot be written.
 
 ### 4.5 Verdicts
 

@@ -1,7 +1,7 @@
 # Open questions: options, pros, cons and recommendations
 
-Each question from the README, with the choices, what each one gets and costs, and the recommendation. Your answer
-goes in the **Decision** line. Nothing is built until all ten have one.
+Each question from the README, with the choices, what each one gets and costs, and the recommendation. All ten were
+decided by Mahmoud on Dec 16, 2026: question 1 on its own, questions 2 to 10 by agreeing with every recommendation.
 
 ## 1. Class granularity
 
@@ -30,7 +30,7 @@ security 3 years, operational 12 months, inference samples 6 months (logs of hig
 Pros: covers the AI Act periods; short inference retention keeps personal data low. Cons: 10 years of governance
 evidence needs storage planning; legal must confirm local periods (Egypt, Saudi Arabia, UAE).
 
-Recommendation: A, with these retention defaults set as config. **Decision:**
+Recommendation: A, with these retention defaults set as config. **Decision: the recommendation (Mahmoud, Dec 16).**
 
 ## 3. Custom event types
 
@@ -41,7 +41,7 @@ Recommendation: A, with these retention defaults set as config. **Decision:**
   Pros: one clean catalog. Cons: slow; teams send their events somewhere else.
 
 Recommendation: A, with two rules: custom types can never use `rai.*`, and a custom type proves a control only when
-a control rule names it. **Decision:**
+a control rule names it. **Decision: the recommendation (Mahmoud, Dec 16).**
 
 ## 4. Inference sampling
 
@@ -54,7 +54,7 @@ a control rule names it. **Decision:**
 High-risk systems keep their full automatic logs (AI Act Article 12) in their own log store, named in the handover
 (`logging.log_store`); events carry request ids and hashes that point to it.
 
-Recommendation: A, with a higher default rate set by risk tier (for example 5% for high risk). **Decision:**
+Recommendation: A, with a higher default rate set by risk tier (for example 5% for high risk). **Decision: the recommendation (Mahmoud, Dec 16).**
 
 ## 5. Schema formats
 
@@ -63,7 +63,7 @@ Recommendation: A, with a higher default rate set by risk tier (for example 5% f
 - **B. JSON Schema plus Avro or Protobuf on Kafka.** Pros: smaller, faster messages; Kafka tools understand Avro.
   Cons: two formats to keep in step; needs a second registry (Confluent, Karapace or Apicurio).
 
-Recommendation: A now. Add generated Avro later only if Kafka volume needs it. **Decision:**
+Recommendation: A now. Add generated Avro later only if Kafka volume needs it. **Decision: the recommendation (Mahmoud, Dec 16).**
 
 ## 6. Where the schema registry and gateway run
 
@@ -74,7 +74,7 @@ Recommendation: A now. Add generated Avro later only if Kafka volume needs it. *
   traffic spike on the gateway slows approvals; the server grows heavier.
 - **C. Both (embedded for small installs, separate for large).** Pros: flexible. Cons: two ways to test and support.
 
-Recommendation: A. **Decision:**
+Recommendation: A. **Decision: the recommendation (Mahmoud, Dec 16).**
 
 ## 7. Organisation records in the RAI server
 
@@ -84,7 +84,7 @@ Quality management system, AI literacy, approval rules and feedback records, add
   literacy) with events. Cons: more server scope; each record needs an owner in the organisation, not a project team.
 - **B. Leave them to other tools.** Pros: smaller server. Cons: those 11 subcategories have no evidence in the chain.
 
-Recommendation: A. **Decision:**
+Recommendation: A. **Decision: the recommendation (Mahmoud, Dec 16).**
 
 ## 8. Handover 3.11
 
@@ -96,7 +96,7 @@ The 10 per-system items in coverage.md section 3 (MAP 1.2, 1.6, 4.2, 5.2, MEASUR
 - **B. Add them as required for all.** Pros: full coverage everywhere. Cons: more work for every low-risk project.
 - **C. Leave them out.** Pros: no form change. Cons: 10 subcategories stay without evidence.
 
-Recommendation: A. **Decision:**
+Recommendation: A. **Decision: the recommendation (Mahmoud, Dec 16).**
 
 ## 9. Rule language
 
@@ -105,7 +105,7 @@ Recommendation: A. **Decision:**
 - **B. Also CEL.** Pros: a standard (used by Kubernetes and Envoy), richer expressions. Cons: two languages to teach
   and test; Python CEL libraries are less mature than Go's.
 
-Recommendation: A now, CEL later only if a real control cannot be written. **Decision:**
+Recommendation: A now, CEL later only if a real control cannot be written. **Decision: the recommendation (Mahmoud, Dec 16).**
 
 ## 10. Extra integrity
 
@@ -115,4 +115,4 @@ Recommendation: A now, CEL later only if a real control cannot be written. **Dec
 - **B. Add RFC 3161 timestamps and signatures now.** Pros: proof an outside party can check; stronger for audits.
   Cons: depends on a timestamp authority (outside service, maybe paid); key management for signatures.
 
-Recommendation: A, and add the timestamps in a later phase or when an auditor asks. **Decision:**
+Recommendation: A, and add the timestamps in a later phase or when an auditor asks. **Decision: the recommendation (Mahmoud, Dec 16).**

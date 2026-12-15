@@ -16,7 +16,7 @@ flowchart LR
   GW[Ingest gateway\nHTTP, auth, validation]
   BUS[(Backend\nKafka or Valkey\nor any plug-in)]
   REC[Evidence recorder\nconsumer group]
-  S3[(Evidence bucket\nMinIO or SeaweedFS\nObject Lock)]
+  S3[(Evidence bucket\nSeaweedFS or MinIO\nObject Lock)]
   CTRL[Control evaluator\nexpected vs observed]
   REG[RAI server\nsystems, risks, controls,\nevidence rows, audit chain]
   SR[Schema registry\nand admin page]
@@ -226,7 +226,7 @@ def train(X, y): ...
 @rai.evaluation(target="credit-gbm:3.5.0", slices=["age_band", "region"])   # rai.evaluation.completed with fairness[]
 def evaluate(model, test): ...
 
-@rai.inference(sample=0.01, summary_every="5m")     # sampled rai.inference.served + window summaries
+@rai.inference(summary_every="5m")     # sampled rai.inference.served + window summaries; rate from the risk tier (1% default, 5% high risk)
 def predict(features): ...
 
 @rai.tool(name="refund", writes=True)               # rai.tool.invoked, never the arguments' content
@@ -303,11 +303,12 @@ rai-evidence/                                         # bucket with Object Lock 
 - **Hash chain per partition**: each manifest carries the sha256 of the previous one, so a removed or altered segment
   breaks the chain. A Merkle root per segment proves one event without the whole segment.
 - **Daily anchor** of all chain heads, written as a row in the RAI server's hash-chained audit log. Optional RFC 3161
-  timestamp (open question 10).
+  timestamp (decided: later, or when an auditor asks).
 - **Verify**: `rai-events verify --from 2026-12-01 --to 2026-12-11 [--system <id>]`.
 - **Immutability**: the recorder refuses a bucket without Object Lock (the RAI server's existing probe); its
   credentials allow put, get and list only.
-- **MinIO or SeaweedFS** through the S3 API, same code; the start-up probe proves Object Lock on the version you run.
+- **SeaweedFS by default, MinIO also supported**, through the S3 API with the same code; the start-up probe proves
+  Object Lock on the version you run. Object Lock is switched on when the bucket is created.
 
 | Evidence class | Default retention | Lock mode | Reason |
 |---|---|---|---|
