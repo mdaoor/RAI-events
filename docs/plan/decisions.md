@@ -1,4 +1,4 @@
-# Open questions: options, pros, cons and recommendations
+# Design questions: options, pros, cons and decisions
 
 Each question from the README, with the choices, what each one gets and costs, and the recommendation. All ten were
 decided by Mahmoud on Dec 16, 2026: question 1 on its own, questions 2 to 10 by agreeing with every recommendation.

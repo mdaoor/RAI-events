@@ -76,7 +76,7 @@ Each phase is one pull request with tests. Nothing is merged, tagged or released
 | 3 | Backend interface, Kafka and Valkey, plug-in loading, backend contract suite | The same suite passes on both; order per system kept; a crash before ack redelivers |
 | 4 | SDK: decorators, `observe` and `guard`, Jupyter magics, HTTP SDK with spool | A notebook and a FastAPI demo emit their whole journey |
 | 5 | Evidence recorder, manifests, chains, anchors, `verify` | Kill mid-segment and restart: no loss, no duplicate, chain verifies, on SeaweedFS and MinIO |
-| 6 | Governance in the RAI server: G0, ownership and delegation, conditions, approval rules | G0 blocks on a risk without an owner; approvals store the rules version |
+| 6 | Governance in the RAI server: G0, ownership and delegation, conditions, approval rules, organisation records (QMS, AI literacy, feedback); ai-handover 3.11 with the 10 per-system items, in its own repository | G0 blocks on a risk without an owner; approvals store the rules version |
 | 7 | Control rules and the evaluator, verdict events, coverage test in CI | A fairness gap over the declared limit fails the control and blocks G2 |
 | 8 | Schema registry and admin page, gateway with producer tokens, xRegistry import and export | A breaking edit is refused; a token cannot emit for another system |
 | 9 | Integrations (ai-handover CI, MLflow, LangGraph, OPA, FastAPI, Airflow) and two end-to-end demos | Every handover section has at least one linked evidence item in the demos |
