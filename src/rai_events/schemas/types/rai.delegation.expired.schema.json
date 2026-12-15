@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.delegation.expired:1.0.0",
+  "title": "rai.delegation.expired data",
+  "type": "object",
+  "required": [
+    "delegation_id"
+  ],
+  "properties": {
+    "delegation_id": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

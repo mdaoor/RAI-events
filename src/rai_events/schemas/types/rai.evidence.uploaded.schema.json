@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.evidence.uploaded:1.0.0",
+  "title": "rai.evidence.uploaded data",
+  "type": "object",
+  "required": [
+    "evidence_id",
+    "human_id",
+    "type",
+    "sha256",
+    "size"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string"
+    },
+    "human_id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "sha256": {
+      "type": "string"
+    },
+    "size": {
+      "type": "integer"
+    },
+    "system_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "media_type": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "E",
+  "x-origin": "lightweight-RAI-server docs/events (as the server emits it today)"
+}

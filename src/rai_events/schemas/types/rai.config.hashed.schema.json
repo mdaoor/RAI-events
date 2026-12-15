@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.config.hashed:1.0.0",
+  "title": "rai.config.hashed data",
+  "type": "object",
+  "required": [
+    "config"
+  ],
+  "properties": {
+    "config": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/ConfigRef"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "training",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.evaluation.accepted:1.0.0",
+  "title": "rai.evaluation.accepted data",
+  "type": "object",
+  "required": [
+    "eval_id",
+    "decision",
+    "approved_by",
+    "evidence_type",
+    "evidence",
+    "conditions"
+  ],
+  "properties": {
+    "eval_id": {},
+    "decision": {},
+    "approved_by": {},
+    "evidence_type": {},
+    "evidence": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/EvidenceRef"
+    },
+    "conditions": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "evaluation",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

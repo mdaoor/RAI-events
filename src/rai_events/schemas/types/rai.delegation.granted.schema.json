@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.delegation.granted:1.0.0",
+  "title": "rai.delegation.granted data",
+  "type": "object",
+  "required": [
+    "from_person",
+    "to_person",
+    "scope",
+    "valid_from",
+    "valid_to"
+  ],
+  "properties": {
+    "from_person": {},
+    "to_person": {},
+    "scope": {},
+    "valid_from": {},
+    "valid_to": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

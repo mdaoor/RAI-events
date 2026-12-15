@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.condition.set:1.0.0",
+  "title": "rai.condition.set data",
+  "type": "object",
+  "required": [
+    "condition_id",
+    "approval_id",
+    "owner",
+    "due",
+    "text_sha256"
+  ],
+  "properties": {
+    "condition_id": {},
+    "approval_id": {},
+    "owner": {},
+    "due": {},
+    "text_sha256": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/Sha256"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

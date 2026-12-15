@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.control.rule_changed:1.0.0",
+  "title": "rai.control.rule_changed data",
+  "type": "object",
+  "required": [
+    "control_id",
+    "rule_version",
+    "sha256",
+    "changed_by",
+    "approval_id"
+  ],
+  "properties": {
+    "control_id": {},
+    "rule_version": {},
+    "sha256": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/Sha256"
+    },
+    "changed_by": {},
+    "approval_id": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

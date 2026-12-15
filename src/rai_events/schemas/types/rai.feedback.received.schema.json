@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.feedback.received:1.0.0",
+  "title": "rai.feedback.received data",
+  "type": "object",
+  "required": [
+    "channel",
+    "category",
+    "routed_to"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "channel": {},
+    "category": {},
+    "routed_to": {
+      "description": "no personal data in the event"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "operational",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

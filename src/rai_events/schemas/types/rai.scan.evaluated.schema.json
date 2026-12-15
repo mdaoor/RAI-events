@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.scan.evaluated:1.0.0",
+  "title": "rai.scan.evaluated data",
+  "type": "object",
+  "required": [
+    "scan",
+    "run_id",
+    "system_id",
+    "verdict"
+  ],
+  "properties": {
+    "scan": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "system_id": {
+      "type": "string"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "warn",
+        "error"
+      ]
+    },
+    "adapter_verdict": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "E",
+  "x-origin": "lightweight-RAI-server docs/events (as the server emits it today)"
+}

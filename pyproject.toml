@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rai-events"
+version = "0.1.0"
+description = "CloudEvents for the whole AI lifecycle, recorded as Responsible AI evidence"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+rai-events = "rai_events.cli:main"
+
+[project.entry-points."rai_events.backends"]
+memory = "rai_events.backends.memory:MemoryBackend"
+file = "rai_events.backends.file:FileBackend"
+http = "rai_events.backends.http:HttpBackend"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rai_events = ["schemas/*.json", "schemas/types/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

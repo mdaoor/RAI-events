@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.inference.window_summary:1.0.0",
+  "title": "rai.inference.window_summary data",
+  "type": "object",
+  "required": [
+    "window_start",
+    "window_end",
+    "requests",
+    "errors",
+    "latency_p50_ms",
+    "latency_p95_ms",
+    "outcome_distribution",
+    "tokens_in",
+    "tokens_out",
+    "cost",
+    "guardrail_hits"
+  ],
+  "properties": {
+    "window_start": {},
+    "window_end": {},
+    "requests": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "errors": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "latency_p50_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "latency_p95_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "outcome_distribution": {},
+    "tokens_in": {
+      "type": "number",
+      "minimum": 0
+    },
+    "tokens_out": {
+      "type": "number",
+      "minimum": 0
+    },
+    "cost": {},
+    "guardrail_hits": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "inference",
+  "x-evidenceclass": "operational",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

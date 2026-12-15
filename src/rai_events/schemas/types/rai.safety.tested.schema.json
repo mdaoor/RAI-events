@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.safety.tested:1.0.0",
+  "title": "rai.safety.tested data",
+  "type": "object",
+  "required": [
+    "scenarios",
+    "failures",
+    "fail_safe_behaviour",
+    "report"
+  ],
+  "properties": {
+    "scenarios": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "failures": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fail_safe_behaviour": {},
+    "report": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/EvidenceRef"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "evaluation",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

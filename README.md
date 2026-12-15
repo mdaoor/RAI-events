@@ -3,8 +3,40 @@
 Universal responsible AI (RAI) events: every step of an AI system's life, from the first idea to retirement, recorded
 as a standard CloudEvents event and kept as tamper-evident evidence.
 
-**Status: plan for review, all ten design questions decided. No code yet.** Code starts once the plan is approved,
-one pull request per phase.
+**Status: plan approved; phase 1 (envelope, schemas, validator, file, memory and HTTP backends, SDK, CLI) in
+review.** One pull request per phase.
+
+## Try phase 1
+
+Python 3.10 or newer, no dependencies.
+
+```bash
+pip install .
+export RAI_EVENTS_BACKEND=file RAI_EVENTS_SOURCE=/ci/credit-scoring RAI_EVENTS_SYSTEM_ID=3d4505eb-4bd6-44d3-9163-a729ff37f597
+rai-events emit --type rai.killswitch.tested --env prod \
+  --data '{"environment": "prod", "result": "stopped", "time_to_stop_s": 42, "witnesses": ["emp-10442"]}'
+cat .rai-events/events/release.ndjson        # the event, as the file backend stored it
+rai-events types --stage inference           # every type, its stage and evidence class
+rai-events validate events.ndjson --complete # check events from anywhere
+```
+
+```python
+from rai_events import RaiEvents
+from rai_events.blocks import Metric, ModelRef
+
+with RaiEvents.from_env() as rai:            # returns at once; sending runs on a background thread
+    rai.emit("rai.training.completed", {"run_id": "r-812", "model": ModelRef("credit-gbm", "3.5.0"),
+                                        "metrics": [Metric("auc", 0.823, threshold=0.8, direction="higher")],
+                                        "duration_s": 1260, "compute": {"accelerator_hours": 0}})
+```
+
+A bad event raises `EventError` in `emit`. When the sink is down, governance events go to a local spool
+(`.rai-events/spool`) and are sent once it answers again; inference samples are dropped and counted. The 234 type
+schemas in `src/rai_events/schemas/types` are generated from docs/plan/events.md by `tools/gen_schemas.py`; edit the
+plan, run the tool, and CI checks they agree. Settings: `RAI_EVENTS_BACKEND` (memory, file, http),
+`RAI_EVENTS_FILE_PATH`, `RAI_EVENTS_HTTP_URL`, `RAI_EVENTS_HTTP_TOKEN`, `RAI_EVENTS_SOURCE`, `RAI_EVENTS_ENV`,
+`RAI_EVENTS_SYSTEM_ID`, `RAI_EVENTS_RELEASE`, `RAI_EVENTS_SPOOL_DIR`, `RAI_EVENTS_GOVERNANCE_POLICY` (spool, block,
+raise).
 
 ## What it will do
 

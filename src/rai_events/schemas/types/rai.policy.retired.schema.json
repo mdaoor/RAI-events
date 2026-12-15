@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.policy.retired:1.0.0",
+  "title": "rai.policy.retired data",
+  "type": "object",
+  "required": [
+    "policy_id",
+    "human_id"
+  ],
+  "properties": {
+    "policy_id": {
+      "type": "string"
+    },
+    "human_id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "E",
+  "x-origin": "lightweight-RAI-server docs/events (as the server emits it today)"
+}

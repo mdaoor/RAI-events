@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rai-registry/schemas/events/rai.gate.changed.schema.json",
+  "title": "rai.gate.changed data (outbound)",
+  "type": "object",
+  "required": [
+    "system_id",
+    "gate",
+    "complete"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string"
+    },
+    "gate": {
+      "type": "string"
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "previous": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

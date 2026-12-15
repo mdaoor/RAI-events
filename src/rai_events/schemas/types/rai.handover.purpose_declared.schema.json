@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.handover.purpose_declared:1.0.0",
+  "title": "rai.handover.purpose_declared data",
+  "type": "object",
+  "required": [
+    "system_id",
+    "handover_version",
+    "design_version",
+    "record_sha256",
+    "section_sha256",
+    "changed",
+    "author",
+    "gate",
+    "section"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "handover_version": {},
+    "design_version": {},
+    "record_sha256": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/Sha256"
+    },
+    "section_sha256": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/Sha256"
+    },
+    "changed": {
+      "type": "array",
+      "items": {
+        "description": "input paths"
+      }
+    },
+    "author": {},
+    "gate": {
+      "type": "string",
+      "pattern": "^G[0-3]$"
+    },
+    "section": {
+      "description": "the typed section"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "handover",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 3.1"
+}

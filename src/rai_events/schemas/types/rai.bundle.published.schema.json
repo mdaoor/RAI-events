@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.bundle.published:1.0.0",
+  "title": "rai.bundle.published data",
+  "type": "object",
+  "required": [
+    "environment",
+    "revision",
+    "etag"
+  ],
+  "properties": {
+    "environment": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "etag": {
+      "type": "string"
+    },
+    "system_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "E",
+  "x-origin": "lightweight-RAI-server docs/events (as the server emits it today)"
+}

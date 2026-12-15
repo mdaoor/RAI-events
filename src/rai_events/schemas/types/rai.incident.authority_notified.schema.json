@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.incident.authority_notified:1.0.0",
+  "title": "rai.incident.authority_notified data",
+  "type": "object",
+  "required": [
+    "incident_id",
+    "authority",
+    "kind",
+    "notified_on",
+    "reference"
+  ],
+  "properties": {
+    "incident_id": {},
+    "authority": {},
+    "kind": {
+      "enum": [
+        "general",
+        "widespread",
+        "death"
+      ]
+    },
+    "notified_on": {
+      "type": "string",
+      "anyOf": [
+        {
+          "format": "date"
+        },
+        {
+          "format": "date-time"
+        }
+      ]
+    },
+    "reference": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "incident",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.approval.recorded:1.0.0",
+  "title": "rai.approval.recorded data",
+  "type": "object",
+  "required": [
+    "approval_id",
+    "human_id",
+    "subject_type",
+    "subject",
+    "decision",
+    "on_behalf"
+  ],
+  "properties": {
+    "approval_id": {
+      "type": "string"
+    },
+    "human_id": {
+      "type": "string"
+    },
+    "subject_type": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string"
+    },
+    "on_behalf": {
+      "type": "boolean"
+    },
+    "system_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "E",
+  "x-origin": "lightweight-RAI-server docs/events (as the server emits it today)"
+}

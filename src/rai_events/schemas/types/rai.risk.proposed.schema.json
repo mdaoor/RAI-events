@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.risk.proposed:1.0.0",
+  "title": "rai.risk.proposed data",
+  "type": "object",
+  "required": [
+    "risk_id",
+    "source",
+    "source_ref"
+  ],
+  "properties": {
+    "risk_id": {},
+    "source": {
+      "description": "handover, scan, vendor, control failure"
+    },
+    "source_ref": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

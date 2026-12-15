@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.testset.documented:1.0.0",
+  "title": "rai.testset.documented data",
+  "type": "object",
+  "required": [
+    "dataset",
+    "purpose",
+    "tools",
+    "limitations"
+  ],
+  "properties": {
+    "dataset": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/DatasetRef"
+    },
+    "purpose": {},
+    "tools": {
+      "type": "array",
+      "items": {}
+    },
+    "limitations": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "evaluation",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

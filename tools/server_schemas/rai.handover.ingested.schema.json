@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rai-registry/schemas/events/rai.handover.ingested.schema.json",
+  "title": "rai.handover.ingested data (outbound)",
+  "type": "object",
+  "required": [
+    "system_id",
+    "handover_version",
+    "gates"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string"
+    },
+    "handover_version": {
+      "type": "integer"
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "git_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "git_commit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "release_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drift": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": true
+}

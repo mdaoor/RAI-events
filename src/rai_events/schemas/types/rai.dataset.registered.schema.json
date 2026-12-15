@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.dataset.registered:1.0.0",
+  "title": "rai.dataset.registered data",
+  "type": "object",
+  "required": [
+    "dataset",
+    "role",
+    "licence"
+  ],
+  "properties": {
+    "dataset": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/DatasetRef"
+    },
+    "role": {
+      "description": "training, validation, testing, inference, knowledge base, fine-tuning, evaluation"
+    },
+    "licence": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "data",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

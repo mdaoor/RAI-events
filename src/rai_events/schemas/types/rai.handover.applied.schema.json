@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.handover.applied:1.0.0",
+  "title": "rai.handover.applied data",
+  "type": "object",
+  "required": [
+    "system_id",
+    "source_system",
+    "sections",
+    "inputs_changed"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_system": {},
+    "sections": {
+      "type": "array",
+      "items": {}
+    },
+    "inputs_changed": {
+      "type": "array",
+      "items": {}
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "handover",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 3.3"
+}

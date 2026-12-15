@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.usecase.screened:1.0.0",
+  "title": "rai.usecase.screened data",
+  "type": "object",
+  "required": [
+    "system_id",
+    "risk_tier",
+    "prohibited_hits",
+    "annex_iii",
+    "role",
+    "screened_by",
+    "screened_on"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "risk_tier": {},
+    "prohibited_hits": {
+      "type": "array",
+      "items": {}
+    },
+    "annex_iii": {
+      "type": "array",
+      "items": {}
+    },
+    "role": {},
+    "screened_by": {},
+    "screened_on": {
+      "type": "string",
+      "anyOf": [
+        {
+          "format": "date"
+        },
+        {
+          "format": "date-time"
+        }
+      ]
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "usecase",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

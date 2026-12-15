@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.prompt.released:1.0.0",
+  "title": "rai.prompt.released data",
+  "type": "object",
+  "required": [
+    "prompt_id",
+    "version",
+    "sha256",
+    "location",
+    "owner"
+  ],
+  "properties": {
+    "prompt_id": {},
+    "version": {},
+    "sha256": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/Sha256"
+    },
+    "location": {},
+    "owner": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "training",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

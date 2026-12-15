@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.handover.upgraded:1.0.0",
+  "title": "rai.handover.upgraded data",
+  "type": "object",
+  "required": [
+    "system_id",
+    "from_design",
+    "to_design",
+    "fields_moved",
+    "fields_dropped"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "from_design": {},
+    "to_design": {},
+    "fields_moved": {
+      "type": "array",
+      "items": {}
+    },
+    "fields_dropped": {
+      "type": "array",
+      "items": {}
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "handover",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 3.3"
+}

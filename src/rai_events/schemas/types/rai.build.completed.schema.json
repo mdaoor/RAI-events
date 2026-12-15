@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.build.completed:1.0.0",
+  "title": "rai.build.completed data",
+  "type": "object",
+  "required": [
+    "code",
+    "image_digest",
+    "sbom",
+    "scan",
+    "signed"
+  ],
+  "properties": {
+    "code": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/CodeRef"
+    },
+    "image_digest": {},
+    "sbom": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/EvidenceRef"
+    },
+    "scan": {
+      "type": "object",
+      "description": "`critical`, `high`"
+    },
+    "signed": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "release",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

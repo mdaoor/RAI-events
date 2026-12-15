@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.handover.signed_off:1.0.0",
+  "title": "rai.handover.signed_off data",
+  "type": "object",
+  "required": [
+    "system_id",
+    "gate",
+    "role",
+    "decision",
+    "approval_id",
+    "statement_sha256"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gate": {
+      "type": "string",
+      "pattern": "^G[0-3]$"
+    },
+    "role": {},
+    "decision": {},
+    "approval_id": {},
+    "statement_sha256": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/Sha256"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "handover",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 3.3"
+}

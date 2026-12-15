@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.killswitch.tested:1.0.0",
+  "title": "rai.killswitch.tested data",
+  "type": "object",
+  "required": [
+    "environment",
+    "result",
+    "time_to_stop_s",
+    "witnesses"
+  ],
+  "properties": {
+    "environment": {},
+    "result": {},
+    "time_to_stop_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "witnesses": {
+      "type": "array",
+      "items": {}
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "release",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

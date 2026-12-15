@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rai-registry/schemas/events/rai.risk.changed.schema.json",
+  "title": "rai.risk.changed data (outbound)",
+  "type": "object",
+  "required": [
+    "risk_id",
+    "human_id",
+    "status"
+  ],
+  "properties": {
+    "risk_id": {
+      "type": "string"
+    },
+    "human_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "system_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "residual_level": {
+      "type": "string"
+    },
+    "tolerance": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

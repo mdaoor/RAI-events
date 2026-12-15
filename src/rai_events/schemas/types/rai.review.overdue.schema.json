@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.review.overdue:1.0.0",
+  "title": "rai.review.overdue data",
+  "type": "object",
+  "required": [
+    "review_id",
+    "plan_id",
+    "kind",
+    "due"
+  ],
+  "properties": {
+    "review_id": {
+      "type": "string"
+    },
+    "plan_id": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "due": {
+      "type": "string"
+    },
+    "subject_type": {
+      "type": "string"
+    },
+    "subject_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "system_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "outcome": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "E",
+  "x-origin": "lightweight-RAI-server docs/events (as the server emits it today)"
+}

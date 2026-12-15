@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.gate.checked:1.0.0",
+  "title": "rai.gate.checked data",
+  "type": "object",
+  "required": [
+    "system_id",
+    "gate",
+    "passed",
+    "missing",
+    "validator_version",
+    "ci_run_url"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gate": {
+      "type": "string",
+      "pattern": "^G[0-3]$"
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "missing": {
+      "type": "array",
+      "items": {
+        "description": "input paths"
+      }
+    },
+    "validator_version": {},
+    "ci_run_url": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

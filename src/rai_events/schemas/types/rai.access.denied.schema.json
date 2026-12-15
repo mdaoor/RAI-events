@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.access.denied:1.0.0",
+  "title": "rai.access.denied data",
+  "type": "object",
+  "required": [
+    "action",
+    "object",
+    "actor",
+    "rule"
+  ],
+  "properties": {
+    "action": {},
+    "object": {},
+    "actor": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/Actor"
+    },
+    "rule": {
+      "description": "permission or separation of duties"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "security",
+  "x-evidenceclass": "security",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

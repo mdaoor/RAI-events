@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.condition.overdue:1.0.0",
+  "title": "rai.condition.overdue data",
+  "type": "object",
+  "required": [
+    "condition_id",
+    "owner",
+    "due"
+  ],
+  "properties": {
+    "condition_id": {},
+    "owner": {},
+    "due": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

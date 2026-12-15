@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.gate.changed:1.0.0",
+  "title": "rai.gate.changed data",
+  "type": "object",
+  "required": [
+    "system_id",
+    "gate",
+    "complete"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string"
+    },
+    "gate": {
+      "type": "string"
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "previous": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "E",
+  "x-origin": "lightweight-RAI-server docs/events (as the server emits it today)"
+}

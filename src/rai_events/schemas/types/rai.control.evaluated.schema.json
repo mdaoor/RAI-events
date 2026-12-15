@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.control.evaluated:1.0.0",
+  "title": "rai.control.evaluated data",
+  "type": "object",
+  "required": [
+    "control_id",
+    "rule_version",
+    "system_id",
+    "verdict",
+    "expected",
+    "observed",
+    "evidence",
+    "evaluated_at"
+  ],
+  "properties": {
+    "control_id": {},
+    "rule_version": {},
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verdict": {},
+    "expected": {},
+    "observed": {},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "description": "event id, sha256"
+      }
+    },
+    "evaluated_at": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

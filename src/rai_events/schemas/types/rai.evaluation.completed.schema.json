@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.evaluation.completed:1.0.0",
+  "title": "rai.evaluation.completed data",
+  "type": "object",
+  "required": [
+    "eval_id",
+    "target",
+    "datasets",
+    "metrics",
+    "fairness",
+    "passed",
+    "independence",
+    "report"
+  ],
+  "properties": {
+    "eval_id": {},
+    "target": {
+      "anyOf": [
+        {
+          "$ref": "rai:schema:blocks:1.0.0#/$defs/ModelRef"
+        },
+        {
+          "$ref": "rai:schema:blocks:1.0.0#/$defs/ConfigRef"
+        }
+      ]
+    },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "$ref": "rai:schema:blocks:1.0.0#/$defs/DatasetRef"
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "$ref": "rai:schema:blocks:1.0.0#/$defs/Metric"
+      }
+    },
+    "fairness": {
+      "type": "array",
+      "items": {
+        "$ref": "rai:schema:blocks:1.0.0#/$defs/GroupMetric"
+      }
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "independence": {},
+    "report": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/EvidenceRef"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "evaluation",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

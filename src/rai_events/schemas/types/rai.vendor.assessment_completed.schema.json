@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.vendor.assessment_completed:1.0.0",
+  "title": "rai.vendor.assessment_completed data",
+  "type": "object",
+  "additionalProperties": true,
+  "x-note": "Fields follow the server's audit record; typed when the outbox moves to rai-events",
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 4"
+}

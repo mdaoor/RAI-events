@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.evaluation.started:1.0.0",
+  "title": "rai.evaluation.started data",
+  "type": "object",
+  "required": [
+    "eval_id",
+    "target",
+    "suite"
+  ],
+  "properties": {
+    "eval_id": {},
+    "target": {
+      "anyOf": [
+        {
+          "$ref": "rai:schema:blocks:1.0.0#/$defs/ModelRef"
+        },
+        {
+          "$ref": "rai:schema:blocks:1.0.0#/$defs/ConfigRef"
+        }
+      ]
+    },
+    "suite": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "evaluation",
+  "x-evidenceclass": "operational",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

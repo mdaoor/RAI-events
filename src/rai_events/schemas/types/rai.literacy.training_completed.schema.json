@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.literacy.training_completed:1.0.0",
+  "title": "rai.literacy.training_completed data",
+  "type": "object",
+  "required": [
+    "course",
+    "completed_on",
+    "system_ids"
+  ],
+  "properties": {
+    "team": {},
+    "person": {},
+    "course": {},
+    "completed_on": {
+      "type": "string",
+      "anyOf": [
+        {
+          "format": "date"
+        },
+        {
+          "format": "date-time"
+        }
+      ]
+    },
+    "system_ids": {
+      "type": "array",
+      "items": {}
+    }
+  },
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "required": [
+            "team"
+          ]
+        },
+        {
+          "required": [
+            "person"
+          ]
+        }
+      ]
+    }
+  ],
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

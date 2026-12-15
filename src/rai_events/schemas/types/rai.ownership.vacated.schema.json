@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.ownership.vacated:1.0.0",
+  "title": "rai.ownership.vacated data",
+  "type": "object",
+  "required": [
+    "object",
+    "person",
+    "cause"
+  ],
+  "properties": {
+    "object": {},
+    "person": {},
+    "cause": {
+      "description": "left, deactivated, role removed"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

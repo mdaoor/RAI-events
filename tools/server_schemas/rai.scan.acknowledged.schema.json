@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rai-registry/schemas/events/rai.scan.acknowledged.schema.json",
+  "title": "rai.scan.acknowledged data (inbound)",
+  "type": "object",
+  "required": [
+    "scan",
+    "run_id"
+  ],
+  "properties": {
+    "scan": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

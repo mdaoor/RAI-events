@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.approval_rules.approved:1.0.0",
+  "title": "rai.approval_rules.approved data",
+  "type": "object",
+  "required": [
+    "version",
+    "sha256",
+    "approval_id",
+    "effective_from"
+  ],
+  "properties": {
+    "version": {},
+    "sha256": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/Sha256"
+    },
+    "approval_id": {},
+    "effective_from": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

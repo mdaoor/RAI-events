@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.risk.accepted:1.0.0",
+  "title": "rai.risk.accepted data",
+  "type": "object",
+  "required": [
+    "risk_id",
+    "approval_id",
+    "accepted_by",
+    "residual",
+    "tolerance",
+    "expires"
+  ],
+  "properties": {
+    "risk_id": {},
+    "approval_id": {},
+    "accepted_by": {},
+    "residual": {},
+    "tolerance": {},
+    "expires": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.alert.fired:1.0.0",
+  "title": "rai.alert.fired data",
+  "type": "object",
+  "required": [
+    "alert",
+    "severity",
+    "routed_to",
+    "acknowledged_by"
+  ],
+  "properties": {
+    "alert": {},
+    "severity": {},
+    "routed_to": {},
+    "acknowledged_by": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "monitoring",
+  "x-evidenceclass": "operational",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

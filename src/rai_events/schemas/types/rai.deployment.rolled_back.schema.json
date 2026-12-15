@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.deployment.rolled_back:1.0.0",
+  "title": "rai.deployment.rolled_back data",
+  "type": "object",
+  "required": [
+    "from_release",
+    "to_release",
+    "reason",
+    "actor"
+  ],
+  "properties": {
+    "from_release": {},
+    "to_release": {},
+    "reason": {},
+    "actor": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/Actor"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "release",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

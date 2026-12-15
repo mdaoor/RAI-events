@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.registration.recorded:1.0.0",
+  "title": "rai.registration.recorded data",
+  "type": "object",
+  "required": [
+    "system_id",
+    "database",
+    "registration_number"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "database": {
+      "description": "EU database"
+    },
+    "registration_number": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

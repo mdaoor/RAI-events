@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.training.started:1.0.0",
+  "title": "rai.training.started data",
+  "type": "object",
+  "required": [
+    "run_id",
+    "code",
+    "datasets",
+    "params_sha256"
+  ],
+  "properties": {
+    "run_id": {},
+    "code": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/CodeRef"
+    },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "$ref": "rai:schema:blocks:1.0.0#/$defs/DatasetRef"
+      }
+    },
+    "params_sha256": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/Sha256"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "training",
+  "x-evidenceclass": "operational",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

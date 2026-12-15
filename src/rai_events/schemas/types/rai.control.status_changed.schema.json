@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.control.status_changed:1.0.0",
+  "title": "rai.control.status_changed data",
+  "type": "object",
+  "required": [
+    "control_id",
+    "system_id",
+    "from",
+    "to"
+  ],
+  "properties": {
+    "control_id": {},
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "from": {},
+    "to": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

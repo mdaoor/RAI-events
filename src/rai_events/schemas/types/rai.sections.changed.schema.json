@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.sections.changed:1.0.0",
+  "title": "rai.sections.changed data",
+  "type": "object",
+  "required": [
+    "system_id",
+    "registry_version"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string"
+    },
+    "registry_version": {
+      "type": "integer"
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "handover",
+  "x-evidenceclass": "governance",
+  "x-status": "E",
+  "x-origin": "lightweight-RAI-server docs/events (as the server emits it today)"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.retirement.started:1.0.0",
+  "title": "rai.retirement.started data",
+  "type": "object",
+  "required": [
+    "plan",
+    "last_day"
+  ],
+  "properties": {
+    "plan": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/EvidenceRef"
+    },
+    "last_day": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "retirement",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}
