@@ -35,6 +35,7 @@ as a standard CloudEvents event and kept as tamper-evident evidence.
 | [docs/plan/architecture.md](docs/plan/architecture.md) | Repository layout, backends, the handover object model, SDKs and decorators, gateway, recorder, schema admin, security, packaging |
 | [docs/plan/coverage.md](docs/plan/coverage.md) | All 72 NIST AI RMF subcategories and every EU AI Act obligation, what the form covers today and what proves each one |
 | [docs/plan/handover-inputs.md](docs/plan/handover-inputs.md) | Every handover input as a class attribute, with its type, required rule and cover codes |
+| [docs/plan/decisions.md](docs/plan/decisions.md) | The open questions with options, pros, cons and recommendations |
 | [docs/plan/event-examples.md](docs/plan/event-examples.md) | Example payloads, one per stage, for a credit-scoring model and a customer-care agent |
 
 Generated from ai-handover design 3.10.0 (`mdaoor/lightweight-RAI-server`, field cover lists in pull request 8).
@@ -46,6 +47,7 @@ Generated from ai-handover design 3.10.0 (`mdaoor/lightweight-RAI-server`, field
 - An HTTP SDK beside the in-process one, and decorators for notebooks and live systems.
 - Full RAI governance, not only data science: risk-based approval, an owner for every risk, every handover and RAI
   server event translated.
+- One class per handover section and table row, each input a typed attribute (open question 1, decided Dec 16).
 - Coverage of the EU AI Act and the NIST AI RMF; the high-risk gaps went into ai-handover 3.9.0 and the cover lists
   into 3.10.0.
 
@@ -68,8 +70,10 @@ Each phase is one pull request with tests. Nothing is merged, tagged or released
 
 ## Open questions
 
-1. **Class granularity.** One class per section and per table row, each input a typed attribute (recommended), or a
-   class for every input?
+Options, pros, cons and recommendations for each are in [docs/plan/decisions.md](docs/plan/decisions.md).
+
+
+1. ~~**Class granularity.**~~ Decided: one class per section and per table row.
 2. **Object store.** MinIO or SeaweedFS as the default, and are the retention defaults right (governance 10 years,
    security 3 years, operational 12 months, inference samples 6 months)?
 3. **Custom event types.** Allow a company prefix (for example `acme.billing.reconciled`) beside `rai.*`?
