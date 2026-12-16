@@ -26,6 +26,8 @@ jobs:
         run: python tools/gen_schemas.py --check
       - name: Handover classes match their design
         run: rai-events codegen handover --design src/rai_events/handover/v3_10/design.json --out src/rai_events/handover/v3_10 --check
+      - name: Control rules read event fields and handover inputs that exist
+        run: rai-events controls check
       - name: Tests against the installed package
         run: |
           mv src src.off

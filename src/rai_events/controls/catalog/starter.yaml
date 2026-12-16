@@ -1,0 +1,126 @@
+# Starter control rules (governance-model.md 4.7). Organisation-level templates: each applies to the systems its
+# `applies` covers. The RAI server ships the same set as its first rule version; governance changes them there.
+# Every event field and handover input named here is checked in CI (tests/test_controls_coverage.py).
+rules:
+  - id: CTRL-FAIR-001
+    title: Fairness gap within the declared limit
+    owner: role:ds_owner
+    kind: event
+    applies:
+      form: [ml, genai]
+      risk_tier: [limited, high, unknown]
+      stage: evaluation
+    mitigates: [category:fairness]
+    refs:
+      eu_ai_act: ["Art. 10(2)(f)", "Art. 15"]
+      nist_ai_rmf: ["MEASURE 2.11"]
+      iso_42001: ["A.7.4"]
+    expected: handover:evaluation.fairness[*].threshold
+    observed: event:rai.evaluation.completed.data.fairness[*].value
+    match_by: group
+    rule: observed <= expected
+    evidence:
+      events: [rai.evaluation.completed]
+      max_age: P90D
+      files: [report]
+    on_fail:
+      severity: high
+      block_gate: G2
+      open_risk: true
+
+  - id: CTRL-PERF-001
+    title: Evaluation metrics meet the thresholds in the handover
+    owner: role:ds_owner
+    kind: event
+    applies:
+      form: [ml, genai]
+      stage: evaluation
+    mitigates: [category:safety]
+    refs:
+      eu_ai_act: ["Art. 15(1)"]
+      nist_ai_rmf: ["MEASURE 2.5"]
+      iso_42001: ["A.6.2.4"]
+    expected: handover:evaluation.metrics[*].threshold
+    observed: event:rai.evaluation.completed.data.metrics[*].value
+    match_by: metric
+    # a metric says which way is better; without a direction, higher is better
+    rule: (row.direction == "lower" and observed <= expected) or (not (row.direction == "lower") and observed >= expected)
+    evidence:
+      events: [rai.evaluation.completed]
+      max_age: P90D
+    on_fail:
+      severity: high
+      block_gate: G2
+
+  - id: CTRL-HO-G2
+    title: The handover passes ai-handover validate for G2
+    owner: role:delivery_owner
+    kind: ci
+    applies:
+      stage: release
+    refs:
+      eu_ai_act: ["Art. 11", "Art. 17"]
+      nist_ai_rmf: ["GOVERN 1.4"]
+      iso_42001: ["7.5"]
+    expected: true
+    observed:
+      aggregate: latest
+      of: event:rai.handover.validated.data.passed
+      where: data.gate == "G2"
+    rule: observed == expected
+    evidence:
+      events: [rai.handover.validated]
+      max_age: P30D
+    on_fail:
+      severity: medium
+      block_gate: G2
+
+  - id: CTRL-KILL-001
+    title: Kill switch drilled in the last 6 months
+    owner: role:delivery_owner
+    kind: attestation
+    applies:
+      risk_tier: [high, unknown]
+      stage: release
+    mitigates: [category:safety]
+    refs:
+      eu_ai_act: ["Art. 14(4)(e)"]
+      nist_ai_rmf: ["MANAGE 2.4"]
+      iso_42001: ["A.9.3"]
+    expected: true
+    observed:
+      exists: event:rai.killswitch.tested
+      within: P180D
+      where: data.result in ["stopped", "passed", "pass", "success"]
+    rule: observed == expected
+    evidence:
+      events: [rai.killswitch.tested]
+    on_fail:
+      severity: high
+      block_gate: G2
+
+  - id: CTRL-REDTEAM-001
+    title: No open high findings from the last red team
+    owner: role:security
+    kind: event
+    applies:
+      form: [genai]
+      risk_tier: [limited, high, unknown]
+      stage: release
+    mitigates: [category:security]
+    refs:
+      eu_ai_act: ["Art. 15(5)"]
+      nist_ai_rmf: ["MEASURE 2.7"]
+      iso_42001: ["A.6.2.4"]
+    expected: 0
+    observed: event:rai.redteam.completed.data.open_high
+    rule: observed <= expected
+    evidence:
+      events: [rai.redteam.completed]
+      max_age: P180D
+      files: [report]
+    on_fail:
+      severity: high
+      block_gate: G2
+      open_risk: true
+

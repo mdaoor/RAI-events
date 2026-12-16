@@ -257,7 +257,13 @@ def evaluate(...): ...
 ```
 
 The control evaluator (a consumer, 1) reads observations and other events, applies the active rule version and emits
-`rai.control.evaluated` with `expected`, `observed`, `verdict` and the evidence event ids. Delivery policy per event
+`rai.control.evaluated` with `expected`, `observed`, `verdict` and the evidence event ids. It keeps the last 500
+events per system and type it needs, and the last verdict per control, in SQLite, so a restart neither forgets
+evidence nor sends the same verdict twice. It takes the approved rules (`GET /api/v1/control-rules/bundle`, ETag) and
+a system's context (`GET /api/v1/systems/{id}/control-context`: form, risk tier, stage, handover values, tolerances,
+policies, exceptions) from the RAI server, and posts each verdict to `POST /api/v1/events`. It re-evaluates a system
+when its context changes, every rule when `rai.control.rule_changed` arrives, and everything once an hour so evidence
+can go stale. Delivery policy per event
 class: inference events are sampled and dropped when the local queue is full (with a counter); governance events are
 never dropped and can be set to `block` or `raise`.
 
@@ -386,7 +392,7 @@ daily digest can answer "every record that gives evidence for AI Act Art. 27 for
 | extras `[kafka]`, `[valkey]` | the two backends | `confluent-kafka`, `valkey` |
 | extras `[gateway]`, `[registry]` | HTTP gateway, schema registry and admin page | FastAPI, uvicorn, SQLAlchemy |
 | extra `[recorder]` | evidence recorder on S3 (SeaweedFS, MinIO, AWS) | `boto3`, `zstandard` |
-| extra `[evaluator]` | control evaluator (phase 7) | to be decided |
+| extra `[evaluator]` | control evaluator (phase 7) | PyYAML (rules are YAML; state is SQLite from the standard library) |
 | extra `[otel]`, `[jupyter]` | trace context, notebook magics | OpenTelemetry API, IPython |
 
 - Versioned on its own (starting at 0.1.0), with a pin on the handover design versions it can generate classes for.

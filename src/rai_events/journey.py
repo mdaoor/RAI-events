@@ -43,6 +43,7 @@ import random
 import re
 import subprocess
 import threading
+from collections import deque
 import time
 import warnings
 from collections import Counter
@@ -553,6 +554,7 @@ class JourneyMixin:
         self._windows_lock = threading.Lock()
         self._warned: set[tuple] = set()
         self.observed: list[dict] = []    # control observations this process sent: control_id, value, event id
+        self.recent: deque = deque(maxlen=1000)   # the last events this process sent (not inference samples)
 
     # -- sending
     def _journey_emit(self, event_type: str, data: Mapping[str, Any], **attrs: Any) -> str | None:
@@ -925,6 +927,37 @@ class JourneyMixin:
             return wrapper  # type: ignore[return-value]
         return decorate
 
+    # -- controls
+    def controls(self, rules: Any = None, context: Mapping[str, Any] | None = None, *,
+                 system: str | None = None) -> "ControlReport":
+        """This system's control verdicts, from the events this process sent (governance-model.md 4.6).
+
+        Rules: the ones given (a RuleSet, a file or a list), else the RAI server's bundle when
+        RAI_EVENTS_CONTROLS_URL and RAI_EVENTS_CONTROLS_TOKEN are set, else the starter catalog. The context
+        (handover inputs, tier, exceptions) comes from the same server, or from `context`."""
+        import os
+
+        from .controls import ServerContext, load_rules, starter_rules
+        from .controls.service import evaluate_events
+        sid = system or self.defaults.get("systemid")
+        if not sid:
+            raise ValueError("controls() needs a system: rai.init(system=...) or controls(system=...)")
+        server = None
+        url, token = os.environ.get("RAI_EVENTS_CONTROLS_URL"), os.environ.get("RAI_EVENTS_CONTROLS_TOKEN")
+        if url and token:
+            server = ServerContext(url, token)
+        if rules is None:
+            rules = server.rules() if server else starter_rules()
+        elif not hasattr(rules, "rules"):
+            rules = load_rules(rules)
+        if context is None:
+            context = server.context(sid) if server else {"form": getattr(self, "form", None),
+                                                           "risk_tier": self.risk_tier}
+        ctx = {k: v for k, v in dict(context).items() if v is not None}
+        self.flush(5)  # type: ignore[attr-defined]
+        verdicts = [v for v in evaluate_events(rules, list(self.recent), {sid: ctx}) if v.system_id == sid]
+        return ControlReport(verdicts)
+
     # -- windows
     def _send_due_windows(self, force: bool = False) -> None:
         with self._windows_lock:
@@ -1017,3 +1050,19 @@ def _plain_arguments(sig: inspect.Signature | None, args: tuple, kwargs: dict) -
 
 
 __all__ += ["from_return"]
+
+
+class ControlReport(list):
+    """Verdicts that print as one line each, and as a table in a notebook."""
+
+    def __str__(self) -> str:
+        return "\n".join(f"{v.control_id:<18} {v.verdict:<15} {v.reason}".rstrip() for v in self)
+
+    def _repr_html_(self) -> str:
+        import html
+        rows = "".join(f"<tr><td>{html.escape(v.control_id)}</td><td>{html.escape(v.title)}</td>"
+                       f"<td><b>{html.escape(v.verdict)}</b></td><td>{html.escape(v.reason)}</td></tr>" for v in self)
+        return f"<table><tr><th>control</th><th>title</th><th>verdict</th><th>why</th></tr>{rows}</table>"
+
+    def get(self, control_id: str):
+        return next((v for v in self if v.control_id == control_id), None)

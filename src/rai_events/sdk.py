@@ -137,6 +137,9 @@ class RaiEvents(JourneyMixin):
                 raise EventError(problems, str(built.get("type")))
         with self._lock:
             self._stats["emitted"] += 1
+        recent = getattr(self, "recent", None)
+        if recent is not None and built.get("evidenceclass") != "inference_sample":
+            recent.append(built)
         self._enqueue(built)
         return built["id"]
 

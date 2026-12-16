@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from . import __version__
-from .envelope import EventError, check, complete, store
+from .envelope import EventError, check, complete, iter_ndjson, store
 
 
 def _json_arg(value: str) -> Any:
@@ -219,6 +219,107 @@ def cmd_prove(args: argparse.Namespace) -> int:
     return 0 if result["valid"] else 1
 
 
+def _rules_and_context(args: argparse.Namespace):
+    import os
+
+    from .controls import ServerContext, StaticContext, load_rules, starter_rules
+    url = getattr(args, "server", None) or os.environ.get("RAI_EVENTS_CONTROLS_URL")
+    token = os.environ.get("RAI_EVENTS_CONTROLS_TOKEN") or os.environ.get("RAI_EVENTS_TOKEN")
+    server = ServerContext(url, token or "") if url else None
+    if getattr(args, "rules", None):
+        rules = load_rules(args.rules)
+    elif server:
+        rules = server.rules()
+    else:
+        rules = starter_rules()
+    if server:
+        return rules, server
+    contexts = {}
+    if getattr(args, "context", None):
+        contexts = json.loads(_read_text(args.context))
+    return rules, StaticContext(contexts, rules)
+
+
+def _read_text(spec: str) -> str:
+    if spec == "-":
+        return sys.stdin.read()
+    from pathlib import Path
+    return Path(spec[1:] if spec.startswith("@") else spec).read_text(encoding="utf-8")
+
+
+def cmd_controls(args: argparse.Namespace) -> int:
+    from .controls import RuleError
+    from .controls.service import evaluate_events
+    try:
+        rules, ctx = _rules_and_context(args)
+    except RuleError as exc:
+        for p in exc.problems:
+            print(p, file=sys.stderr)
+        return 1
+    if args.action == "check":
+        from .controls.coverage import check_rules, summary
+        problems = check_rules(rules)
+        for p in problems:
+            print(p, file=sys.stderr)
+        if args.json:
+            print(json.dumps({"version": rules.version, "rules": summary(rules)}, indent=2))
+        else:
+            print(f"rules {rules.version}: {len(rules)} rules, {len(problems)} problems")
+            for row in summary(rules):
+                gate = f"blocks {row['block_gate']}" if row["block_gate"] else "reports only"
+                print(f"  {row['id']:<18} {row['kind']:<12} {gate:<12} {row['observed']}")
+        return 1 if problems else 0
+    if args.action == "bundle":
+        from .controls import bundle
+        print(json.dumps(bundle([r.raw for r in rules], rules.version), indent=2, default=str))
+        return 0
+    events = list(iter_ndjson(_read_text(args.events).splitlines())) if args.events else []
+    contexts = {}
+    for e in events:
+        sid = str(e.get("systemid") or (e.get("data") or {}).get("system_id") or "")
+        if sid:
+            contexts[sid] = ctx.context(sid)
+    verdicts = evaluate_events(rules, events, contexts)
+    if args.json:
+        print(json.dumps([v.data() for v in verdicts], indent=2, default=str))
+    else:
+        for v in verdicts:
+            print(f"{v.system_id}  {v.control_id:<18} {v.verdict:<15} {v.reason}".rstrip())
+    return 1 if args.fail_on and any(v.verdict in args.fail_on for v in verdicts) else 0
+
+
+def cmd_evaluator(args: argparse.Namespace) -> int:
+    import logging
+    import os
+    import signal
+    import threading
+
+    from .backends import from_env as backend_from_env
+    from .controls import ControlEvaluator, ContextError, SqliteFacts
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    try:
+        rules, ctx = _rules_and_context(args)
+    except ContextError as exc:
+        print(f"evaluator: {exc}", file=sys.stderr)
+        return 2
+    facts = SqliteFacts(args.state or os.environ.get("RAI_EVENTS_EVALUATOR_STATE", "rai-evaluator.sqlite"))
+    backend = backend_from_env()
+    ev = ControlEvaluator(backend, ctx, rules=rules, facts=facts, group=args.group,
+                          env=os.environ.get("RAI_EVENTS_ENV", "prod"), tick_every=args.tick)
+    if args.once:
+        stats = ev.drain(idle=args.idle)
+        ev.tick()
+        backend.close()
+    else:
+        stop = threading.Event()
+        for sig in (signal.SIGINT, signal.SIGTERM):
+            signal.signal(sig, lambda *_: stop.set())
+        stats = ev.run(stop)
+    facts.close()
+    print(json.dumps(stats))
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="rai-events", description="RAI evidence events")
     ap.add_argument("--version", action="version", version=f"rai-events {__version__}")
@@ -292,6 +393,27 @@ def main(argv: Sequence[str] | None = None) -> int:
     pr.add_argument("--date", required=True)
     pr.add_argument("--event", required=True)
     pr.set_defaults(func=cmd_prove)
+
+    c = sub.add_parser("controls", help="check control rules, or evaluate events against them")
+    c.add_argument("action", choices=["check", "eval", "bundle"])
+    c.add_argument("--rules", help="a rules file or folder (default: the server's bundle, else the starter catalog)")
+    c.add_argument("--events", help="with eval: NDJSON events, @file or - for stdin")
+    c.add_argument("--context", help="with eval: JSON {system_id: context}, @file")
+    c.add_argument("--server", help="RAI server URL for rules and contexts (default RAI_EVENTS_CONTROLS_URL)")
+    c.add_argument("--json", action="store_true")
+    c.add_argument("--fail-on", action="append", choices=["fail", "missing", "stale"],
+                   help="exit 1 when any verdict is one of these (repeatable; for CI)")
+    c.set_defaults(func=cmd_controls)
+
+    ev = sub.add_parser("evaluator", help="evaluate controls as events arrive and publish the verdicts")
+    ev.add_argument("--group", default="control-evaluator")
+    ev.add_argument("--rules", help="rules file or folder instead of the server's bundle")
+    ev.add_argument("--server", help="RAI server URL (default RAI_EVENTS_CONTROLS_URL)")
+    ev.add_argument("--state", help="SQLite file for facts and last verdicts (default RAI_EVENTS_EVALUATOR_STATE)")
+    ev.add_argument("--tick", type=float, default=3600.0, help="re-evaluate everything this often, in seconds")
+    ev.add_argument("--once", action="store_true", help="evaluate what is waiting, then exit")
+    ev.add_argument("--idle", type=float, default=2.0)
+    ev.set_defaults(func=cmd_evaluator)
 
     args = ap.parse_args(argv)
     return args.func(args)
