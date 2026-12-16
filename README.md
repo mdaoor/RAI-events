@@ -343,6 +343,49 @@ Import and export use the CloudEvents [xRegistry](https://github.com/xregistry/s
 groups per stage) or a folder of `*.schema.json`. An import never activates anything: each new or changed schema becomes
 a draft that goes through the same checks.
 
+## Try phase 9: integrations and two end-to-end demos
+
+```bash
+pip install "rai-events[fastapi]" httpx
+python examples/e2e_credit_scoring.py      # high-risk credit scoring model (ml form)
+python examples/e2e_support_agent.py       # customer support agent on a vendor model (genai form)
+```
+
+Each demo runs a system from intake to production through the integration for each tool, records every event in an
+evidence folder, runs the starter controls over it, and prints, for every handover section, how many recorded events
+back it. Together they back all 38 sections, and `tests/test_e2e.py` fails if any section has no evidence.
+The RAI server, the release pipeline and the operations tools are stand-ins in the demos that send the events
+those tools send; MLflow runs and Airflow task instances are small stand-in objects with the same attributes.
+
+| Tool | Integration | What it sends |
+|---|---|---|
+| ai-handover CI | `rai-events handover events FILE --old-git REF`, or the GitHub Action in `integrations/github-action` | `rai.handover.created`, one `<section>_declared` per changed section, row added, changed and removed, and gate results |
+| MLflow | `rai_events.integrations.mlflow.MlflowEvents` | experiment, training, model registry and evaluation events from runs |
+| Airflow | `rai_events.integrations.airflow.AirflowEvents` (task callbacks) | steps per task, datasets, quality checks, PII scans, bias reviews, data contracts |
+| OPA | `rai_events.integrations.opa.add_routes` (a decision log endpoint) | `rai.policy.decided`, with the input's hash only; a deny is governance evidence |
+| LangGraph / LangChain | `rai_events.integrations.langgraph.RaiCallbackHandler` | `rai.tool.invoked` with mode, approval and outcome (blocked without an approver), guardrail and human review events |
+| FastAPI | `rai_events.integrations.fastapi.RaiEventsMiddleware` | the caller's `X-Request-ID` on every inference and tool event, and failures counted into `rai.error.occurred` |
+
+The GitHub Action, run after `ai-handover validate`:
+
+```yaml
+- uses: actions/checkout@v4
+  with:
+    fetch-depth: 2                     # the previous commit, to see what changed
+- uses: mdaoor/RAI-events/integrations/github-action@main
+  with:
+    file: handover.yaml
+    gates: G1,G2                       # needs ai-handover installed in the job
+  env:
+    RAI_EVENTS_BACKEND: http
+    RAI_EVENTS_HTTP_URL: ${{ vars.RAI_GATEWAY_URL }}
+    RAI_EVENTS_HTTP_TOKEN: ${{ secrets.RAI_PRODUCER_TOKEN }}
+```
+
+`rai_events.links.SECTION_EVIDENCE` says which event types back each section (a sign-off section counts only its own
+gate), and `linked_evidence(events, system_id, rules)` files recorded events under them; a control verdict also counts
+for the sections its rule reads. The recorder adds `evidence_sections` to each segment's index record.
+
 ## Build order
 
 Each phase is one pull request with tests, merged once CI passes. Nothing is tagged or released without your yes.

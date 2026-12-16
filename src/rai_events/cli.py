@@ -13,6 +13,7 @@
     rai-events registry export --format xregistry|folder --out PATH      # import takes the same formats
     rai-events registry producer loan-api --types 'acme.loan.*' --systems SYS --sources '*'
     rai-events gateway --registry https://registry.example --spool /var/spool/rai-events
+    rai-events handover events credit.handover.yaml --old-git origin/main --gates G1,G2   # ai-handover in CI
 
 emit uses the backend from RAI_EVENTS_BACKEND (default file in ./.rai-events) and waits for the send; if the sink is
 down the event goes to the spool and emit says so (exit code 0, since the event is safe on disk), unless --strict.
@@ -129,6 +130,53 @@ def cmd_codegen(args: argparse.Namespace) -> int:
         return 1 if stale else 0
     print(f"wrote {len(stale)} file(s) to {args.out}" if stale else f"{args.out} is up to date")
     return 0
+
+
+def cmd_handover(args: argparse.Namespace) -> int:
+    """`handover events NEW [--old FILE | --old-git REF]`: the events of one handover version, sent or printed."""
+    from .handover import HandoverError
+    from .handover.events import gate_results, handover_events
+    from .integrations import ci
+    ctx = ci.ci_context()
+    try:
+        new = ci.load(args.file)
+        old = ci.load(args.old) if args.old else (ci.load_at_ref(args.file, args.old_git) if args.old_git else None)
+        gates = {}
+        if args.gates:
+            try:
+                gates = gate_results(new, [g.strip() for g in args.gates.split(",") if g.strip()])
+            except HandoverError as exc:
+                print(f"handover: gate results need ai-handover: {exc}. Install it, or leave out --gates",
+                      file=sys.stderr)
+                return 2
+        version = args.version or ctx["version"]
+        if not version:
+            print("handover: give --version (the commit, or the handover's own version)", file=sys.stderr)
+            return 2
+        events = handover_events(new, old, handover_version=version, author=args.author or ctx["author"] or "unknown",
+                                 source=args.source, env=args.env, gates=gates, ci_run_url=ctx["ci_run_url"],
+                                 tool_version=f"rai-events {__version__}")
+    except (OSError, ValueError) as exc:
+        print(f"handover: {exc}", file=sys.stderr)
+        return 2
+    if args.dry_run:
+        for e in events:
+            print(json.dumps(e, sort_keys=False))
+        return 0
+    from .sdk import RaiEvents
+    rai = RaiEvents.from_env(source=args.source, env=args.env, retries=args.retries)
+    for e in events:
+        rai.emit(e)
+    sent = rai.flush(args.timeout)
+    stats = rai.stats()
+    rai.close(args.timeout)
+    print(f"{len(events)} event(s) for {new.system_id} (version {version}): "
+          f"{stats['sent']} sent, {stats['spooled']} spooled", file=sys.stderr)
+    failed = [g for g, r in gates.items() if not r["passed"]]
+    if failed and args.fail_on_gates:
+        print(f"handover: gate(s) not ready: {', '.join(failed)}", file=sys.stderr)
+        return 1
+    return 0 if sent or not args.strict else 3
 
 
 def _recorder_parts(args: argparse.Namespace):
@@ -448,6 +496,24 @@ def main(argv: Sequence[str] | None = None) -> int:
     g.add_argument("--out", required=True, help="package folder, e.g. src/rai_events/handover/v3_10")
     g.add_argument("--check", action="store_true", help="write nothing; exit 1 when the classes are stale")
     g.set_defaults(func=cmd_codegen)
+
+    hv = sub.add_parser("handover", help="send the events of a handover version (for ai-handover in CI)")
+    hv.add_argument("what", choices=["events"])
+    hv.add_argument("file", help="the handover file (YAML or JSON) as it is now")
+    old = hv.add_mutually_exclusive_group()
+    old.add_argument("--old", help="the version before, as a file")
+    old.add_argument("--old-git", metavar="REF", help="the version before, read from git at this ref")
+    hv.add_argument("--version", help="handover version (default: the CI commit)")
+    hv.add_argument("--author", help="who changed it (default: the CI actor)")
+    hv.add_argument("--gates", help="comma-separated gates to validate with ai-handover, e.g. G1,G2")
+    hv.add_argument("--fail-on-gates", action="store_true", help="exit 1 when a validated gate is not ready")
+    hv.add_argument("--source", default="/ai-handover/ci")
+    hv.add_argument("--env", default="dev")
+    hv.add_argument("--dry-run", action="store_true", help="print the events instead of sending them")
+    hv.add_argument("--strict", action="store_true", help="exit 3 when the bus is down and events were spooled")
+    hv.add_argument("--retries", type=int, default=3)
+    hv.add_argument("--timeout", type=float, default=10.0)
+    hv.set_defaults(func=cmd_handover)
 
     r = sub.add_parser("recorder", help="record events from the bus as evidence in the bucket")
     r.add_argument("--group", default="evidence-recorder")

@@ -757,7 +757,8 @@ class JourneyMixin:
                 self._windows.append(win)
 
             def begin(args: tuple, kwargs: dict) -> tuple[str, contextvars.Token, float]:
-                rid = _argument(sig, args, kwargs, "request_id") or uuid7()
+                # the caller's id: the argument, else the one the web framework set (X-Request-ID), else a new one
+                rid = _argument(sig, args, kwargs, "request_id") or _request.get() or uuid7()
                 return str(rid), _request.set(str(rid)), time.perf_counter()
 
             def end(rid: str, token: contextvars.Token, t0: float, value: Any, error: BaseException | None) -> None:

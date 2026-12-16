@@ -25,7 +25,7 @@ from . import layout, merkle
 from .anchor import days
 from .store import ObjectStore
 
-__all__ = ["Report", "verify", "prove"]
+__all__ = ["Report", "verify", "prove", "recorded_events"]
 
 
 @dataclass
@@ -256,3 +256,22 @@ def prove(store: ObjectStore, system: str, date: str, event_id: str) -> dict:
                     "valid": merkle.verify_proof(e["sha256"], e["line"], len(hashes), path,
                                                  manifest["merkle_root"])}
     raise KeyError(f"event {event_id} is not in the digest of {system} for {date}")
+
+
+def recorded_events(store: ObjectStore, system: str | None = None) -> list[dict]:
+    """Every event in the committed segments (one system's, when given), chain by chain in order. It reads what
+    the manifests point to and checks each segment's sha256 on the way; run `verify` for the full proof."""
+    out: list[dict] = []
+    for chain in sorted(chains.chains(store)):
+        for seq, _ in chains.manifest_keys(store, chain):
+            manifest, _ = chains.load_manifest(store, chain, seq)
+            seg = manifest["segment"]
+            data = store.get(seg["key"])
+            if hashlib.sha256(data).hexdigest() != seg["sha256"]:
+                raise ValueError(f"{chain}#{seq}: segment bytes differ from the manifest")
+            for line in layout.codec(seg["codec"]).decompress(data).split(b"\n"):
+                if line.strip():
+                    event = json.loads(line)
+                    if system is None or event.get("systemid") == system:
+                        out.append(event)
+    return out

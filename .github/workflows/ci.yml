@@ -39,9 +39,16 @@ jobs:
           rai-events types --stage inference
       - name: Demos with their extras (the notebook through IPython, the FastAPI service through ASGI)
         run: |
-          python -m pip install ".[test,jupyter,fastapi]"
+          python -m pip install ".[test,jupyter,fastapi]" httpx
           mv src src.off
           python -m pytest tests/test_demos.py tests/test_journey.py
+          mv src.off src
+      - name: Integrations and the two end-to-end demos (every handover section backed by recorded evidence)
+        run: |
+          mv src src.off
+          python -m pytest tests/test_integrations.py tests/test_handover_events.py tests/test_e2e.py
+          python examples/e2e_credit_scoring.py "$RUNNER_TEMP/e2e-credit"
+          python examples/e2e_support_agent.py "$RUNNER_TEMP/e2e-support"
           mv src.off src
       - name: Schema registry, admin page and gateway with their extras
         run: |
@@ -51,6 +58,22 @@ jobs:
           rai-events registry export --db sqlite:///ci-registry.db --format folder --out ci-registry-export
           rai-events registry import --db sqlite:///ci-registry.db --format folder ci-registry-export > /dev/null
           mv src.off src
+
+  handover-action:
+    # The GitHub Action that sends a handover's change events, run on the credit scoring example (printed, not sent)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: ./integrations/github-action
+        with:
+          file: examples/handovers/credit-scoring.json
+          package: "."
+          dry-run: "true"
 
   backends:
     # The backend contract on real servers: Kafka in KRaft mode and Valkey
