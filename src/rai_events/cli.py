@@ -5,6 +5,10 @@
     rai-events types [--stage inference]
     rai-events schema rai.training.completed
     rai-events codegen handover --design handover.design.json --out src/rai_events/handover/v3_10 [--check]
+    rai-events recorder [--once] [--init-bucket]   # events from the bus into the evidence bucket
+    rai-events verify --from 2026-12-01 --to 2026-12-11 [--system SYS]
+    rai-events anchor [--date 2026-12-11] [--register]
+    rai-events prove --system SYS --date 2026-12-11 --event EVENT_ID
 
 emit uses the backend from RAI_EVENTS_BACKEND (default file in ./.rai-events) and waits for the send; if the sink is
 down the event goes to the spool and emit says so (exit code 0, since the event is safe on disk), unless --strict.
@@ -121,6 +125,100 @@ def cmd_codegen(args: argparse.Namespace) -> int:
     return 0
 
 
+def _recorder_parts(args: argparse.Namespace):
+    import os
+
+    from .backends import from_env as backend_from_env
+    from .recorder import registrar_from_env, store_from_env
+    env = dict(os.environ)
+    if env.get("RAI_EVENTS_BACKEND", "file").strip().lower() == "valkey":
+        # a live recorder holds events up to max_age before it acks; another must not take them over sooner
+        env.setdefault("RAI_EVENTS_VALKEY_CLAIM_IDLE_MS", str(int(max(60.0, 2 * args.max_age) * 1000)))
+    return backend_from_env(env), store_from_env(env), registrar_from_env(env)
+
+
+def cmd_recorder(args: argparse.Namespace) -> int:
+    import logging
+    import signal
+    import threading
+
+    from .recorder import Recorder, S3Store, StoreError, store_from_env
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    if args.init_bucket:
+        store = store_from_env()
+        if not isinstance(store, S3Store):
+            print("--init-bucket needs RAI_EVENTS_EVIDENCE_STORE=s3", file=sys.stderr)
+            return 2
+        made = store.create_bucket()
+        print(json.dumps(dict(store.probe(), created=made)))
+        return 0
+    backend, store, registrar = _recorder_parts(args)
+    rec = Recorder(backend, store, group=args.group, stages=args.stage or None, instance=args.instance,
+                   max_age=args.max_age, max_events=args.max_events, max_bytes=args.max_bytes, registrar=registrar,
+                   allow_unlocked=args.allow_unlocked, anchor=not args.no_anchor)
+    try:
+        if args.once:
+            stats = rec.drain(idle=args.idle)
+            backend.close()
+        else:
+            stop = threading.Event()
+            for sig in (signal.SIGINT, signal.SIGTERM):
+                signal.signal(sig, lambda *_: stop.set())
+            stats = rec.run(stop)
+    except StoreError as exc:
+        print(f"recorder: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(stats))
+    return 0
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    from .recorder import store_from_env, verify
+    report = verify(store_from_env(), args.date_from, args.date_to, args.system, check_lock=not args.no_lock_check)
+    if args.json:
+        print(json.dumps(report.as_dict(), indent=2))
+    else:
+        for p in report.problems:
+            print(f"problem: {p}")
+        for w in report.warnings:
+            print(f"warning: {w}")
+        c = report.counts
+        print(f"{'ok' if report.ok else 'FAILED'}: {c['chains']} chains, {c['manifests']} manifests, "
+              f"{c['segments']} segments, {c['events']} events, {c['anchors']} anchors, {c['digests']} digests, "
+              f"{c['orphans']} orphans", file=sys.stderr)
+    return 0 if report.ok else 1
+
+
+def cmd_anchor(args: argparse.Namespace) -> int:
+    import datetime as _dt
+
+    from .recorder import anchor_pending, build_anchor, registrar_from_env, store_from_env
+    store, registrar = store_from_env(), registrar_from_env()
+    if args.date:
+        records = [build_anchor(store, args.date)]
+    else:
+        records = anchor_pending(store, _dt.datetime.now(_dt.timezone.utc).date().isoformat())
+    for record in records:
+        if record.get("written", True) or args.register:
+            registrar.anchor(record)
+        print(json.dumps({"date": record["date"], "sha256": record["sha256"], "written": record.get("written", True),
+                          "manifests": len(record["anchor"]["manifests"]), "events": record["anchor"]["events"]}))
+    if not records:
+        print("no day waits for an anchor", file=sys.stderr)
+    return 0
+
+
+def cmd_prove(args: argparse.Namespace) -> int:
+    from .recorder import prove, store_from_env
+    try:
+        result = prove(store_from_env(), args.system, args.date, args.event)
+    except KeyError as exc:
+        print(exc.args[0], file=sys.stderr)
+        return 2
+    print(json.dumps(result, indent=2))
+    return 0 if result["valid"] else 1
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="rai-events", description="RAI evidence events")
     ap.add_argument("--version", action="version", version=f"rai-events {__version__}")
@@ -161,6 +259,39 @@ def main(argv: Sequence[str] | None = None) -> int:
     g.add_argument("--out", required=True, help="package folder, e.g. src/rai_events/handover/v3_10")
     g.add_argument("--check", action="store_true", help="write nothing; exit 1 when the classes are stale")
     g.set_defaults(func=cmd_codegen)
+
+    r = sub.add_parser("recorder", help="record events from the bus as evidence in the bucket")
+    r.add_argument("--group", default="evidence-recorder")
+    r.add_argument("--stage", action="append", help="only these stages (repeatable; default all but dlq)")
+    r.add_argument("--instance", help="this recorder's name in chain ids (default RAI_EVENTS_RECORDER_INSTANCE or r0)")
+    r.add_argument("--max-age", type=float, default=300.0, help="close a segment after this many seconds")
+    r.add_argument("--max-events", type=int, default=10_000)
+    r.add_argument("--max-bytes", type=int, default=8 * 1024 * 1024)
+    r.add_argument("--once", action="store_true", help="record what is waiting, then exit")
+    r.add_argument("--idle", type=float, default=2.0, help="with --once: stop after this many idle seconds")
+    r.add_argument("--no-anchor", action="store_true", help="leave daily anchors to `rai-events anchor`")
+    r.add_argument("--allow-unlocked", action="store_true", help="accept a store without Object Lock (development)")
+    r.add_argument("--init-bucket", action="store_true", help="create the bucket with Object Lock on, then exit")
+    r.set_defaults(func=cmd_recorder)
+
+    vf = sub.add_parser("verify", help="check that the recorded evidence is complete and unchanged")
+    vf.add_argument("--from", dest="date_from", help="first day, YYYY-MM-DD (default: everything)")
+    vf.add_argument("--to", dest="date_to", help="last day, YYYY-MM-DD")
+    vf.add_argument("--system", help="check this system's digests too")
+    vf.add_argument("--no-lock-check", action="store_true")
+    vf.add_argument("--json", action="store_true")
+    vf.set_defaults(func=cmd_verify)
+
+    an = sub.add_parser("anchor", help="write the daily anchors that are due")
+    an.add_argument("--date", help="build (or read back) this day's anchor only")
+    an.add_argument("--register", action="store_true", help="send the anchor to the RAI server even if it existed")
+    an.set_defaults(func=cmd_anchor)
+
+    pr = sub.add_parser("prove", help="Merkle proof that one event of a system is in the evidence")
+    pr.add_argument("--system", required=True)
+    pr.add_argument("--date", required=True)
+    pr.add_argument("--event", required=True)
+    pr.set_defaults(func=cmd_prove)
 
     args = ap.parse_args(argv)
     return args.func(args)

@@ -287,46 +287,67 @@ The extension shows, under the cell, which controls the step observed and their 
 
 ## 8. Evidence recorder
 
-1. Read a batch through the backend (consumer group `evidence-recorder`).
-2. Validate envelope and `data` against the version in `dataschema`; reject to the dead letter on failure.
-3. Drop duplicates (`source` + `id` seen in the last 7 days).
+Built in phase 5: `rai_events.recorder`, run as `rai-events recorder`.
+
+1. Read through the backend (consumer group `evidence-recorder`).
+2. Validate the envelope and `data` against the schema in `dataschema`; an invalid event, a `restricted` one or an
+   unknown type goes to the dead letter.
+3. Drop duplicates by `source` + `id`. The same bytes again are acked and counted; the same id with other bytes is an
+   integrity alarm and goes to the dead letter. The memory of ids is rebuilt at start from the manifests written
+   since the last anchor (up to 2,000 per chain), which covers every redelivery a backend can make.
 4. Canonicalise (RFC 8785) and hash (sha256).
-5. Append to the open segment of its partition; close after 5 minutes, 10,000 events or 8 MiB.
-6. Write segment and manifest to the bucket with Object Lock retention per evidence class.
-7. Register the segment in the RAI server (one evidence row, linked to the systems, controls and input paths inside it).
-8. Ack the batch.
+5. Append to the open segment of its chain; close after 5 minutes, 10,000 events, 8 MiB, or when the hour changes.
+6. Write the segment, then its manifest, to the bucket with Object Lock retention per evidence class. Both writes
+   refuse to overwrite. The manifest is the commit: a segment without one is an orphan that `verify` reports and the
+   next run either reuses (same bytes, same name) or leaves aside.
+7. Store every schema version it used, once.
+8. Register the segment in the RAI server (`POST /api/v1/evidence/segments`, a 409 counts as done). A failed
+   registration is kept and retried; it never holds back the ack. The server side comes in phase 6.
+9. Ack.
 
-A crash between 6 and 8 replays the same offsets; segment names are deterministic, so a second write finds the same
-object and hash. A different hash under the same name is an integrity alarm.
+A crash before 9 replays the same events: segment bytes and names are deterministic, so the replay finds its own
+objects, and events already in a manifest are dropped as duplicates. A store outage keeps the segment open and
+unacked until the store is back. CI kills the recorder with `SIGKILL` mid-segment and checks that every event is
+recorded exactly once and the chain verifies, on a folder, moto, MinIO and SeaweedFS.
+
+A **chain** is `<stage>.<evidenceclass>.<shard>`: the shard is the Kafka partition (`p3`), otherwise the recorder's
+instance name (`r0`, or `RAI_EVENTS_RECORDER_INSTANCE`). One writer per chain; two recorders on the same chain are
+caught by the manifest's put-if-absent and the loser reloads the head and retries.
 
 ```
-rai-evidence/                                         # bucket with Object Lock and versioning
-  v1/events/date=2026-12-11/hour=12/src=evaluation-p3/<first>-<last>.ndjson.zst
-  v1/events/date=2026-12-11/hour=12/src=evaluation-p3/<first>-<last>.manifest.json
-  v1/systems/<system_id>/date=2026-12-11/digest.json  # that system's events that day: id, type, sha256, segment, line
-  v1/anchors/date=2026-12-11/anchor.json              # chain heads, Merkle root, RAI server audit sequence
-  v1/schemas/<type>/<version>.schema.json             # every schema version ever used, stored once
+rai-evidence/                                                    # bucket with Object Lock and versioning
+  v1/events/date=2026-12-11/hour=12/chain=evaluation.governance.p3/000000000042-<sha16>.ndjson.zst
+  v1/chains/evaluation.governance.p3/000000000042.manifest.json  # seq, prev, segment sha, Merkle root, events
+  v1/systems/<system_id>/date=2026-12-11/digest.json             # that system's events that day: id, type, sha256, segment, line
+  v1/anchors/date=2026-12-11/anchor.json                         # previous anchor, chain heads, Merkle root of the day
+  v1/schemas/<type>/<version>.schema.json                        # every schema version ever used, stored once
 ```
 
-- **Hash chain per partition**: each manifest carries the sha256 of the previous one, so a removed or altered segment
-  breaks the chain. A Merkle root per segment proves one event without the whole segment.
-- **Daily anchor** of all chain heads, written as a row in the RAI server's hash-chained audit log. Optional RFC 3161
-  timestamp (decided: later, or when an auditor asks).
-- **Verify**: `rai-events verify --from 2026-12-01 --to 2026-12-11 [--system <id>]`.
-- **Immutability**: the recorder refuses a bucket without Object Lock (the RAI server's existing probe); its
-  credentials allow put, get and list only.
-- **SeaweedFS by default, MinIO also supported**, through the S3 API with the same code; the start-up probe proves
-  Object Lock on the version you run. Object Lock is switched on when the bucket is created.
+- **Hash chain per chain id**: each manifest carries the sha256 of the previous one and of its segment, so a removed
+  or altered segment breaks the chain. A Merkle root (RFC 6962) per segment proves one event without the whole
+  segment: `rai-events prove --system SYS-0042 --date 2026-12-11 --event <id>`.
+- **Daily anchor** of all chain heads and the day's manifests, linked to the previous anchor, written 15 minutes after
+  midnight UTC, with the per-system digests. Anchors are deterministic (no timestamps inside), so a rerun writes the
+  same bytes. It is sent to the RAI server (`POST /api/v1/evidence/anchors`) for its hash-chained audit log. Optional
+  RFC 3161 timestamp (decided: later, or when an auditor asks).
+- **Verify**: `rai-events verify --from 2026-12-01 --to 2026-12-11 [--system <id>] [--json]` checks every chain link,
+  segment hash, line, Merkle root, lock mode and retain-until date, every anchor and digest, gaps between anchors, and
+  orphans.
+- **Immutability**: the recorder refuses a bucket without Object Lock (`--allow-unlocked` is for a development folder
+  only); its credentials need put, get, head and list only. `--init-bucket` makes the bucket with Object Lock on.
+- **SeaweedFS by default, MinIO also supported**, through the S3 API with the same code
+  (`RAI_EVENTS_S3_ENDPOINT`, `_BUCKET`, `_ACCESS_KEY`, `_SECRET_KEY`). Segments are zstd when `zstandard` is
+  installed, else gzip; the manifest names the codec.
 
 | Evidence class | Default retention | Lock mode | Reason |
 |---|---|---|---|
-| `governance` | 10 years after the system is retired | COMPLIANCE | AI Act Art. 18 |
+| `governance` | 10 years (phase 6 extends it to 10 years after the system is retired) | COMPLIANCE | AI Act Art. 18 |
 | `security` | 3 years | COMPLIANCE | incident and audit look-back |
 | `operational` | 12 months | GOVERNANCE | at least 6 months for logs, Art. 19(1) and 26(6) |
 | `inference_sample` | 6 months | GOVERNANCE | the minimum, kept short for data minimisation |
 
-Each stored section event carries its fields' `x-cover` codes, so the daily digest can answer "every record that
-gives evidence for AI Act Art. 27 for this system" without a separate index.
+Retention runs from when the segment closes. Each stored section event carries its fields' `x-cover` codes, so the
+daily digest can answer "every record that gives evidence for AI Act Art. 27 for this system" without a separate index.
 
 ## 9. Schema registry and admin page
 
@@ -364,7 +385,8 @@ gives evidence for AI Act Art. 27 for this system" without a separate index.
 | `rai_events` | envelope, catalog, schemas, validator, object model, SDKs, file/memory/http backends, CLI | none |
 | extras `[kafka]`, `[valkey]` | the two backends | `confluent-kafka`, `valkey` |
 | extras `[gateway]`, `[registry]` | HTTP gateway, schema registry and admin page | FastAPI, uvicorn, SQLAlchemy |
-| extras `[recorder]`, `[evaluator]` | recorder, control evaluator | boto3 |
+| extra `[recorder]` | evidence recorder on S3 (SeaweedFS, MinIO, AWS) | `boto3`, `zstandard` |
+| extra `[evaluator]` | control evaluator (phase 7) | to be decided |
 | extra `[otel]`, `[jupyter]` | trace context, notebook magics | OpenTelemetry API, IPython |
 
 - Versioned on its own (starting at 0.1.0), with a pin on the handover design versions it can generate classes for.

@@ -4,8 +4,8 @@ Universal responsible AI (RAI) events: every step of an AI system's life, from t
 as a standard CloudEvents event and kept as tamper-evident evidence.
 
 **Status: plan approved; phase 1 (envelope, schemas, validator, file, memory and HTTP backends, SDK, CLI), phase 2
-(a class for every handover input) and phase 3 (Kafka and Valkey backends, backend contract) merged; phase 4
-(decorators, steps, controls in code, Jupyter) in review.** One pull request per phase.
+(a class for every handover input), phase 3 (Kafka and Valkey backends, backend contract) and phase 4 (decorators,
+steps, controls in code, Jupyter) merged; phase 5 (evidence recorder, chains, anchors, `verify`) in review.** One pull request per phase.
 
 ## Try phase 1
 
@@ -239,6 +239,31 @@ Generated from ai-handover design 3.10.0 (`mdaoor/lightweight-RAI-server`, field
 - Hash chain plus daily anchor now; RFC 3161 timestamps and producer signatures later or when an auditor asks.
 - Coverage of the EU AI Act and the NIST AI RMF; the high-risk gaps went into ai-handover 3.9.0 and the cover lists
   into 3.10.0.
+
+## Try phase 5: the evidence recorder
+
+```bash
+pip install "rai-events[recorder,kafka]"
+docker compose -f deploy/compose.yaml up -d seaweedfs kafka     # or MinIO on :9000
+export RAI_EVENTS_BACKEND=kafka RAI_EVENTS_KAFKA_BOOTSTRAP_SERVERS=localhost:9092
+export RAI_EVENTS_EVIDENCE_STORE=s3 RAI_EVENTS_S3_ENDPOINT=http://localhost:8333 RAI_EVENTS_S3_BUCKET=rai-evidence
+export RAI_EVENTS_S3_ACCESS_KEY=raitest RAI_EVENTS_S3_SECRET_KEY=raitest-secret
+
+rai-events recorder --init-bucket          # makes the bucket with Object Lock on
+rai-events recorder                        # records until stopped
+rai-events verify --from 2026-12-01 --to 2026-12-16 --system SYS-0042
+rai-events prove --system SYS-0042 --date 2026-12-16 --event <event id>
+```
+
+The recorder writes each event once into a locked, hash-chained segment, with a manifest per segment, a digest per
+system per day and a daily anchor of every chain. `verify` reports a changed byte, a missing segment or manifest, a
+broken link, a wrong lock or an orphan. Without a bucket, `RAI_EVENTS_EVIDENCE_STORE=dir
+RAI_EVENTS_EVIDENCE_PATH=./evidence rai-events recorder --allow-unlocked` writes to a folder for development. The
+layout and the crash rules are in [docs/plan/architecture.md](docs/plan/architecture.md#8-evidence-recorder).
+
+CI kills the recorder with `SIGKILL` in the middle of a segment and restarts it, on a folder, moto, MinIO and SeaweedFS 4.57,
+over the file bus, Valkey and Kafka: every event is recorded exactly once and the chain verifies. MinIO no longer
+publishes community images or binaries, so CI and the compose file build its last open-source commit (Feb 2026).
 
 ## Build order
 

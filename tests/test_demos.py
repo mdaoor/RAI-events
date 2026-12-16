@@ -137,8 +137,8 @@ def test_the_fastapi_service_emits_its_whole_journey(monkeypatch, tmp_path):
             assert await client.post("/predict", {"support_calls": 5}, "request_id=r-1") == \
                 (200, {"outcome": "churn", "model": "churn-rule:1.0"})
             assert (await client.post("/predict", {"support_calls": 0}))[1]["outcome"] == "stay"
-            status, body = await client.post("/retention-offer", None, "customer_id=c-9&request_id=r-1")
-            assert status == 200 and body["customer_id"] == "c-9"
+            status, body = await client.post("/retention-offer", None, "customer_id=cust-qz9&request_id=r-1")
+            assert status == 200 and body["customer_id"] == "cust-qz9"
 
     asyncio.run(run())
     events = svc.rai.backend.events
@@ -149,6 +149,6 @@ def test_the_fastapi_service_emits_its_whole_journey(monkeypatch, tmp_path):
     assert all(not check(e) for e in events)
     tool = next(e for e in events if e["type"] == "rai.tool.invoked")
     assert tool["evidenceclass"] == "governance" and tool["data"]["request_id"] == "r-1"
-    assert "c-9" not in json.dumps(tool)
+    assert "cust-qz9" not in json.dumps(tool)
     summary = events[-1]["data"]
     assert summary["requests"] == 2 and summary["outcome_distribution"] == {"churn": 1, "stay": 1}
