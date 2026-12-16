@@ -133,7 +133,15 @@ class ControlEvaluator:
 
     # ------------------------------------------------------------------ the loop
     def tick(self, now: _dt.datetime | None = None) -> list[dict]:
+        """Hourly pass: pick up a rule set we missed (the server answers 304 when nothing changed), then re-evaluate."""
         self._last_tick = time.monotonic()
+        try:
+            fresh = self.ctx.rules()
+        except ContextError as exc:
+            log.warning("could not refresh control rules: %s", exc)
+            fresh = None
+        if fresh is not None and fresh.version != self.rules.version:
+            self.evaluator.rules = fresh
         return self.evaluate_all(now)
 
     def handle(self, delivery: Delivery) -> None:

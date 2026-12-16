@@ -251,6 +251,17 @@ def test_service_drains_the_bus_and_reevaluates_on_a_rule_change():
         [("CTRL-FAIR-001", "pass", "v2")]
 
 
+def test_tick_picks_up_a_rule_set_it_missed():
+    ctx = StaticContext({SYS: HIGH_ML}, rules=starter_rules())
+    svc = ControlEvaluator(None, ctx)
+    svc.handle_event(evaluation(sex_gap=0.12), now=NOW)
+    ctx._rules = load_rules({"version": "v2", "rules": [dict(r.raw, rule="observed <= 0.2")
+                                                       for r in starter_rules() if r.id == "CTRL-FAIR-001"]})
+    out = svc.tick(now=NOW)
+    assert svc.rules.version == "v2"
+    assert [(e["data"]["control_id"], e["data"]["verdict"]) for e in out] == [("CTRL-FAIR-001", "pass")]
+
+
 def test_sqlite_facts_survive_a_restart(tmp_path):
     path = tmp_path / "state.db"
     svc = ControlEvaluator(None, StaticContext({SYS: HIGH_ML}), rules=starter_rules(), facts=SqliteFacts(path))
