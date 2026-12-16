@@ -3,8 +3,9 @@
 Universal responsible AI (RAI) events: every step of an AI system's life, from the first idea to retirement, recorded
 as a standard CloudEvents event and kept as tamper-evident evidence.
 
-**Status: plan approved; phase 1 (envelope, schemas, validator, file, memory and HTTP backends, SDK, CLI) merged;
-phase 2 (a class for every handover input) in review.** One pull request per phase.
+**Status: plan approved; phase 1 (envelope, schemas, validator, file, memory and HTTP backends, SDK, CLI) and phase 2
+(a class for every handover input) merged; phase 3 (Kafka and Valkey backends, backend contract) in review.** One pull
+request per phase.
 
 ## Try phase 1
 
@@ -67,6 +68,59 @@ ai-handover. Loading follows ai-handover's rules, so a file read here and writte
 ai-handover writes; text that does not parse as its type (a date "20/11/2026", an option not in the list) is kept
 as written and reported by `problems()`. Inputs the design does not know go to `extras` and are written back under
 `unmapped`.
+
+## Try phase 3: Kafka and Valkey
+
+```bash
+pip install "rai-events[kafka]"     # or "rai-events[valkey]"; Valkey's client also talks to Redis
+docker compose -f deploy/compose.yaml up -d      # a local Kafka and Valkey, no TLS, for trying it out
+export RAI_EVENTS_BACKEND=kafka RAI_EVENTS_KAFKA_BOOTSTRAP_SERVERS=localhost:9092
+# or: RAI_EVENTS_BACKEND=valkey RAI_EVENTS_VALKEY_URL=valkey://localhost:6379/0
+rai-events emit --type rai.experiment.started --env dev --data '{"experiment_id": "e1"}'
+```
+
+```python
+from rai_events.backends import get_backend, Dedupe
+
+bus = get_backend("valkey", url="valkey://localhost:6379/0", consumer="recorder-1")
+seen = Dedupe()
+for d in bus.subscribe("evidence-recorder", timeout=None):   # its own unacked events first, then new ones
+    if seen.seen(d.event):
+        bus.ack(d)                                           # a repeat: already handled
+    elif not looks_valid(d.event):
+        bus.reject(d, "schema: /data/experiment_id missing")  # to the dead-letter queue, with the reason
+    else:
+        store(d.event)                                       # make it durable first ...
+        bus.ack(d)                                           # ... then ack
+```
+
+| | Kafka | Valkey |
+|---|---|---|
+| Layout | topic per stage `rai.events.<stage>`, plus `rai.events.dlq` | stream per stage `rai:events:<stage>`, plus `rai:events:dlq` |
+| Order | per system id (record key) | per stage stream |
+| Format | CloudEvents Kafka binding, structured; binary mode read too | field `ce` holds the event, with id, source, type, systemid and partitionkey beside it |
+| Retention | 7 days on the topic | `MAXLEN ~ 1,000,000` per stream |
+| Settings | `RAI_EVENTS_KAFKA_*`: bootstrap_servers, prefix, partitions, any librdkafka setting (`SECURITY_PROTOCOL`, `SASL_USERNAME`, ...) | `RAI_EVENTS_VALKEY_*`: url (valkeys:// for TLS), prefix, maxlen, consumer, claim_idle_ms |
+
+Both are at least once: an event is acked only after the consumer says its work is durable, acks may come out of
+order without losing an open event, a consumer that dies before its ack gets the events back after a restart (on
+Valkey, another consumer takes them over after `claim_idle_ms`), and repeats keep their id so `Dedupe` can drop them.
+A publish to a sink that is down raises a retryable error within the timeout, so the SDK's spool takes over.
+
+A new backend is a package with a `rai_events.backends` entry point. It proves it behaves the same by running the
+shared contract:
+
+```python
+from rai_events.testing import BackendContract
+
+class TestMyBusContract(BackendContract):
+    @pytest.fixture
+    def make_backend(self):
+        return lambda: MyBusBackend(url="...", prefix="test.")
+```
+
+CI runs the contract on memory, file, a real Kafka 4.1 in KRaft mode, Valkey 8.1, and librdkafka's built-in test
+cluster.
 
 ## What it will do
 

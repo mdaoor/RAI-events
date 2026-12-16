@@ -35,3 +35,65 @@ jobs:
         run: |
           rai-events --version
           rai-events types --stage inference
+
+  backends:
+    # The backend contract on real servers: Kafka in KRaft mode and Valkey
+    runs-on: ubuntu-latest
+    services:
+      kafka:
+        image: apache/kafka:4.1.1
+        ports: ["9092:9092"]
+        env:
+          KAFKA_NODE_ID: 1
+          KAFKA_PROCESS_ROLES: broker,controller
+          KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+          KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+          KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+          KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+          KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+          KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+          KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+          KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+          KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      valkey:
+        image: valkey/valkey:8.1
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "valkey-cli ping" --health-interval 2s --health-timeout 2s --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install with both backends
+        run: python -m pip install ".[test,kafka,valkey]"
+      - name: Wait for Kafka
+        run: |
+          python - <<'PY'
+          import time
+          from confluent_kafka.admin import AdminClient
+          admin = AdminClient({"bootstrap.servers": "localhost:9092"})
+          for _ in range(60):
+              try:
+                  if admin.list_topics(timeout=2).brokers:
+                      break
+              except Exception:
+                  time.sleep(1)
+          else:
+              raise SystemExit("Kafka did not start")
+          PY
+      - name: Backend contract on Kafka and Valkey
+        env:
+          RAI_TEST_KAFKA: localhost:9092
+          RAI_TEST_VALKEY: valkey://localhost:6379/0
+        run: |
+          mv src src.off
+          python -m pytest tests/test_backends.py -v
+          mv src.off src
+      - name: Backend contract on the Kafka test cluster built into librdkafka
+        env:
+          RAI_TEST_KAFKA: mock
+        run: |
+          mv src src.off
+          python -m pytest tests/test_backends.py -k "Kafka or kafka"
+          mv src.off src

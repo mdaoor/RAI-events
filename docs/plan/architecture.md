@@ -90,9 +90,11 @@ Every transport implements one small protocol. The SDK, gateway, recorder and ev
 ```python
 class Backend(Protocol):
     name: str
-    def publish(self, events: Sequence[Envelope], *, key: str) -> None: ...        # at-least-once
-    def subscribe(self, group: str, stages: Sequence[str]) -> Iterator[Delivery]: ...
-    def ack(self, deliveries: Sequence[Delivery]) -> None: ...                     # only after the work is durable
+    def publish(self, events: Sequence[dict], key: str | None = None) -> None: ...   # at-least-once
+    def subscribe(self, group: str, stages: Iterable[str] | None = None, *, timeout: float | None = 1.0,
+                  max_events: int | None = None) -> Iterator[Delivery]: ...
+    def ack(self, delivery: Delivery) -> None: ...                     # only after the work is durable
+    def reject(self, delivery: Delivery, reason: str) -> None: ...     # to the dead-letter queue, then ack
     def health(self) -> Health: ...
     def close(self) -> None: ...
 ```
@@ -108,9 +110,9 @@ nats = "rai_events_nats:NatsBackend"
 ```
 
 Choice by configuration: `RAI_EVENTS_BACKEND=kafka|valkey|http|file|memory|<plug-in>`, with backend options in
-`RAI_EVENTS_BACKEND_OPTIONS` or `rai-events.yaml`. A shared contract test suite (`tests/backend_contract.py`) runs
-against every backend, plug-ins included: ordering per key, redelivery after a crash before `ack`, duplicate
-handling, dead-letter routing, back-pressure.
+`RAI_EVENTS_<BACKEND>_<OPTION>` variables. A shared contract test suite (`rai_events.testing.BackendContract`, in
+the package so plug-ins can run it) runs against every backend, plug-ins included: ordering per key, redelivery after
+a crash before `ack`, out-of-order acks, duplicate handling, dead-letter routing, back-pressure.
 
 ### 4.2 Kafka
 
