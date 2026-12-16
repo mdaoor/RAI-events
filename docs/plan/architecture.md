@@ -290,6 +290,12 @@ The extension shows, under the cell, which controls the step observed and their 
 - CLI for scripts and CI: `rai-events emit --type rai.killswitch.tested --data @drill.json`.
 - Java, Go, JavaScript, C#, Rust use the official CloudEvents SDKs against the gateway, with types generated from the
   schema bundle.
+- As built in phase 8: `src/rai_events/gateway/` (`core.py` has no web dependency; `app.py` is the FastAPI route).
+  `authtype` is `api_key` and `authid` is `producer:<id>`. A batch is judged event by event: 202 when any event is
+  accepted, with the refusals listed; 403 when every event was outside the token's grants. An event without
+  `systemid` is refused unless the token's systems include `*`. Run inside the registry service
+  (`rai-events registry serve --with-gateway`) or on its own (`rai-events gateway`, which reads the registry over
+  HTTP with a `service` token).
 
 ## 8. Evidence recorder
 
@@ -371,6 +377,14 @@ daily digest can answer "every record that gives evidence for AI Act Art. 27 for
   registry can take over later).
 - `GET /api/v1/event-schemas/bundle` (ETag) feeds the SDKs, gateway, recorder and evaluator.
 - Roles `schema_admin` and `schema_approver`, mapped to the RAI server's role model.
+- As built in phase 8: `src/rai_events/registry/` (`store.py` with SQLAlchemy, so SQLite or PostgreSQL; `compat.py`,
+  the compatibility check; `xregistry.py`; `app.py` and `admin.py`, the API and the server-rendered admin page). The
+  check treats a schema as accepting a set of events and refuses an edit that accepts fewer (backward), more
+  (forward) or either (full); adding an optional property is allowed under `backward` even when
+  `additionalProperties` is false, because old events never carry it. The catalog's last-7-days column counts what
+  the gateway accepted and refused per type. The admin page signs people in with their registry token and keeps an
+  HMAC-signed, `SameSite=Strict` cookie for eight hours; every form and the page's own API calls carry a CSRF token.
+  `x-rai-sensitivity` and `x-cover` pass through as annotations; they are not enforced yet.
 
 ## 10. Security and privacy
 

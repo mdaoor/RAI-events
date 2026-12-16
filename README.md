@@ -302,6 +302,47 @@ In a notebook, `rai.controls(context=...)` evaluates the events the session just
 CI runs `rai-events controls check` and `tests/test_controls_coverage.py`: a rule that names an event type, an event
 field or a handover input that does not exist fails the build.
 
+## Try phase 8: the schema registry, its admin page and the gateway
+
+```bash
+pip install "rai-events[registry]"
+rai-events registry hash-token                  # asks for a token, prints its SHA-256 for the people file
+rai-events registry serve --db sqlite:///registry.db --people people.yaml --with-gateway
+# admin page on http://127.0.0.1:8090/admin, API on /api/v1/event-schemas, events on POST /v1/events
+rai-events registry producer credit-api --types 'rai.inference.*' --systems "$SYSTEM_ID" --sources '/apps/credit/*'
+rai-events registry export --format xregistry --out schemas.xregistry.json
+rai-events gateway --registry https://registry.internal --spool /var/spool/rai-events   # a gateway on its own
+```
+
+`people.yaml` lists who may use the registry, by the SHA-256 of their token, with registry roles (`schema_admin`,
+`schema_approver`, `reader`) or the RAI server's roles (`admin`, `governance`, `platform`, `service`):
+
+```yaml
+people:
+  - {name: Dana, token_sha256: 3f1c..., roles: [platform]}      # writes schemas and producers
+  - {name: Omar, token_sha256: 9ab2..., roles: [governance]}    # second person for core types and major versions
+  - {name: gateway-eu, token_sha256: 77de..., roles: [service]} # reads the schema and producer bundles
+```
+
+The core types that ship with the package load as protected versions. Custom types (outside `rai.*`) start as a draft
+from a template for their stage. Every edit is saved as a draft and checked against the active version under the
+type's compatibility mode (`backward` by default): a change that would make old events or old consumers fail, such as a
+new required field, a tighter limit, a removed enum value or a changed type, is refused unless it is saved as a new
+major version. Activating a new major version, or any new version of a core type, needs a second person with
+`schema_approver`; the person who wrote the draft cannot activate it. A type that was ever active is deprecated, then
+retired, never deleted.
+
+A producer token is created once and shown once; the registry keeps only its SHA-256. Each token names the sources,
+types and systems it may emit for (`*` matches anything). The gateway refuses any event outside those grants with 403,
+checks the rest against the active schema, overwrites `authtype` and `authid` with the producer's identity, and
+publishes to the configured backend. With `--spool` it keeps accepted events on disk while the bus is down and sends
+them first when it is back. Schemas and producers come from `GET /api/v1/event-schemas/bundle` and
+`GET /api/v1/producers/bundle`, both with ETags, and a gateway keeps working on its last copy if the registry is down.
+
+Import and export use the CloudEvents [xRegistry](https://github.com/xregistry/spec) format (schema groups and message
+groups per stage) or a folder of `*.schema.json`. An import never activates anything: each new or changed schema becomes
+a draft that goes through the same checks.
+
 ## Build order
 
 Each phase is one pull request with tests, merged once CI passes. Nothing is tagged or released without your yes.
