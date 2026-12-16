@@ -261,8 +261,9 @@ broken link, a wrong lock or an orphan. Without a bucket, `RAI_EVENTS_EVIDENCE_S
 RAI_EVENTS_EVIDENCE_PATH=./evidence rai-events recorder --allow-unlocked` writes to a folder for development. The
 layout and the crash rules are in [docs/plan/architecture.md](docs/plan/architecture.md#8-evidence-recorder).
 
-CI kills the recorder with `SIGKILL` in the middle of a segment and restarts it, on a folder, moto, MinIO 2025-04 and
-SeaweedFS 4.57, over the file bus, Valkey and Kafka: every event is recorded exactly once and the chain verifies.
+CI kills the recorder with `SIGKILL` in the middle of a segment and restarts it, on a folder, moto, MinIO and SeaweedFS 4.57,
+over the file bus, Valkey and Kafka: every event is recorded exactly once and the chain verifies. MinIO no longer
+publishes community images or binaries, so CI and the compose file build its last open-source commit (Feb 2026).
 
 ## Build order
 

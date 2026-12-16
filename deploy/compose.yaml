@@ -25,7 +25,7 @@ services:
     image: valkey/valkey:8.1
     ports: ["127.0.0.1:6379:6379"]
   minio:
-    image: quay.io/minio/minio:RELEASE.2025-04-22T22-12-26Z   # no longer on Docker Hub
+    build: {context: ., dockerfile: minio.Dockerfile}   # MinIO publishes no community image any more
     command: server /data
     ports: ["127.0.0.1:9000:9000"]
     environment:
