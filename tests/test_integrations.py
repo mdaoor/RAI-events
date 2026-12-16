@@ -90,6 +90,9 @@ def test_opa_decision_log_entries_become_policy_events(rai):
     emit_decisions(rai, [entry])
     (event,) = sent(rai)
     assert event["time"] == "2026-12-16T09:00:00.123456Z" and event["evidenceclass"] == "governance"
+    emit_decisions(rai, [dict(entry, decision_id="d-2", timestamp="2026-12-16T09:00:01.5Z")])
+    (later,) = [e for e in sent(rai) if e["data"]["decision_id"] == "d-2"]
+    assert later["time"] == "2026-12-16T09:00:01.500000Z"   # any RFC 3339 fraction, on every Python
     assert read_log_body(gzip.compress(b'[{"a": 1}]')) == [{"a": 1}]
     with pytest.raises(ValueError):
         read_log_body(b'"no"')

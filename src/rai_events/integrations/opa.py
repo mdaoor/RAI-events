@@ -81,10 +81,10 @@ def emit_decisions(rai: Any, entries: Iterable[Mapping[str, Any]]) -> list[str]:
 
 
 def _rfc3339(value: str) -> str:
-    # OPA writes nanoseconds ("2026-12-16T10:00:00.123456789Z"); the envelope takes up to microseconds
+    # OPA writes up to nanoseconds ("2026-12-16T10:00:00.123456789Z", or ".5Z"); the envelope takes microseconds
     if "." in value and value.endswith("Z"):
         head, frac = value[:-1].split(".", 1)
-        return f"{head}.{frac[:6]}Z"
+        return f"{head}.{frac[:6].ljust(6, '0')}Z"
     return value
 
 

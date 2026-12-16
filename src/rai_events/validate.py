@@ -46,8 +46,11 @@ class Problem:
 def _is_date_time(s: str) -> bool:
     if not _DATE_TIME.match(s):
         return False
+    text = s.replace("Z", "+00:00").replace("z", "+00:00").replace("t", "T")
+    # Python 3.10's fromisoformat takes only 3 or 6 fraction digits; RFC 3339 allows any number
+    text = re.sub(r"\.(\d+)", lambda m: "." + m.group(1)[:6].ljust(6, "0"), text, count=1)
     try:
-        _dt.datetime.fromisoformat(s.replace("Z", "+00:00").replace("z", "+00:00").replace("t", "T"))
+        _dt.datetime.fromisoformat(text)
         return True
     except ValueError:
         return False
