@@ -16,6 +16,8 @@ classifiers = [
 
 [project.optional-dependencies]
 test = ["pytest>=7"]
+kafka = ["confluent-kafka>=2.4"]
+valkey = ["valkey>=6"]
 
 [project.scripts]
 rai-events = "rai_events.cli:main"
@@ -24,6 +26,8 @@ rai-events = "rai_events.cli:main"
 memory = "rai_events.backends.memory:MemoryBackend"
 file = "rai_events.backends.file:FileBackend"
 http = "rai_events.backends.http:HttpBackend"
+kafka = "rai_events.backends.kafka:KafkaBackend"
+valkey = "rai_events.backends.valkey:ValkeyBackend"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -2,6 +2,7 @@
 
     <path>/events/<stage>.ndjson       one event per line
     <path>/offsets/<group>/<stage>     the byte offset this group has acknowledged
+    <path>/events/dlq.ndjson           dead letters: {"event", "reason", "from_stage", "group", "time"}
 
 Good for a laptop, CI and a single host. Several processes may publish to the same directory: each write is one
 append under an exclusive lock.
@@ -14,7 +15,7 @@ import time
 from pathlib import Path
 from typing import Iterable, Iterator, Sequence
 
-from . import BackendError, Delivery, Health
+from . import DLQ, BackendError, Delivery, Health, dead_letter
 
 try:   # POSIX
     import fcntl
@@ -48,6 +49,7 @@ class FileBackend:
     def __init__(self, path: str | os.PathLike = ".rai-events", poll: float | str = 0.2) -> None:
         self.root = Path(path)
         self.poll = float(poll)
+        self._done: dict[tuple[str, str], dict[int, int]] = {}   # acked out of order: start -> end, per group/stage
 
     def _file(self, stage: str) -> Path:
         return self.root / "events" / f"{_safe(stage)}.ndjson"
@@ -57,6 +59,9 @@ class FileBackend:
         for event in events:
             line = json.dumps(event, ensure_ascii=False, separators=(",", ":"))
             by_stage.setdefault(str(event.get("stage", "platform")), []).append(line + "\n")
+        self._append(by_stage)
+
+    def _append(self, by_stage: dict[str, list[str]]) -> None:
         try:
             for stage, lines in by_stage.items():
                 path = self._file(stage)
@@ -81,21 +86,22 @@ class FileBackend:
         except (OSError, ValueError):
             return 0
 
-    def subscribe(self, group: str, stages: Iterable[str] | None = None, *, timeout: float = 1.0,
+    def subscribe(self, group: str, stages: Iterable[str] | None = None, *, timeout: float | None = 1.0,
                   max_events: int | None = None) -> Iterator[Delivery]:
         _safe(group)
         sent = 0
-        deadline = time.monotonic() + timeout
+        deadline = None if timeout is None else time.monotonic() + timeout
         read_to: dict[str, int] = {}
         while True:
             found = False
             folder = self.root / "events"
-            names = [s for s in stages] if stages else sorted(p.stem for p in folder.glob("*.ndjson"))
+            names = [s for s in stages] if stages else sorted(p.stem for p in folder.glob("*.ndjson") if p.stem != DLQ)
             for stage in names:
                 path = self._file(stage)
                 if not path.is_file():
                     continue
                 pos = max(self._offset(group, stage), read_to.get(stage, 0))
+                skip = self._done.get((group, stage), {})
                 with open(path, "rb") as f:
                     f.seek(pos)
                     for raw in f:
@@ -103,30 +109,49 @@ class FileBackend:
                             break   # a write in progress; read it next time
                         start, pos = pos, pos + len(raw)
                         read_to[stage] = pos
+                        if start in skip:
+                            continue   # acked already, out of order
                         found = True
                         try:
                             event = json.loads(raw)
                         except ValueError:
                             event = {"type": "rai.event.unreadable", "stage": stage,
                                      "data": {"raw": raw.decode("utf-8", "replace")}}
-                        yield Delivery(event, stage, (start, pos), group)
+                        info: dict = {}
+                        if stage == DLQ and isinstance(event.get("event"), dict):
+                            info = {k: v for k, v in event.items() if k != "event"}
+                            event = event["event"]
+                        yield Delivery(event, stage, (start, pos), group, info=info)
                         sent += 1
                         if max_events is not None and sent >= max_events:
                             return
             if not found:
-                if time.monotonic() >= deadline:
+                if deadline is not None and time.monotonic() >= deadline:
                     return
                 time.sleep(self.poll)
 
     def ack(self, delivery: Delivery) -> None:
-        _start, end = delivery.offset
+        start, end = delivery.offset
+        done = self._done.setdefault((delivery.group, delivery.stage), {})
+        done[start] = end
+        committed = self._offset(delivery.group, delivery.stage)
+        new = committed
+        while new in done:          # out-of-order acks: only the finished run from the oldest open line counts
+            new = done.pop(new)
+        for old in [k for k in done if k < new]:
+            del done[old]
+        if new <= committed:
+            return
         path = self._offset_file(delivery.group, delivery.stage)
         path.parent.mkdir(parents=True, exist_ok=True)
-        if end <= self._offset(delivery.group, delivery.stage):
-            return
         tmp = path.with_suffix(".tmp")
-        tmp.write_text(str(end))
+        tmp.write_text(str(new))
         os.replace(tmp, path)
+
+    def reject(self, delivery: Delivery, reason: str) -> None:
+        line = json.dumps(dead_letter(delivery, reason), ensure_ascii=False, separators=(",", ":"))
+        self._append({DLQ: [line + "\n"]})
+        self.ack(delivery)
 
     def health(self) -> Health:
         try:
