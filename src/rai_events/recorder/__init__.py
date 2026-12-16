@@ -14,8 +14,8 @@ from .merkle import proof, root, verify_proof
 from .recorder import Recorder, RecorderError
 from .registrar import HttpRegistrar, MemoryRegistrar, NullRegistrar, Registrar, registrar_from_env
 from .store import DirStore, IntegrityError, ObjectStore, S3Store, StoreError, store_from_env
-from .verify import Report, prove, verify
+from .verify import Report, prove, recorded_events, verify
 
 __all__ = ["Recorder", "RecorderError", "ObjectStore", "S3Store", "DirStore", "StoreError", "IntegrityError",
            "store_from_env", "Registrar", "NullRegistrar", "MemoryRegistrar", "HttpRegistrar", "registrar_from_env",
-           "verify", "prove", "Report", "build_anchor", "anchor_pending", "root", "proof", "verify_proof"]
+           "verify", "prove", "recorded_events", "Report", "build_anchor", "anchor_pending", "root", "proof", "verify_proof"]

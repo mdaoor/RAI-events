@@ -1,0 +1,64 @@
+name: RAI handover events
+description: >
+  Send the events of a handover change (section, row and gate events) to the RAI event bus, so every handover
+  version is recorded as evidence. Run it after ai-handover validate in the job that checks the handover.
+inputs:
+  file:
+    description: The handover file (YAML or JSON), relative to the repository root.
+    required: true
+  base-ref:
+    description: The git ref of the version before (default the pull request base, else the previous commit).
+    required: false
+    default: ""
+  gates:
+    description: Comma-separated gates to validate with ai-handover (needs ai-handover installed), such as G1,G2.
+    required: false
+    default: ""
+  fail-on-gates:
+    description: Fail the step when a validated gate is not ready.
+    required: false
+    default: "false"
+  env:
+    description: The environment name put on the events.
+    required: false
+    default: dev
+  package:
+    description: Where to install rai-events from (a pip requirement).
+    required: false
+    default: "rai-events[ci,valkey,kafka] @ git+https://github.com/mdaoor/RAI-events"
+  dry-run:
+    description: Print the events instead of sending them.
+    required: false
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - name: Install rai-events
+      shell: bash
+      env:
+        PACKAGE: ${{ inputs.package }}
+      run: python -m pip install --quiet "$PACKAGE" pyyaml
+    - name: Send the handover events
+      shell: bash
+      env:
+        FILE: ${{ inputs.file }}
+        BASE_REF: ${{ inputs.base-ref }}
+        GATES: ${{ inputs.gates }}
+        FAIL_ON_GATES: ${{ inputs.fail-on-gates }}
+        RAI_ENV: ${{ inputs.env }}
+        DRY_RUN: ${{ inputs.dry-run }}
+        PR_BASE: ${{ github.base_ref }}
+      run: |
+        set -euo pipefail
+        args=(handover events "$FILE" --env "$RAI_ENV")
+        base="$BASE_REF"
+        if [ -z "$base" ] && [ -n "$PR_BASE" ]; then
+          git fetch --quiet --depth=50 origin "$PR_BASE" || true
+          base="origin/$PR_BASE"
+        fi
+        if [ -z "$base" ] && git rev-parse --quiet --verify HEAD~1 >/dev/null; then base="HEAD~1"; fi
+        if [ -n "$base" ]; then args+=(--old-git "$base"); fi
+        if [ -n "$GATES" ]; then args+=(--gates "$GATES"); fi
+        if [ "$FAIL_ON_GATES" = "true" ]; then args+=(--fail-on-gates); fi
+        if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+        rai-events "${args[@]}"

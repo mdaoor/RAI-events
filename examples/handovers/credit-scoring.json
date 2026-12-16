@@ -1,0 +1,1448 @@
+{
+ "apiVersion": "ai-handover/v3",
+ "kind": "Handover",
+ "metadata": {
+  "form": "ml"
+ },
+ "sections": {
+  "project": {
+   "system_id": "5b0c2f8e-6a3d-4c8e-9f12-8d4b7e1a0c31",
+   "name": "Credit scoring",
+   "repo_id": "abc",
+   "description": "Scores consumer loan applications for default risk.",
+   "version": "3.5.0",
+   "lifecycle_stage": "design",
+   "record_status": "approved",
+   "config_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "business_owner": "Demo: business owner",
+   "ds_owner": "Demo: ds owner",
+   "eng_owner": "Demo: eng owner",
+   "support_owner": "Demo: support owner",
+   "governance_contact": "Demo: governance contact",
+   "repo_url": "https://docs.example.org/demo",
+   "channels": "Demo: channels",
+   "go_live": "2026-12-01",
+   "geographies": "Demo: geographies",
+   "review_last": "2026-12-01",
+   "review_next": "2026-12-01",
+   "reviewers": "Demo: reviewers",
+   "repo_passthrough": "Demo: repo passthrough"
+  },
+  "purpose": {
+   "intended_purpose": "Demo: intended purpose",
+   "intended_uses": [
+    {
+     "use": "value-0",
+     "users": "Demo: intended uses.users",
+     "task": "Demo: intended uses.task",
+     "context": "Demo: intended uses.context",
+     "fitness_evidence": "Demo: intended uses.fitness evidence"
+    }
+   ],
+   "stakeholders": [
+    {
+     "stakeholder": "Demo: stakeholders.stakeholder",
+     "type": "Direct",
+     "intended_use": "value-0",
+     "benefits": "Demo: stakeholders.benefits",
+     "harms": "Demo: stakeholders.harms",
+     "mitigation": "Demo: stakeholders.mitigation",
+     "risk": "risk-unfair-outcomes"
+    }
+   ],
+   "error_impact": [
+    {
+     "error_type": "False positive",
+     "meaning": "Demo: error impact.meaning",
+     "who_is_harmed": "Demo: error impact.who is harmed",
+     "harm": "Demo: error impact.harm",
+     "mitigation": "Demo: error impact.mitigation"
+    },
+    {
+     "error_type": "False negative",
+     "meaning": "Demo: error impact.meaning",
+     "who_is_harmed": "Demo: error impact.who is harmed",
+     "harm": "Demo: error impact.harm",
+     "mitigation": "Demo: error impact.mitigation"
+    }
+   ],
+   "pattern": [
+    "Chat assistant"
+   ],
+   "interacts_with": [
+    "Customers / public"
+   ],
+   "output_users": "Demo: output users",
+   "affected_people": "Demo: affected people",
+   "decision_type": "Fully automated",
+   "significant_effect": "Yes",
+   "tech_readiness": "Proven in production for this task",
+   "task_complexity": "Simple and well defined",
+   "deployment_complexity": "Controlled and predictable",
+   "languages": "Demo: languages",
+   "out_of_scope": "Demo: out of scope"
+  },
+  "business_value": {
+   "value_type": "Revenue uplift",
+   "expected_annual_value": "12.5",
+   "currency": "EGP",
+   "confidence": "Low",
+   "assumptions": "Demo: assumptions",
+   "kpis": [
+    {
+     "kpi": "Demo: kpis.kpi",
+     "unit": "Demo: kpis.unit",
+     "baseline": "12.5",
+     "target": "12.5",
+     "direction": "Increase",
+     "method": "A/B test",
+     "measurement_url": "https://docs.example.org/demo",
+     "frequency": "Daily",
+     "owner": "Demo: kpis.owner"
+    }
+   ],
+   "value_job_url": "https://docs.example.org/demo",
+   "value_start_date": "2026-12-01",
+   "dashboard_ref": "https://docs.example.org/demo"
+  },
+  "regulatory": {
+   "prohibited_screen": [
+    "None of these"
+   ],
+   "annex_i_product": "No",
+   "annex_iii": [
+    "Essential services (credit scoring, life/health insurance pricing)"
+   ],
+   "annex_iii_points": [],
+   "art6_3_exemption": "Not claimed",
+   "art6_3_decided_by": "Demo: art6 3 decided by",
+   "art6_3_record": "Demo: art6 3 record",
+   "sensitive_use": [
+    "Consequential impact on legal position or life opportunities"
+   ],
+   "sensitive_use_review": "Demo: sensitive use review",
+   "profiling": "Yes",
+   "risk_tier": "high",
+   "risk_tier_basis": "Demo: risk tier basis",
+   "role": "Provider (we build it)",
+   "value_chain": "No",
+   "public_service": "Yes — a public authority or body",
+   "provider_ifu_url": "https://docs.example.org/demo",
+   "input_data_control": "Demo: input data control",
+   "provider_informed_route": "Demo: provider informed route",
+   "workers_informed": "Yes",
+   "affected_people_informed": "Yes",
+   "explanation_route": "Demo: explanation route",
+   "gpai_status": "Downstream user of a vendor / open model",
+   "placed_on_market": "Before 2 Aug 2026",
+   "finetune_ratio": "Demo: finetune ratio",
+   "disclosure": "Yes",
+   "marking": "Yes",
+   "marking_method": "Demo: marking method",
+   "art50_3_notice": "Yes",
+   "art50_4_label": "Yes",
+   "personal_data": "Yes",
+   "dpia_ref": "Demo: dpia ref",
+   "art22_basis": "N/A",
+   "fria": "Yes",
+   "fria_ref": "Demo: fria ref",
+   "fria_elements": [
+    "(a) The processes where the system is used, in line with its purpose",
+    "(b) How long and how often it is used",
+    "(c) The groups of people likely to be affected",
+    "(d) The specific risks of harm to those groups",
+    "(e) The human oversight measures, as the instructions for use describe",
+    "(f) What we do if the risks happen, including governance and complaints"
+   ],
+   "fria_notified_on": "2026-12-01",
+   "legal_screen_by": "Demo: legal screen by",
+   "legal_screen_date": "2026-12-01",
+   "frameworks": [
+    "nist_ai_rmf"
+   ]
+  },
+  "solution_architecture": {
+   "overview": "Demo: overview",
+   "layers": [
+    {
+     "layer": "Channels",
+     "components": "Web, Mobile app, Call centre",
+     "ai_components": "Demo: layers.ai components",
+     "notes": "Demo: layers.notes"
+    },
+    {
+     "layer": "Business applications",
+     "components": "Origination system, CRM",
+     "ai_components": "Demo: layers.ai components",
+     "notes": "Demo: layers.notes"
+    },
+    {
+     "layer": "AI services",
+     "components": "Scoring API, Feature service, Batch scoring",
+     "ai_components": "Scoring API, Batch scoring",
+     "notes": "Demo: layers.notes"
+    },
+    {
+     "layer": "Data platform",
+     "components": "Feature store, Data lake, Model registry",
+     "ai_components": "Demo: layers.ai components",
+     "notes": "Demo: layers.notes"
+    },
+    {
+     "layer": "Infrastructure",
+     "components": "Kubernetes, Monitoring, CI/CD",
+     "ai_components": "Demo: layers.ai components",
+     "notes": "Demo: layers.notes"
+    }
+   ],
+   "design_doc_url": "https://docs.example.org/demo"
+  },
+  "contracts": {
+   "inputs": [
+    {
+     "name": "crm_applications",
+     "path": "contracts/crm_applications.yaml",
+     "url": "https://catalog.example.com/c",
+     "version": "Demo: inputs.version",
+     "role": "Training",
+     "collection_method": "Demo: inputs.collection method",
+     "labelling_method": "Demo: inputs.labelling method",
+     "owner": "Demo: inputs.owner",
+     "system": "Demo: inputs.system",
+     "format": "Table",
+     "delivery": "Batch",
+     "freshness_sla": "Demo: inputs.freshness sla",
+     "retention": "Demo: inputs.retention",
+     "licence": "Demo: inputs.licence",
+     "classification": "public",
+     "contains_pii": "Yes",
+     "description": "Demo: inputs.description",
+     "quality_rules": "Demo: inputs.quality rules",
+     "schema": [
+      {
+       "name": "Demo: inputs.schema.name",
+       "type": "Demo: inputs.schema.type",
+       "required": "Yes",
+       "pii": "No",
+       "description": "Demo: inputs.schema.description",
+       "constraints": "Demo: inputs.schema.constraints"
+      }
+     ]
+    },
+    {
+     "name": "credit_scores",
+     "path": "contracts/credit_scores.yaml",
+     "url": "https://catalog.example.com/c",
+     "version": "Demo: inputs.version",
+     "role": "Training",
+     "collection_method": "Demo: inputs.collection method",
+     "labelling_method": "Demo: inputs.labelling method",
+     "owner": "Demo: inputs.owner",
+     "system": "Demo: inputs.system",
+     "format": "Table",
+     "delivery": "Batch",
+     "freshness_sla": "Demo: inputs.freshness sla",
+     "retention": "Demo: inputs.retention",
+     "licence": "Demo: inputs.licence",
+     "classification": "public",
+     "contains_pii": "Yes",
+     "description": "Demo: inputs.description",
+     "quality_rules": "Demo: inputs.quality rules",
+     "schema": [
+      {
+       "name": "Demo: inputs.schema.name",
+       "type": "Demo: inputs.schema.type",
+       "required": "Yes",
+       "pii": "No",
+       "description": "Demo: inputs.schema.description",
+       "constraints": "Demo: inputs.schema.constraints"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "name": "credit_features",
+     "path": "contracts/credit_features.yaml",
+     "url": "https://catalog.example.com/c",
+     "version": "Demo: features.version",
+     "role": "Training",
+     "collection_method": "Demo: features.collection method",
+     "labelling_method": "Demo: features.labelling method",
+     "owner": "Demo: features.owner",
+     "system": "Demo: features.system",
+     "format": "Table",
+     "delivery": "Batch",
+     "freshness_sla": "Demo: features.freshness sla",
+     "retention": "Demo: features.retention",
+     "licence": "Demo: features.licence",
+     "classification": "public",
+     "contains_pii": "Yes",
+     "description": "Demo: features.description",
+     "quality_rules": "Demo: features.quality rules",
+     "schema": [
+      {
+       "name": "Demo: features.schema.name",
+       "type": "Demo: features.schema.type",
+       "required": "Yes",
+       "pii": "No",
+       "description": "Demo: features.schema.description",
+       "constraints": "Demo: features.schema.constraints"
+      }
+     ]
+    }
+   ],
+   "output": {
+    "name": "decisions_out",
+    "path": "contracts/decisions_out.yaml",
+    "url": "https://catalog.example.com/c",
+    "version": "Demo: output.version",
+    "role": "Training",
+    "collection_method": "Demo: output.collection method",
+    "labelling_method": "Demo: output.labelling method",
+    "owner": "Demo: output.owner",
+    "system": "Demo: output.system",
+    "format": "Table",
+    "delivery": "Batch",
+    "freshness_sla": "Demo: output.freshness sla",
+    "retention": "Demo: output.retention",
+    "licence": "Demo: output.licence",
+    "classification": "public",
+    "contains_pii": "Yes",
+    "description": "Demo: output.description",
+    "quality_rules": "Demo: output.quality rules",
+    "schema": [
+     {
+      "name": "Demo: output.schema.name",
+      "type": "Demo: output.schema.type",
+      "required": "Yes",
+      "pii": "No",
+      "description": "Demo: output.schema.description",
+      "constraints": "Demo: output.schema.constraints"
+     }
+    ]
+   }
+  },
+  "low_level_design": {
+   "inputs_summary": "Demo: inputs summary",
+   "outputs_summary": "Demo: outputs summary",
+   "sources": [
+    {
+     "name": "Demo: sources.name",
+     "direction": "Input",
+     "system": "Demo: sources.system",
+     "contract": "crm_applications",
+     "refresh": "Demo: sources.refresh",
+     "notes": "Demo: sources.notes"
+    }
+   ],
+   "workflow": [
+    {
+     "step": "1",
+     "name": "Load source data",
+     "type": "Ingest",
+     "input": "Demo: workflow.input",
+     "output": "Demo: workflow.output",
+     "contract": "crm_applications",
+     "runs_in": "Demo: workflow.runs in",
+     "owner": "Demo: workflow.owner"
+    },
+    {
+     "step": "2",
+     "name": "Check data quality",
+     "type": "Validate",
+     "input": "Demo: workflow.input",
+     "output": "Demo: workflow.output",
+     "contract": "crm_applications",
+     "runs_in": "Demo: workflow.runs in",
+     "owner": "Demo: workflow.owner"
+    },
+    {
+     "step": "3",
+     "name": "Build features",
+     "type": "Feature engineering",
+     "input": "Demo: workflow.input",
+     "output": "Demo: workflow.output",
+     "contract": "crm_applications",
+     "runs_in": "Demo: workflow.runs in",
+     "owner": "Demo: workflow.owner"
+    },
+    {
+     "step": "4",
+     "name": "Score",
+     "type": "Inference",
+     "input": "Demo: workflow.input",
+     "output": "Demo: workflow.output",
+     "contract": "crm_applications",
+     "runs_in": "Demo: workflow.runs in",
+     "owner": "Demo: workflow.owner"
+    },
+    {
+     "step": "5",
+     "name": "Apply threshold and reason codes",
+     "type": "Post-processing",
+     "input": "Demo: workflow.input",
+     "output": "Demo: workflow.output",
+     "contract": "crm_applications",
+     "runs_in": "Demo: workflow.runs in",
+     "owner": "Demo: workflow.owner"
+    },
+    {
+     "step": "6",
+     "name": "Publish result",
+     "type": "Publish",
+     "input": "Demo: workflow.input",
+     "output": "Demo: workflow.output",
+     "contract": "crm_applications",
+     "runs_in": "Demo: workflow.runs in",
+     "owner": "Demo: workflow.owner"
+    }
+   ],
+   "feature_notes": "Demo: feature notes",
+   "use_cases": [
+    {
+     "name": "value-0",
+     "actors": "Demo: use cases.actors",
+     "goal": "Demo: use cases.goal",
+     "trigger": "Demo: use cases.trigger",
+     "preconditions": "Demo: use cases.preconditions",
+     "main_flow": [
+      {
+       "actor": "Demo: use cases.main flow.actor",
+       "action": "Demo: use cases.main flow.action"
+      }
+     ],
+     "alternatives": "Demo: use cases.alternatives",
+     "postconditions": "Demo: use cases.postconditions",
+     "intended_use": "value-0"
+    }
+   ],
+   "sequences": [
+    {
+     "name": "value-0",
+     "purpose": "Demo: sequences.purpose",
+     "use_case": "value-0",
+     "participants": [
+      {
+       "name": "Demo: sequences.participants.name",
+       "kind": "Actor"
+      },
+      {
+       "name": "Demo: sequences.participants.name",
+       "kind": "Actor"
+      }
+     ],
+     "messages": [
+      {
+       "from": "Demo: sequences.messages.from",
+       "to": "Demo: sequences.messages.to",
+       "message": "Demo: sequences.messages.message",
+       "kind": "Request",
+       "note": "Demo: sequences.messages.note"
+      }
+     ]
+    }
+   ],
+   "interfaces": [
+    {
+     "name": "value-0",
+     "method": "GET",
+     "path": "/v1/score",
+     "description": "Demo: interfaces.description",
+     "serves": "Demo: interfaces.serves",
+     "consumers": "Demo: interfaces.consumers",
+     "auth": "None",
+     "version": "Demo: interfaces.version",
+     "timeout": "Demo: interfaces.timeout",
+     "rate_limit": "Demo: interfaces.rate limit",
+     "request_sample": "{\"type\": \"object\", \"properties\": {\"score\": {\"type\": \"number\", \"description\": \"0 to 1\"}}, \"required\": [\"score\"]}",
+     "request_schema": "{\"type\": \"object\", \"properties\": {\"score\": {\"type\": \"number\", \"description\": \"0 to 1\"}}, \"required\": [\"score\"]}",
+     "response_sample": "{\"type\": \"object\", \"properties\": {\"score\": {\"type\": \"number\", \"description\": \"0 to 1\"}}, \"required\": [\"score\"]}",
+     "response_schema": "{\"type\": \"object\", \"properties\": {\"score\": {\"type\": \"number\", \"description\": \"0 to 1\"}}, \"required\": [\"score\"]}",
+     "errors": [
+      {
+       "status": "422",
+       "meaning": "Demo: interfaces.errors.meaning",
+       "code": "Demo: interfaces.errors.code"
+      }
+     ]
+    }
+   ]
+  },
+  "provider": {
+   "models": [
+    {
+     "id": "default",
+     "purpose": "Demo: models.purpose",
+     "provider": "Demo: models.provider",
+     "model_name": "Demo: models.model name",
+     "version": "Demo: models.version",
+     "hosting": "unknown",
+     "license": "Demo: models.license",
+     "approved_data_classification": "public",
+     "owner": "Demo: models.owner",
+     "status": "approved",
+     "safety_evidence": "Demo: models.safety evidence",
+     "notes": "Demo: models.notes"
+    }
+   ],
+   "region": "Demo: region",
+   "contract_dpa": "Demo: contract dpa",
+   "provider_docs_url": "https://docs.example.org/demo",
+   "fine_tuning": "Demo: fine tuning",
+   "fallback_model": "Demo: fallback model",
+   "embedding_model": "Demo: embedding model"
+  },
+  "config": {
+   "components": [
+    {
+     "component": "System prompt(s)",
+     "location": "Demo: components.location",
+     "version": "Demo: components.version",
+     "owner": "Demo: components.owner"
+    },
+    {
+     "component": "Prompt templates",
+     "location": "Demo: components.location",
+     "version": "Demo: components.version",
+     "owner": "Demo: components.owner"
+    },
+    {
+     "component": "Tool / function definitions",
+     "location": "Demo: components.location",
+     "version": "Demo: components.version",
+     "owner": "Demo: components.owner"
+    },
+    {
+     "component": "RAG index (corpus version)",
+     "location": "Demo: components.location",
+     "version": "Demo: components.version",
+     "owner": "Demo: components.owner"
+    },
+    {
+     "component": "Guardrail configuration",
+     "location": "Demo: components.location",
+     "version": "Demo: components.version",
+     "owner": "Demo: components.owner"
+    },
+    {
+     "component": "Model parameters",
+     "location": "Demo: components.location",
+     "version": "Demo: components.version",
+     "owner": "Demo: components.owner"
+    },
+    {
+     "component": "Agent graph / workflow",
+     "location": "Demo: components.location",
+     "version": "Demo: components.version",
+     "owner": "Demo: components.owner"
+    }
+   ]
+  },
+  "agents": {
+   "agents": [
+    {
+     "name": "Demo: agents.name",
+     "description": "Demo: agents.description",
+     "kind": "deterministic",
+     "classification": "public",
+     "owner": "Demo: agents.owner",
+     "tools": "Demo: agents.tools",
+     "prompt": "Demo: agents.prompt",
+     "model": "Demo: agents.model",
+     "next": "Demo: agents.next",
+     "autonomy": "Suggests only: a person acts",
+     "runs_as": "Demo: agents.runs as",
+     "data_access": "Demo: agents.data access",
+     "memory": "None",
+     "guardrails": "ctrl-data-quality",
+     "approval": "Demo: agents.approval",
+     "limits": "Demo: agents.limits",
+     "on_failure": "Demo: agents.on failure"
+    }
+   ],
+   "max_steps": "12.5",
+   "data_classes": "Demo: data classes"
+  },
+  "data": {
+   "dq_suite": "Demo: dq suite",
+   "data_origin": "Demo: data origin",
+   "data_preparation": "Demo: data preparation",
+   "label_definition": "Demo: label definition",
+   "representativeness": "Demo: representativeness",
+   "bias_examination": "Demo: bias examination",
+   "bias_mitigation": "Demo: bias mitigation",
+   "special_category_data": "No special-category personal data used",
+   "special_category_record": "Demo: special category record",
+   "gaps": "Demo: gaps",
+   "proxies": "Demo: proxies"
+  },
+  "knowledge": {
+   "kb_summary": "Demo: kb summary",
+   "kb_checks": [
+    "Superseded documents removed automatically"
+   ]
+  },
+  "model": {
+   "algorithm": "Demo: algorithm",
+   "feature_list_url": "https://docs.example.org/demo",
+   "training_entry": "Demo: training entry",
+   "artifact_location": "Demo: artifact location",
+   "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "run_id": "Demo: run id",
+   "reproducible": true,
+   "threshold": "Demo: threshold",
+   "retraining": "Demo: retraining",
+   "continual_learning": "No — fixed between releases",
+   "feedback_loop_controls": "Demo: feedback loop controls",
+   "dependencies": "Demo: dependencies"
+  },
+  "tools": {
+   "tools": [
+    {
+     "tool": "Demo: tools.tool",
+     "description": "Demo: tools.description",
+     "mode": "read",
+     "classification": "public",
+     "owner": "Demo: tools.owner",
+     "scope": "Demo: tools.scope",
+     "impact": "Low",
+     "limits": "Demo: tools.limits",
+     "approval": "No",
+     "approver": "Demo: tools.approver",
+     "reversible": "Yes"
+    }
+   ],
+   "autonomy": "No tools / answers only",
+   "identity_checks": "Demo: identity checks",
+   "memory": "Demo: memory",
+   "delegation": "Demo: delegation",
+   "bound_approvals": true
+  },
+  "third_party": {
+   "suppliers": [
+    {
+     "supplier": "Demo: suppliers.supplier",
+     "type": "gpai_provider",
+     "supplies": "Demo: suppliers.supplies",
+     "contract_ref": "Demo: suppliers.contract ref",
+     "incident_contact": "Demo: suppliers.incident contact",
+     "last_review": "2026-12-01"
+    }
+   ],
+   "third_party_none": true
+  },
+  "evaluation": {
+   "eval_job_url": "https://docs.example.org/demo",
+   "eval_report_url": "https://docs.example.org/demo",
+   "eval_adapters": "Demo: eval adapters",
+   "metrics": [
+    {
+     "metric": "AUC",
+     "threshold": "0.80",
+     "result": "0.83",
+     "dataset": "credit-holdout-2026q3"
+    },
+    {
+     "metric": "Recall (positive class)",
+     "threshold": "0.70",
+     "result": "0.74",
+     "dataset": "credit-holdout-2026q3"
+    }
+   ],
+   "fairness": [
+    {
+     "metric": "Demographic parity difference",
+     "group": "age_band",
+     "threshold": "0.05",
+     "result": "0.03"
+    },
+    {
+     "metric": "Equalised odds difference",
+     "group": "age_band",
+     "threshold": "0.05",
+     "result": "0.04"
+    }
+   ],
+   "test_data": "Demo: test data",
+   "robustness": [
+    "Small-noise stability (decision flip rate within limit)"
+   ],
+   "eval_hygiene": [
+    "LLM-as-judge validated against human labels (agreement ≥ 0.8)"
+   ],
+   "test_independence": "Independent team or third party",
+   "explainability_method": "Demo: explainability method",
+   "privacy_metrics": "Demo: privacy metrics"
+  },
+  "risks": {
+   "risk_tolerance_ref": "Demo: risk tolerance ref",
+   "risks": [
+    {
+     "id": "risk-unfair-outcomes",
+     "title": "Unfair outcomes for a protected group",
+     "description": "Demo: risks.description",
+     "category": "fairness",
+     "inherent_likelihood": "low",
+     "inherent_impact": "low",
+     "residual_likelihood": "low",
+     "residual_impact": "low",
+     "mitigations": "ctrl-data-quality",
+     "owner": "Demo: risks.owner",
+     "assessor": "Demo: risks.assessor",
+     "treatment": "mitigate",
+     "accepted_by": "Demo: risks.accepted by",
+     "nist_characteristics": "fair, valid_reliable",
+     "nist_refs": "MAP 5.1, MANAGE 1.3",
+     "status": "assessed",
+     "assessed_on": "2026-12-01",
+     "review_due": "2026-12-01",
+     "notes": "Demo: risks.notes"
+    },
+    {
+     "id": "risk-data-drift",
+     "title": "Performance drops after the data changes",
+     "description": "Demo: risks.description",
+     "category": "reliability",
+     "inherent_likelihood": "low",
+     "inherent_impact": "low",
+     "residual_likelihood": "low",
+     "residual_impact": "low",
+     "mitigations": "ctrl-data-quality",
+     "owner": "Demo: risks.owner",
+     "assessor": "Demo: risks.assessor",
+     "treatment": "mitigate",
+     "accepted_by": "Demo: risks.accepted by",
+     "nist_characteristics": "fair, valid_reliable",
+     "nist_refs": "MAP 5.1, MANAGE 1.3",
+     "status": "assessed",
+     "assessed_on": "2026-12-01",
+     "review_due": "2026-12-01",
+     "notes": "Demo: risks.notes"
+    },
+    {
+     "id": "risk-proxy-features",
+     "title": "Features stand in for a sensitive trait",
+     "description": "Demo: risks.description",
+     "category": "fairness",
+     "inherent_likelihood": "low",
+     "inherent_impact": "low",
+     "residual_likelihood": "low",
+     "residual_impact": "low",
+     "mitigations": "ctrl-data-quality",
+     "owner": "Demo: risks.owner",
+     "assessor": "Demo: risks.assessor",
+     "treatment": "mitigate",
+     "accepted_by": "Demo: risks.accepted by",
+     "nist_characteristics": "fair, valid_reliable",
+     "nist_refs": "MAP 5.1, MANAGE 1.3",
+     "status": "assessed",
+     "assessed_on": "2026-12-01",
+     "review_due": "2026-12-01",
+     "notes": "Demo: risks.notes"
+    },
+    {
+     "id": "risk-personal-data-disclosure",
+     "title": "Personal data is exposed",
+     "description": "Demo: risks.description",
+     "category": "privacy",
+     "inherent_likelihood": "low",
+     "inherent_impact": "low",
+     "residual_likelihood": "low",
+     "residual_impact": "low",
+     "mitigations": "ctrl-data-quality",
+     "owner": "Demo: risks.owner",
+     "assessor": "Demo: risks.assessor",
+     "treatment": "mitigate",
+     "accepted_by": "Demo: risks.accepted by",
+     "nist_characteristics": "fair, valid_reliable",
+     "nist_refs": "MAP 5.1, MANAGE 1.3",
+     "status": "assessed",
+     "assessed_on": "2026-12-01",
+     "review_due": "2026-12-01",
+     "notes": "Demo: risks.notes"
+    },
+    {
+     "id": "risk-unreviewed-change",
+     "title": "A change reaches production without review",
+     "description": "Demo: risks.description",
+     "category": "accountability",
+     "inherent_likelihood": "low",
+     "inherent_impact": "low",
+     "residual_likelihood": "low",
+     "residual_impact": "low",
+     "mitigations": "ctrl-data-quality",
+     "owner": "Demo: risks.owner",
+     "assessor": "Demo: risks.assessor",
+     "treatment": "mitigate",
+     "accepted_by": "Demo: risks.accepted by",
+     "nist_characteristics": "fair, valid_reliable",
+     "nist_refs": "MAP 5.1, MANAGE 1.3",
+     "status": "assessed",
+     "assessed_on": "2026-12-01",
+     "review_due": "2026-12-01",
+     "notes": "Demo: risks.notes"
+    }
+   ],
+   "limitations": "Demo: limitations",
+   "vulnerable_groups": "Demo: vulnerable groups"
+  },
+  "controls": {
+   "controls": [
+    {
+     "id": "ctrl-data-quality",
+     "title": "Data-quality tests gate training",
+     "description": "Demo: controls.description",
+     "type": "preventive",
+     "enforcement": "ci",
+     "status": "planned",
+     "owner": "Demo: controls.owner",
+     "implemented_by": "Demo: controls.implemented by",
+     "evidence": "Demo: controls.evidence",
+     "review_frequency": "per_release",
+     "limitations": "Demo: controls.limitations",
+     "framework_refs": "Demo: controls.framework refs"
+    },
+    {
+     "id": "ctrl-bias-check",
+     "title": "Fairness metrics gate release",
+     "description": "Demo: controls.description",
+     "type": "preventive",
+     "enforcement": "ci",
+     "status": "planned",
+     "owner": "Demo: controls.owner",
+     "implemented_by": "Demo: controls.implemented by",
+     "evidence": "Demo: controls.evidence",
+     "review_frequency": "per_release",
+     "limitations": "Demo: controls.limitations",
+     "framework_refs": "Demo: controls.framework refs"
+    },
+    {
+     "id": "ctrl-eval-gate",
+     "title": "Evaluation thresholds gate release",
+     "description": "Demo: controls.description",
+     "type": "preventive",
+     "enforcement": "ci",
+     "status": "planned",
+     "owner": "Demo: controls.owner",
+     "implemented_by": "Demo: controls.implemented by",
+     "evidence": "Demo: controls.evidence",
+     "review_frequency": "per_release",
+     "limitations": "Demo: controls.limitations",
+     "framework_refs": "Demo: controls.framework refs"
+    },
+    {
+     "id": "ctrl-human-review",
+     "title": "A person reviews adverse decisions",
+     "description": "Demo: controls.description",
+     "type": "preventive",
+     "enforcement": "runtime",
+     "status": "planned",
+     "owner": "Demo: controls.owner",
+     "implemented_by": "Demo: controls.implemented by",
+     "evidence": "Demo: controls.evidence",
+     "review_frequency": "per_release",
+     "limitations": "Demo: controls.limitations",
+     "framework_refs": "Demo: controls.framework refs"
+    },
+    {
+     "id": "ctrl-drift-monitoring",
+     "title": "Drift and performance are monitored",
+     "description": "Demo: controls.description",
+     "type": "detective",
+     "enforcement": "runtime",
+     "status": "planned",
+     "owner": "Demo: controls.owner",
+     "implemented_by": "Demo: controls.implemented by",
+     "evidence": "Demo: controls.evidence",
+     "review_frequency": "per_release",
+     "limitations": "Demo: controls.limitations",
+     "framework_refs": "Demo: controls.framework refs"
+    },
+    {
+     "id": "ctrl-audit-logging",
+     "title": "Every prediction is logged",
+     "description": "Demo: controls.description",
+     "type": "detective",
+     "enforcement": "runtime",
+     "status": "planned",
+     "owner": "Demo: controls.owner",
+     "implemented_by": "Demo: controls.implemented by",
+     "evidence": "Demo: controls.evidence",
+     "review_frequency": "per_release",
+     "limitations": "Demo: controls.limitations",
+     "framework_refs": "Demo: controls.framework refs"
+    },
+    {
+     "id": "ctrl-release-approval",
+     "title": "A named person approves each release",
+     "description": "Demo: controls.description",
+     "type": "directive",
+     "enforcement": "attestation",
+     "status": "planned",
+     "owner": "Demo: controls.owner",
+     "implemented_by": "Demo: controls.implemented by",
+     "evidence": "Demo: controls.evidence",
+     "review_frequency": "per_release",
+     "limitations": "Demo: controls.limitations",
+     "framework_refs": "Demo: controls.framework refs"
+    },
+    {
+     "id": "ctrl-incident-response",
+     "title": "Incidents are handled and learned from",
+     "description": "Demo: controls.description",
+     "type": "corrective",
+     "enforcement": "attestation",
+     "status": "planned",
+     "owner": "Demo: controls.owner",
+     "implemented_by": "Demo: controls.implemented by",
+     "evidence": "Demo: controls.evidence",
+     "review_frequency": "per_release",
+     "limitations": "Demo: controls.limitations",
+     "framework_refs": "Demo: controls.framework refs"
+    }
+   ],
+   "evidence": [
+    {
+     "id": "Demo: evidence.id",
+     "title": "Demo: evidence.title",
+     "type": "test",
+     "ref": "Demo: evidence.ref",
+     "produced_by": "Demo: evidence.produced by",
+     "generated": "Yes",
+     "frequency": "continuous"
+    }
+   ]
+  },
+  "oversight": {
+   "mode": "human-in-loop",
+   "always_human": "Demo: always human",
+   "reviewer_sees": "Demo: reviewer sees",
+   "kill_switch": "Demo: kill switch",
+   "oversight_measures": [
+    "(a) Understand the system's capabilities and limits and spot anomalies",
+    "(b) Stay aware of the risk of over-relying on the output (automation bias)",
+    "(c) Interpret the output correctly",
+    "(d) Decide not to use, disregard, override or reverse the output",
+    "(e) Intervene or stop the system safely"
+   ],
+   "oversight_competence": "Demo: oversight competence",
+   "two_person_verification": "Yes — two people verify each identification before action",
+   "sampling": "Demo: sampling",
+   "roles": "Demo: roles",
+   "contest": "Demo: contest"
+  },
+  "g1_signoff": {
+   "acceptance": [
+    "All required Part A fields complete"
+   ],
+   "signoff": [
+    {
+     "role": "DS / AI owner",
+     "name": "Demo: signoff.name",
+     "decision": "Handed over",
+     "date": "2026-12-01",
+     "evidence": "Demo: signoff.evidence"
+    },
+    {
+     "role": "Engineering owner",
+     "name": "Demo: signoff.name",
+     "decision": "Handed over",
+     "date": "2026-12-01",
+     "evidence": "Demo: signoff.evidence"
+    },
+    {
+     "role": "AI governance",
+     "name": "Demo: signoff.name",
+     "decision": "Handed over",
+     "date": "2026-12-01",
+     "evidence": "Demo: signoff.evidence"
+    }
+   ]
+  },
+  "architecture": {
+   "serving": "Batch",
+   "components": "Demo: components",
+   "environments": "Demo: environments",
+   "slas": "Demo: slas",
+   "budgets": "Demo: budgets",
+   "upstream": "Demo: upstream",
+   "downstream": "Demo: downstream",
+   "fallback": "Demo: fallback",
+   "diagram_url": "https://docs.example.org/demo"
+  },
+  "runtime_controls": {
+   "controls": [
+    "A · Input guard: PII redaction, injection classifier, OPA pre-call"
+   ]
+  },
+  "automation": {
+   "ml_items": [
+    "Training pipeline orchestrated"
+   ],
+   "genai_items": [
+    "CI computes config hash"
+   ],
+   "pipeline_url": "https://docs.example.org/demo"
+  },
+  "metric_acceptance": {
+   "decision": "Approved",
+   "approved_by": "Demo: approved by",
+   "approved_on": "2026-12-01",
+   "evidence_type": "Approval portal record",
+   "evidence_ref": "Demo: evidence ref",
+   "eval_run": "https://docs.example.org/demo",
+   "conditions": "Demo: conditions"
+  },
+  "governance": {
+   "bundle_version": "Demo: bundle version",
+   "decision_id": "Demo: decision id",
+   "gate_result": "allowed",
+   "manifest_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "git_commit": "Demo: git commit",
+   "manifest_environment": "prod",
+   "findings_errors": "0",
+   "findings_warnings": "12.5",
+   "open_items": "Demo: open items",
+   "config_integrity": true,
+   "techdoc_url": "https://docs.example.org/demo",
+   "transparency_url": "https://docs.example.org/demo",
+   "accessibility_ref": "Demo: accessibility ref",
+   "ifu_url": "https://docs.example.org/demo",
+   "conformity": "Demo: conformity",
+   "techdoc_retention_years": "12.5",
+   "provider_established": "In the EU",
+   "authorised_rep": "Demo: authorised rep",
+   "qms_ref": "Demo: qms ref",
+   "harmonised_standards": "Demo: harmonised standards",
+   "techdoc_items": [
+    "1 General description: purpose, versions, hardware, interfaces, instructions for use",
+    "2 Development: methods, design choices, architecture, data, oversight, predetermined changes, testing, cybersecurity",
+    "3 Monitoring, functioning and control: capabilities, limits, accuracy for groups, foreseeable risks, input data",
+    "4 Why the performance metrics are appropriate",
+    "5 The risk management system (Art. 9)",
+    "6 Changes made over the lifecycle",
+    "7 Harmonised standards or other solutions applied",
+    "8 A copy of the EU declaration of conformity",
+    "9 The post-market monitoring system and plan (Art. 72)"
+   ],
+   "ifu_items": [
+    "(a) Provider identity and contact details",
+    "(b)(i) Intended purpose",
+    "(b)(ii) Accuracy, robustness and cybersecurity levels, with the metrics",
+    "(b)(iii) Circumstances, including foreseeable misuse, that can lead to risks",
+    "(b)(iv)-(vii) Explaining outputs, performance for groups, input data specifications, interpreting output",
+    "(c) Changes pre-determined at the conformity assessment",
+    "(d) Human oversight measures",
+    "(e) Compute and hardware needs, expected lifetime, maintenance and updates",
+    "(f) How to collect, store and read the logs"
+   ],
+   "conformity_route": "Internal control (Annex VI)",
+   "notified_body": "Demo: notified body",
+   "declaration_ref": "Demo: declaration ref",
+   "ce_marking": "Affixed to the system, packaging or documents",
+   "eu_db_registration": "Demo: eu db registration",
+   "member_states": "Demo: member states",
+   "exceptions": [
+    {
+     "id": "Demo: exceptions.id",
+     "control": "ctrl-data-quality",
+     "components": "Demo: exceptions.components",
+     "reason": "Demo: exceptions.reason",
+     "compensating_controls": "ctrl-data-quality",
+     "approver": "Demo: exceptions.approver",
+     "granted": "2026-12-01",
+     "expires": "2026-12-01",
+     "ticket": "Demo: exceptions.ticket",
+     "status": "active"
+    }
+   ],
+   "approvals": [
+    {
+     "id": "Demo: approvals.id",
+     "subject_type": "release",
+     "subject": "Demo: approvals.subject",
+     "decision": "approved",
+     "approver": "Demo: approvals.approver",
+     "role": "Demo: approvals.role",
+     "decided_on": "2026-12-01",
+     "expires": "2026-12-01",
+     "conditions": "Demo: approvals.conditions",
+     "ticket": "Demo: approvals.ticket",
+     "evidence": "Demo: approvals.evidence"
+    }
+   ]
+  },
+  "logging": {
+   "log_fields": "Demo: log fields",
+   "log_store": "Demo: log store",
+   "retention_days": "12.5",
+   "masking": true,
+   "canary": true
+  },
+  "monitoring": {
+   "signals": [
+    {
+     "signal": "Feature drift",
+     "method": "PSI per feature",
+     "warning": "> 0.1",
+     "critical": "> 0.2",
+     "action": "Retraining review"
+    },
+    {
+     "signal": "Performance (when labels arrive)",
+     "method": "Demo: signals.method",
+     "warning": "Demo: signals.warning",
+     "critical": "Demo: signals.critical",
+     "action": "Demo: signals.action"
+    },
+    {
+     "signal": "Fairness gap in production",
+     "method": "Demo: signals.method",
+     "warning": "Demo: signals.warning",
+     "critical": "Demo: signals.critical",
+     "action": "Potential incident"
+    },
+    {
+     "signal": "Override rate / review time",
+     "method": "Demo: signals.method",
+     "warning": "Demo: signals.warning",
+     "critical": "Demo: signals.critical",
+     "action": "Oversight review"
+    },
+    {
+     "signal": "Pipeline heartbeat / data freshness",
+     "method": "Demo: signals.method",
+     "warning": "Demo: signals.warning",
+     "critical": "Demo: signals.critical",
+     "action": "Page on-call"
+    }
+   ],
+   "dashboard_url": "https://docs.example.org/demo"
+  },
+  "security": {
+   "ml_items": [
+    "Model artifact signed and verified at deploy"
+   ],
+   "genai_items": [
+    "API keys in vault, rotated"
+   ],
+   "threat_model_url": "https://docs.example.org/demo",
+   "security_frameworks": [
+    "Google SAIF"
+   ],
+   "redteam_report_url": "https://docs.example.org/demo",
+   "redteam_date": "2026-12-01",
+   "redteam_open_high": "0"
+  },
+  "release": {
+   "strategy": "Shadow",
+   "deploy_script": "Demo: deploy script",
+   "rollback_script": "Demo: rollback script",
+   "rollback": "Demo: rollback",
+   "kill_test_date": "2026-12-01",
+   "pilot": "Demo: pilot",
+   "real_world_testing": "No"
+  },
+  "error_catalogue": {
+   "errors": [
+    {
+     "error_id": "95f0f907-6d6f-4df3-b480-fe70ed63aab9",
+     "code": "INPUT_SCHEMA_INVALID",
+     "summary": "Input does not match the data contract",
+     "severity": "Critical",
+     "description": "Demo: errors.description",
+     "detection": "Demo: errors.detection",
+     "user_message": "Demo: errors.user message",
+     "redemption": "Reject the record, log it, alert the source owner",
+     "path": [
+      {
+       "team": "value-0",
+       "action": "Demo: errors.path.action",
+       "after": "Demo: errors.path.after"
+      },
+      {
+       "team": "value-0",
+       "action": "Demo: errors.path.action",
+       "after": "Demo: errors.path.after"
+      }
+     ],
+     "escalation": "Demo: errors.escalation"
+    },
+    {
+     "error_id": "77bdc9fb-d3f7-4fde-89b3-dd1ce36edaa8",
+     "code": "FEATURE_SOURCE_STALE",
+     "summary": "A feature source is older than its freshness limit",
+     "severity": "Critical",
+     "description": "Demo: errors.description",
+     "detection": "Demo: errors.detection",
+     "user_message": "Demo: errors.user message",
+     "redemption": "Use the last valid features if allowed, else fall back",
+     "path": [
+      {
+       "team": "value-0",
+       "action": "Demo: errors.path.action",
+       "after": "Demo: errors.path.after"
+      },
+      {
+       "team": "value-0",
+       "action": "Demo: errors.path.action",
+       "after": "Demo: errors.path.after"
+      }
+     ],
+     "escalation": "Demo: errors.escalation"
+    },
+    {
+     "error_id": "86311352-c052-4a73-98e5-7c2cf230f42b",
+     "code": "MODEL_UNAVAILABLE",
+     "summary": "The model service does not answer",
+     "severity": "Critical",
+     "description": "Demo: errors.description",
+     "detection": "Demo: errors.detection",
+     "user_message": "Demo: errors.user message",
+     "redemption": "Switch to the fallback path",
+     "path": [
+      {
+       "team": "value-0",
+       "action": "Demo: errors.path.action",
+       "after": "Demo: errors.path.after"
+      },
+      {
+       "team": "value-0",
+       "action": "Demo: errors.path.action",
+       "after": "Demo: errors.path.after"
+      }
+     ],
+     "escalation": "Demo: errors.escalation"
+    },
+    {
+     "error_id": "a177037b-3ecb-4fe7-b71d-7695c66e8663",
+     "code": "SCORE_OUT_OF_RANGE",
+     "summary": "The score is outside its valid range",
+     "severity": "Critical",
+     "description": "Demo: errors.description",
+     "detection": "Demo: errors.detection",
+     "user_message": "Demo: errors.user message",
+     "redemption": "Discard the result and route to manual review",
+     "path": [
+      {
+       "team": "value-0",
+       "action": "Demo: errors.path.action",
+       "after": "Demo: errors.path.after"
+      },
+      {
+       "team": "value-0",
+       "action": "Demo: errors.path.action",
+       "after": "Demo: errors.path.after"
+      }
+     ],
+     "escalation": "Demo: errors.escalation"
+    },
+    {
+     "error_id": "7c8dc4c2-d370-4422-8ea4-ff44304ad1ea",
+     "code": "DRIFT_CRITICAL",
+     "summary": "Input drift is above the critical level",
+     "severity": "Critical",
+     "description": "Demo: errors.description",
+     "detection": "Demo: errors.detection",
+     "user_message": "Demo: errors.user message",
+     "redemption": "Open a retraining review",
+     "path": [
+      {
+       "team": "value-0",
+       "action": "Demo: errors.path.action",
+       "after": "Demo: errors.path.after"
+      },
+      {
+       "team": "value-0",
+       "action": "Demo: errors.path.action",
+       "after": "Demo: errors.path.after"
+      }
+     ],
+     "escalation": "Demo: errors.escalation"
+    }
+   ],
+   "teams": [
+    {
+     "team": "value-0",
+     "email": "team@example.com",
+     "responsibility": "Demo: teams.responsibility",
+     "coverage": "Demo: teams.coverage",
+     "acceptance": "Accepted",
+     "accepted_by": "Demo: teams.accepted by",
+     "accepted_on": "2026-12-01",
+     "evidence": "Demo: teams.evidence"
+    }
+   ],
+   "error_handling_ref": "Demo: error handling ref"
+  },
+  "g2_signoff": {
+   "signoff": [
+    {
+     "role": "Engineering owner",
+     "name": "Demo: signoff.name",
+     "decision": "Ready",
+     "date": "2026-12-01",
+     "evidence": "Demo: signoff.evidence"
+    },
+    {
+     "role": "Business owner",
+     "name": "Demo: signoff.name",
+     "decision": "Ready",
+     "date": "2026-12-01",
+     "evidence": "Demo: signoff.evidence"
+    },
+    {
+     "role": "AI governance",
+     "name": "Demo: signoff.name",
+     "decision": "Ready",
+     "date": "2026-12-01",
+     "evidence": "Demo: signoff.evidence"
+    },
+    {
+     "role": "Legal (high-risk / personal data)",
+     "name": "Demo: signoff.name",
+     "decision": "Ready",
+     "date": "2026-12-01",
+     "evidence": "Demo: signoff.evidence"
+    }
+   ]
+  },
+  "service": {
+   "summary": "Demo: summary",
+   "endpoints": "Demo: endpoints",
+   "dashboards": "Demo: dashboards",
+   "runbook_url": "https://docs.example.org/demo",
+   "oncall": "Demo: oncall",
+   "provider_status": "Demo: provider status"
+  },
+  "alerts": {
+   "matrix": [
+    {
+     "alert": "Pipeline failed / no output",
+     "severity": "P1",
+     "first_action": "Re-run per runbook",
+     "escalate": "Engineering",
+     "within": "Demo: matrix.within"
+    },
+    {
+     "alert": "Drift critical",
+     "severity": "P1",
+     "first_action": "Open retraining-review ticket",
+     "escalate": "DS owner",
+     "within": "Demo: matrix.within"
+    },
+    {
+     "alert": "Fairness gap critical",
+     "severity": "P1",
+     "first_action": "Open potential-incident ticket",
+     "escalate": "AI governance + Legal",
+     "within": "Same day"
+    },
+    {
+     "alert": "Endpoint down / latency breach",
+     "severity": "P1",
+     "first_action": "Switch to fallback",
+     "escalate": "Engineering",
+     "within": "Demo: matrix.within"
+    },
+    {
+     "alert": "Complaint about an AI decision",
+     "severity": "P1",
+     "first_action": "Route to human reviewer",
+     "escalate": "Business owner",
+     "within": "Demo: matrix.within"
+    }
+   ]
+  },
+  "incident": {
+   "procedure": "Demo: procedure",
+   "legal_contact": "Demo: legal contact",
+   "corrective_actions": "Demo: corrective actions",
+   "dpo_contact": "Demo: dpo contact",
+   "incidents": [
+    {
+     "id": "Demo: incidents.id",
+     "title": "Demo: incidents.title",
+     "severity": "sev1",
+     "status": "open",
+     "detected": "2026-12-01",
+     "aware_on": "2026-12-01",
+     "closed": "2026-12-01",
+     "components": "Demo: incidents.components",
+     "trace_ids": "Demo: incidents.trace ids",
+     "serious": "yes",
+     "serious_kind": "general",
+     "reported_to": "Demo: incidents.reported to",
+     "reported_on": "2026-12-01",
+     "summary": "Demo: incidents.summary",
+     "root_cause": "Demo: incidents.root cause",
+     "remediation": "Demo: incidents.remediation",
+     "eval_cases_added": "Demo: incidents.eval cases added"
+    }
+   ]
+  },
+  "changes": {
+   "rules": [
+    {
+     "change": "Retrain on new data (same features, same purpose)",
+     "approvers": "DS + Eng",
+     "regate": "Yes",
+     "substantial": "No"
+    },
+    {
+     "change": "New features / algorithm",
+     "approvers": "DS + Eng + Governance",
+     "regate": "Yes + substantial-modification check",
+     "substantial": "No"
+    },
+    {
+     "change": "Threshold change",
+     "approvers": "Business + Governance",
+     "regate": "Yes",
+     "substantial": "No"
+    },
+    {
+     "change": "New use / purpose",
+     "approvers": "Legal",
+     "regate": "Restart at G1",
+     "substantial": "No"
+    }
+   ],
+   "predetermined_changes": "Demo: predetermined changes",
+   "known_issues": "Demo: known issues"
+  },
+  "post_market_monitoring": {
+   "pmm_owner": "Demo: pmm owner",
+   "pmm_cadence": "monthly",
+   "pmm_feedback": "Demo: pmm feedback",
+   "pmm_plan_url": "https://docs.example.org/demo"
+  },
+  "decommission": {
+   "plan": "Demo: plan",
+   "data_retention": "Demo: data retention",
+   "user_notice": "Demo: user notice"
+  },
+  "g3_signoff": {
+   "acceptance": [
+    "Runbook walked through"
+   ],
+   "signoff": [
+    {
+     "role": "Engineering owner",
+     "name": "Demo: signoff.name",
+     "decision": "Handed over",
+     "date": "2026-12-01",
+     "evidence": "Demo: signoff.evidence"
+    },
+    {
+     "role": "Support owner",
+     "name": "Demo: signoff.name",
+     "decision": "Handed over",
+     "date": "2026-12-01",
+     "evidence": "Demo: signoff.evidence"
+    }
+   ]
+  }
+ }
+}

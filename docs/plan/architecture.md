@@ -40,6 +40,13 @@ flowchart LR
 - **ai-handover** keeps the form, its design and its rules. `rai-events` reads the design file; it never copies the rules.
 - **The RAI server** keeps the governance records (systems, risks, controls, approvals, evidence rows, the hash-chained
   audit log). It publishes its own events through the same backends and receives verdicts and evidence links.
+- As built in phase 9: `src/rai_events/handover/events.py` turns a handover version (and the one before it) into
+  section, row and gate events with derived ids, so a rerun of CI sends the same events; the CLI `handover events`
+  and the composite GitHub Action in `integrations/github-action` run it, reading the version before from git.
+  `src/rai_events/integrations/` holds the MLflow, Airflow, OPA, LangGraph and FastAPI adapters; they take the
+  tools' objects duck-typed and import none of the tools. `src/rai_events/links.py` lists the event types that back
+  each of the 38 handover sections; the recorder adds them to each segment's index record as `evidence_sections`
+  (the RAI server does not read that field yet). Gate results need ai-handover installed; nothing from it is copied.
 
 Design rules:
 
@@ -407,6 +414,7 @@ daily digest can answer "every record that gives evidence for AI Act Art. 27 for
 | extras `[gateway]`, `[registry]` | HTTP gateway, schema registry and admin page | FastAPI, uvicorn, SQLAlchemy |
 | extra `[recorder]` | evidence recorder on S3 (SeaweedFS, MinIO, AWS) | `boto3`, `zstandard` |
 | extra `[evaluator]` | control evaluator (phase 7) | PyYAML (rules are YAML; state is SQLite from the standard library) |
+| extras `[ci]`, `[opa]` | the handover CLI for YAML handovers, the OPA decision log route | PyYAML, FastAPI |
 | extra `[otel]`, `[jupyter]` | trace context, notebook magics | OpenTelemetry API, IPython |
 
 - Versioned on its own (starting at 0.1.0), with a pin on the handover design versions it can generate classes for.

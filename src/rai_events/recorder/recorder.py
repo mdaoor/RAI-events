@@ -34,6 +34,7 @@ from typing import Callable, Iterable
 from .. import __version__
 from ..backends import DLQ, Backend, BackendError, Delivery
 from ..envelope import SchemaStore, check, store as schema_store
+from ..links import sections_for_type
 from ..ids import canonical_json
 from . import chain as chains
 from . import layout, merkle
@@ -308,6 +309,7 @@ class Recorder:
             types[e["type"]] = types.get(e["type"], 0) + 1
         sections = sorted({t.split(".", 2)[2][:-len("_declared")] for t in types
                            if t.startswith("rai.handover.") and t.endswith("_declared")})
+        backs = sorted({s for t in types for s in sections_for_type(t)})
         return {"kind": "segment", "manifest_key": layout.manifest_key(manifest["chain"], manifest["seq"]),
                 "manifest_sha256": sha, "chain": manifest["chain"], "seq": manifest["seq"],
                 "segment_key": manifest["segment"]["key"], "segment_sha256": manifest["segment"]["sha256"],
@@ -316,6 +318,7 @@ class Recorder:
                 "first_time": min((e["time"] for e in manifest["events"] if e.get("time")), default=None),
                 "last_time": max((e["time"] for e in manifest["events"] if e.get("time")), default=None),
                 "systems": systems, "types": types, "handover_sections": sections,
+                "evidence_sections": backs,
                 "retention": manifest["retention"]}
 
     def _register(self, record: dict | None = None) -> None:
