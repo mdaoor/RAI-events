@@ -35,6 +35,12 @@ jobs:
         run: |
           rai-events --version
           rai-events types --stage inference
+      - name: Demos with their extras (the notebook through IPython, the FastAPI service through ASGI)
+        run: |
+          python -m pip install ".[test,jupyter,fastapi]"
+          mv src src.off
+          python -m pytest tests/test_demos.py tests/test_journey.py
+          mv src.off src
 
   backends:
     # The backend contract on real servers: Kafka in KRaft mode and Valkey

@@ -323,6 +323,7 @@ that close the EU AI Act and NIST AI RMF gaps (coverage.md).
 |---|---|---|---|---|
 | `rai.experiment.started` | N | both | `experiment_id`, `objective`, `owner`, `datasets[]` (DatasetRef) | operational |
 | `rai.experiment.completed` | N | both | `experiment_id`, `outcome` (`promoted`, `dropped`), `metrics[]`, `candidate` (ModelRef or ConfigRef) | operational |
+| `rai.experiment.failed` | N | both | `experiment_id`, `reason` | operational |
 | `rai.dataset.accessed` | N | both | `dataset` (DatasetRef), `purpose`, `actor`, `legal_basis` | governance |
 
 **data**
@@ -353,6 +354,7 @@ that close the EU AI Act and NIST AI RMF gaps (coverage.md).
 |---|---|---|---|---|
 | `rai.evaluation.started` | N | both | `eval_id`, `target` (ModelRef or ConfigRef), `suite` | operational |
 | `rai.evaluation.completed` | N | both | `eval_id`, `target`, `datasets[]`, `metrics[]`, `fairness[]` (GroupMetric), `passed`, `independence`, `report` | governance |
+| `rai.evaluation.failed` | N | both | `eval_id`, `target`, `reason` | operational |
 | `rai.evaluation.judge_calibrated` | N | GenAI | `judge_model`, `judge_version`, `human_agreement`, `sample_size` | governance |
 | `rai.redteam.completed` | N | GenAI (ML high-risk) | `suite`, `target`, `findings_by_severity`, `open_high`, `report` | governance |
 | `rai.robustness.tested` | N | ML | `target`, `checks[]` (name, passed, value) | governance |
@@ -445,6 +447,17 @@ that close the EU AI Act and NIST AI RMF gaps (coverage.md).
 | `rai.energy.reported` | monitoring | both | `window`, `kwh` or `accelerator_hours`, `region`, `method` | operational |
 | `rai.oversight.trained` | governance | both | `system_id`, `overseer_role`, `course`, `authority_confirmed` | governance |
 
+**Added for the SDK**
+
+A step that has no typed event of its own (`with rai.step(...)`, `%%rai step`) emits these. A step named after a
+domain that has typed events, such as `evaluation` or `redteam`, emits the typed events instead where they exist.
+
+| Type | Stage | Apps | Required `data` | Evidence class |
+|---|---|---|---|---|
+| `rai.step.started` | experiment | both | `step_id`, `name` | operational |
+| `rai.step.completed` | experiment | both | `step_id`, `name`, `duration_s` | operational |
+| `rai.step.failed` | experiment | both | `step_id`, `name`, `duration_s`, `reason` | operational |
+
 ## 7. Counts
 
 | Group | Types |
@@ -453,8 +466,8 @@ that close the EU AI Act and NIST AI RMF gaps (coverage.md).
 | Handover: 38 section types, 3 row types, 12 action types | 53 |
 | Server audit actions without an event today | 64 |
 | Governance model (not already in the line above) | 32 |
-| Lifecycle, exploration to retirement, and platform | 58 |
-| **New types in total** | **206** |
-| **All types** | **234** |
+| Lifecycle, exploration to retirement, platform and SDK steps | 63 |
+| **New types in total** | **211** |
+| **All types** | **239** |
 
 Example payloads for every stage are in event-examples.md.

@@ -32,6 +32,7 @@ from .backends import Backend, BackendError, from_env as backend_from_env, get_b
 from .blocks import to_jsonable
 from .envelope import EventError, SchemaStore, check, complete, make_event, store
 from .ids import uuid7
+from .journey import JourneyMixin
 
 __all__ = ["RaiEvents", "RaiEventsClient", "QueueFull"]
 
@@ -42,18 +43,24 @@ class QueueFull(RuntimeError):
     """The local queue is full and governance_policy is `raise`."""
 
 
-class RaiEvents:
+class RaiEvents(JourneyMixin):
     def __init__(self, backend: Backend | str = "memory", *, source: str, env: str = "dev",
                  systemid: str | None = None, release: str | None = None, sensitivity: str = "internal",
                  queue_size: int = 10_000, batch_size: int = 100, flush_interval: float = 0.5,
                  spool_dir: str | os.PathLike = ".rai-events/spool", governance_policy: str = "spool",
                  retries: int = 3, backoff: float = 0.2, cooldown: float = 5.0, max_cooldown: float = 60.0,
-                 schemas: SchemaStore | None = None, backend_options: Mapping[str, Any] | None = None) -> None:
+                 schemas: SchemaStore | None = None, backend_options: Mapping[str, Any] | None = None,
+                 owner: str | None = None, risk_tier: str | None = None, strict: bool = False,
+                 system_id: str | None = None) -> None:
         if governance_policy not in POLICIES:
             raise ValueError(f"governance_policy must be one of {POLICIES}")
         self.backend: Backend = get_backend(backend, **dict(backend_options or {})) if isinstance(backend, str) \
             else backend
-        self.defaults = {"source": source, "env": env, "systemid": systemid, "release": release,
+        self.owner = owner
+        self.risk_tier = risk_tier
+        self.strict = strict
+        self._journey_init()
+        self.defaults = {"source": source, "env": env, "systemid": systemid or system_id, "release": release,
                          "sensitivity": sensitivity}
         self.schemas = schemas or store()
         self.batch_size = batch_size
@@ -89,6 +96,9 @@ class RaiEvents:
             "release": env.get("RAI_EVENTS_RELEASE"),
             "spool_dir": env.get("RAI_EVENTS_SPOOL_DIR", ".rai-events/spool"),
             "governance_policy": env.get("RAI_EVENTS_GOVERNANCE_POLICY", "spool"),
+            "owner": env.get("RAI_EVENTS_OWNER"),
+            "risk_tier": env.get("RAI_EVENTS_RISK_TIER"),
+            "strict": env.get("RAI_EVENTS_STRICT", "").strip().lower() in ("1", "true", "yes"),
         }
         if "backend" not in overrides:
             kwargs["backend"] = backend_from_env(env)
@@ -209,6 +219,11 @@ class RaiEvents:
                         self._q.task_done()
             else:
                 self._replay_spool()
+            if self._windows:
+                try:
+                    self._send_due_windows()
+                except Exception as exc:   # a summary must never stop the sender
+                    self.last_error = f"window summary: {exc}"
 
     # ------------------------------------------------------------------ spool
     def _to_spool(self, events: list[dict]) -> None:
@@ -268,6 +283,10 @@ class RaiEvents:
     def close(self, timeout: float = 5.0) -> None:
         if self._stop.is_set():
             return
+        try:
+            self.summarize()
+        except Exception as exc:
+            self.last_error = f"window summary: {exc}"
         self.flush(timeout)
         self._stop.set()
         self._thread.join(timeout)

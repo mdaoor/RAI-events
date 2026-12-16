@@ -238,6 +238,12 @@ with rai.step("redteam", suite="owasp-llm-top10") as s:   # any step without a d
     s.result(findings=findings, passed=not findings)
 ```
 
+A step named after a domain with typed events emits those, and `rai.step.started`, `.completed` or `.failed`
+where the catalog has none. Required fields the SDK cannot know are never invented: where a value exists that never
+overstates (an experiment not marked promoted is `dropped`, independence `self`, no explanation or AI notice unless
+declared), the SDK uses it; otherwise the event is held back with a warning, or raises in strict mode, and the step
+still records `rai.step.completed`.
+
 ### 6.4 Controls in code
 
 A control (governance-model.md 4) has an **expected** value, an **observed** value and the **evidence** that proves
@@ -258,7 +264,7 @@ never dropped and can be set to `block` or `raise`.
 ### 6.5 Jupyter
 
 ```python
-%load_ext rai_events                  # reads RAI_* settings or asks once for the system id
+%load_ext rai_events                  # reads RAI_* settings; `%rai system <id>` sets the system id
 %rai status                           # system, gate, controls still waiting for an observation
 ```
 

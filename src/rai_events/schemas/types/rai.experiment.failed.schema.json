@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.experiment.failed:1.0.0",
+  "title": "rai.experiment.failed data",
+  "type": "object",
+  "required": [
+    "experiment_id",
+    "reason"
+  ],
+  "properties": {
+    "experiment_id": {},
+    "reason": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "experiment",
+  "x-evidenceclass": "operational",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

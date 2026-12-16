@@ -3,9 +3,9 @@
 Universal responsible AI (RAI) events: every step of an AI system's life, from the first idea to retirement, recorded
 as a standard CloudEvents event and kept as tamper-evident evidence.
 
-**Status: plan approved; phase 1 (envelope, schemas, validator, file, memory and HTTP backends, SDK, CLI) and phase 2
-(a class for every handover input) merged; phase 3 (Kafka and Valkey backends, backend contract) in review.** One pull
-request per phase.
+**Status: plan approved; phase 1 (envelope, schemas, validator, file, memory and HTTP backends, SDK, CLI), phase 2
+(a class for every handover input) and phase 3 (Kafka and Valkey backends, backend contract) merged; phase 4
+(decorators, steps, controls in code, Jupyter) in review.** One pull request per phase.
 
 ## Try phase 1
 
@@ -32,7 +32,7 @@ with RaiEvents.from_env() as rai:            # returns at once; sending runs on 
 ```
 
 A bad event raises `EventError` in `emit`. When the sink is down, governance events go to a local spool
-(`.rai-events/spool`) and are sent once it answers again; inference samples are dropped and counted. The 234 type
+(`.rai-events/spool`) and are sent once it answers again; inference samples are dropped and counted. The 239 type
 schemas in `src/rai_events/schemas/types` are generated from docs/plan/events.md by `tools/gen_schemas.py`; edit the
 plan, run the tool, and CI checks they agree. Settings: `RAI_EVENTS_BACKEND` (memory, file, http),
 `RAI_EVENTS_FILE_PATH`, `RAI_EVENTS_HTTP_URL`, `RAI_EVENTS_HTTP_TOKEN`, `RAI_EVENTS_SOURCE`, `RAI_EVENTS_ENV`,
@@ -123,6 +123,65 @@ class TestMyBusContract(BackendContract):
 CI runs the contract on memory, file, a real Kafka 4.1 in KRaft mode, Valkey 8.1, and librdkafka's built-in test
 cluster.
 
+## Try phase 4: decorators, steps, controls and Jupyter
+
+```bash
+pip install "rai-events[jupyter]"      # IPython, for the notebook magics; the decorators need nothing extra
+export RAI_EVENTS_SYSTEM_ID=SYS-0042 RAI_EVENTS_BACKEND=file
+```
+
+```python
+from rai_events import RaiEvents
+from rai_events.blocks import DatasetRef, GroupMetric, Metric, ModelRef
+
+rai = RaiEvents.from_env()
+
+@rai.dataset("customers", role="training", licence="internal", contract="customers:1.0")
+def load(): ...                                 # rai.dataset.registered: rows and sha256, never the rows
+
+@rai.training("churn-model", datasets=[DatasetRef("customers")])
+def train(rows, lr=0.1):                        # started (code, params_sha256), then completed or failed
+    return ModelRef("churn-model", "1.0"), {"auc": 0.82}
+
+@rai.guard("CTL-AUC-MIN", metric="auc")         # rai.control.observed for the returned auc
+@rai.evaluation("churn-model:1.0", slices=["region"])
+def evaluate(model, test):
+    write_report("report.html")
+    rai.current().result(report=rai.evidence("report.html"))   # the file's sha256 and location, not its content
+    return [Metric("auc", 0.82, threshold=0.8, passed=True), GroupMetric("tpr_gap", "region", 0.03, passed=True)]
+
+@rai.inference("churn-model:1.0", summary_every="5m", ai_disclosed=True)   # sampled, plus window summaries
+def predict(features, request_id=None): ...
+
+@rai.tool("refund", writes=True)                # rai.tool.invoked, never the arguments
+def refund(order_id, amount): ...
+
+with rai.step("redteam", suite="owasp-llm-top10", target="assistant:2.0") as s:
+    s.result(findings_by_severity={"high": 0}, open_high=0, report=rai.evidence("redteam.html"))
+
+rai.observe("CTL-FAIR-01", value=0.91, unit="ratio")   # evidence: the step that just finished
+```
+
+In a notebook: `%load_ext rai_events`, `%rai status`, and a cell that starts with
+`%%rai step evaluation --target churn-model:1.0` runs as a step; its last value is read like a function's return, and
+the cell and its output are hashed, never sent. [examples/notebook_journey.ipynb](examples/notebook_journey.ipynb) and
+[examples/fastapi_service.py](examples/fastapi_service.py) send a whole journey each; CI runs both.
+
+How it decides what to send:
+
+- A step named after a domain with typed events (`experiment`, `training`, `evaluation`, `redteam`, ...) emits those;
+  any other name emits `rai.step.started`, `.completed` and `.failed`.
+- The SDK fills in ids, timing, the code reference (git repo and commit, file or notebook path, the CI run) and the
+  trace context; one journey shares a `correlationid`.
+- Where a required field has a value that never overstates, the SDK uses it: an experiment that does not say
+  `promoted` is `dropped`, an evaluation's independence is `self`, an inference response has no explanation, no AI
+  notice and no human review unless the decorator says so.
+- Anything else a schema requires and nobody gave is not made up: that event is held back with a `RaiEventsWarning`
+  naming the fields (a step still records `rai.step.completed`, so the journey has no hole). `strict=True` or
+  `RAI_EVENTS_STRICT=1` raises instead; the demos run that way.
+- A decorated function keeps its return value and its exceptions. Inference samples 1% of calls (5% when
+  `RAI_EVENTS_RISK_TIER=high`); window summaries count every call.
+
 ## What it will do
 
 - **Every handover input and every RAI server action becomes an event.** The 38 sections and 31 tables of the
@@ -149,7 +208,7 @@ cluster.
 | File | What it covers |
 |---|---|
 | [docs/plan/governance-model.md](docs/plan/governance-model.md) | The RAI lifecycle, G0 risk-based approval, accountability and ownership, controls as expected, observed and evidence, approval rules as data |
-| [docs/plan/events.md](docs/plan/events.md) | The envelope, stages and every event type (234), generated from the handover design and the RAI server source |
+| [docs/plan/events.md](docs/plan/events.md) | The envelope, stages and every event type (239), generated from the handover design and the RAI server source |
 | [docs/plan/architecture.md](docs/plan/architecture.md) | Repository layout, backends, the handover object model, SDKs and decorators, gateway, recorder, schema admin, security, packaging |
 | [docs/plan/coverage.md](docs/plan/coverage.md) | All 72 NIST AI RMF subcategories and every EU AI Act obligation, what the form covers today and what proves each one |
 | [docs/plan/handover-inputs.md](docs/plan/handover-inputs.md) | Every handover input as a class attribute, with its type, required rule and cover codes |

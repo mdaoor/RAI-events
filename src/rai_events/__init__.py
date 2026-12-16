@@ -10,7 +10,18 @@
 __version__ = "0.1.0"
 
 from .envelope import EventError, check, complete, make_event, store, validate_event  # noqa: E402
+from .journey import RaiEventsWarning, Step, code_ref, current_step  # noqa: E402
 from .sdk import QueueFull, RaiEvents, RaiEventsClient  # noqa: E402
 
 __all__ = ["__version__", "RaiEvents", "RaiEventsClient", "QueueFull", "EventError", "make_event", "complete",
-           "check", "validate_event", "store"]
+           "check", "validate_event", "store", "Step", "RaiEventsWarning", "code_ref", "current_step"]
+
+
+def load_ipython_extension(shell):  # noqa: ANN001 - `%load_ext rai_events`
+    from .jupyter import load_ipython_extension as load
+    load(shell)
+
+
+def unload_ipython_extension(shell):  # noqa: ANN001
+    from .jupyter import unload_ipython_extension as unload
+    unload(shell)
