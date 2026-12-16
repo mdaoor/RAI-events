@@ -9,6 +9,10 @@
     rai-events verify --from 2026-12-01 --to 2026-12-11 [--system SYS]
     rai-events anchor [--date 2026-12-11] [--register]
     rai-events prove --system SYS --date 2026-12-11 --event EVENT_ID
+    rai-events registry serve --db sqlite:///registry.db --people people.yaml [--with-gateway]
+    rai-events registry export --format xregistry|folder --out PATH      # import takes the same formats
+    rai-events registry producer loan-api --types 'acme.loan.*' --systems SYS --sources '*'
+    rai-events gateway --registry https://registry.example --spool /var/spool/rai-events
 
 emit uses the backend from RAI_EVENTS_BACKEND (default file in ./.rai-events) and waits for the send; if the sink is
 down the event goes to the spool and emit says so (exit code 0, since the event is safe on disk), unless --strict.
@@ -16,7 +20,9 @@ down the event goes to the spool and emit says so (exit code 0, since the event 
 from __future__ import annotations
 
 import argparse
+import getpass
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any, Sequence
@@ -320,6 +326,88 @@ def cmd_evaluator(args: argparse.Namespace) -> int:
     return 0
 
 
+def _registry(args: argparse.Namespace):  # noqa: ANN202
+    from .registry import Registry
+    return Registry(args.db or os.environ.get("RAI_REGISTRY_DB", "sqlite:///rai-registry.db"))
+
+
+def _cli_person():  # noqa: ANN202
+    """The command line acts as the operator who runs it: a schema admin who is not an approver."""
+    from .registry import Person
+    return Person(os.environ.get("RAI_REGISTRY_ACTOR") or f"cli:{getpass.getuser()}", {"schema_admin"})
+
+
+def cmd_registry(args: argparse.Namespace) -> int:
+    from .registry import People, RegistryError
+    if args.action == "serve":
+        import uvicorn
+        from .registry import create_app
+        reg = _registry(args)
+        people = People.from_file(args.people or os.environ.get("RAI_REGISTRY_PEOPLE", "people.yaml"))
+        gateway = None
+        if args.with_gateway:
+            from .backends import from_env
+            from .gateway import Gateway, LocalSource, Spool
+            gateway = Gateway(from_env(), LocalSource(reg), spool=Spool(args.spool) if args.spool else None)
+        uvicorn.run(create_app(reg, people, gateway=gateway), host=args.host, port=args.port,
+                    proxy_headers=True, forwarded_allow_ips=os.environ.get("FORWARDED_ALLOW_IPS", "127.0.0.1"))
+        return 0
+    reg = _registry(args)
+    try:
+        if args.action == "export":
+            from .registry.xregistry import export_folder, export_xregistry
+            if args.format == "folder":
+                print(json.dumps({"written": export_folder(reg, args.out)}))
+            else:
+                text = json.dumps(export_xregistry(reg), indent=2)
+                Path(args.out).write_text(text, encoding="utf-8") if args.out != "-" else print(text)
+            return 0
+        if args.action == "import":
+            from .registry.xregistry import import_folder, import_xregistry
+            if args.format == "folder":
+                report = import_folder(reg, _cli_person(), args.path)
+            else:
+                report = import_xregistry(reg, _cli_person(), _json_arg("@" + args.path))
+            print(json.dumps(report, indent=2))
+            return 1 if report.get("refused") else 0
+        if args.action == "producer":
+            if args.revoke:
+                print(json.dumps(reg.revoke_producer(_cli_person(), args.id)))
+                return 0
+            view, token = reg.create_producer(_cli_person(), args.id, name=args.name or "", sources=args.sources,
+                                              types=args.types, systems=args.systems)
+            print(json.dumps({"producer": view, "token": token}, indent=2))
+            print("The token is shown once; only its SHA-256 is kept.", file=sys.stderr)
+            return 0
+        if args.action == "hash-token":
+            import hashlib
+            token = getpass.getpass("token: ") if not args.id else args.id
+            print(hashlib.sha256(token.encode()).hexdigest())
+            return 0
+    except RegistryError as exc:
+        print(f"{exc.detail}" + "".join(f"\n  - {p}" for p in exc.problems), file=sys.stderr)
+        return 1
+    return 2
+
+
+def cmd_gateway(args: argparse.Namespace) -> int:
+    import uvicorn
+
+    from .backends import from_env
+    from .gateway import Gateway, RemoteSource, Spool, create_app
+    url = args.registry or os.environ.get("RAI_REGISTRY_URL")
+    token = os.environ.get("RAI_REGISTRY_TOKEN")
+    if not url or not token:
+        print("set --registry (or RAI_REGISTRY_URL) and RAI_REGISTRY_TOKEN, a token with the service role",
+              file=sys.stderr)
+        return 2
+    gateway = Gateway(from_env(), RemoteSource(url, token, ttl=args.ttl),
+                      spool=Spool(args.spool) if args.spool else None)
+    uvicorn.run(create_app(gateway), host=args.host, port=args.port, proxy_headers=True,
+                forwarded_allow_ips=os.environ.get("FORWARDED_ALLOW_IPS", "127.0.0.1"))
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="rai-events", description="RAI evidence events")
     ap.add_argument("--version", action="version", version=f"rai-events {__version__}")
@@ -414,6 +502,44 @@ def main(argv: Sequence[str] | None = None) -> int:
     ev.add_argument("--once", action="store_true", help="evaluate what is waiting, then exit")
     ev.add_argument("--idle", type=float, default=2.0)
     ev.set_defaults(func=cmd_evaluator)
+
+    rg = sub.add_parser("registry", help="the schema registry: serve its API and admin page, export, import, producers")
+    rs = rg.add_subparsers(dest="action", required=True)
+    for name, help_ in (("serve", "run the API and admin page"), ("export", "write the schemas out"),
+                        ("import", "read schemas in as drafts"), ("producer", "add or revoke a producer token"),
+                        ("hash-token", "print the SHA-256 of a token, for the people file")):
+        a = rs.add_parser(name, help=help_)
+        a.add_argument("--db", help="SQLAlchemy URL (default RAI_REGISTRY_DB or sqlite:///rai-registry.db)")
+        if name == "serve":
+            a.add_argument("--people", help="people file (default RAI_REGISTRY_PEOPLE or people.yaml)")
+            a.add_argument("--host", default="127.0.0.1")
+            a.add_argument("--port", type=int, default=8090)
+            a.add_argument("--with-gateway", action="store_true", help="also take events on POST /v1/events")
+            a.add_argument("--spool", help="with --with-gateway: spool folder for when the bus is down")
+        elif name == "export":
+            a.add_argument("--format", choices=["xregistry", "folder"], default="xregistry")
+            a.add_argument("--out", default="-", help="file (xregistry) or folder; - prints xregistry JSON")
+        elif name == "import":
+            a.add_argument("--format", choices=["xregistry", "folder"], default="xregistry")
+            a.add_argument("path")
+        elif name == "producer":
+            a.add_argument("id")
+            a.add_argument("--name")
+            a.add_argument("--sources", nargs="+", default=["*"])
+            a.add_argument("--types", nargs="+", default=[])
+            a.add_argument("--systems", nargs="+", default=[])
+            a.add_argument("--revoke", action="store_true")
+        else:
+            a.add_argument("id", nargs="?", help="the token (default: asked without echo)")
+    rg.set_defaults(func=cmd_registry)
+
+    gw = sub.add_parser("gateway", help="take events over HTTP with producer tokens and publish them to the bus")
+    gw.add_argument("--registry", help="registry URL (default RAI_REGISTRY_URL); token in RAI_REGISTRY_TOKEN")
+    gw.add_argument("--host", default="127.0.0.1")
+    gw.add_argument("--port", type=int, default=8091)
+    gw.add_argument("--ttl", type=float, default=30.0, help="seconds between schema and producer refreshes")
+    gw.add_argument("--spool", help="folder for accepted events while the bus is down")
+    gw.set_defaults(func=cmd_gateway)
 
     args = ap.parse_args(argv)
     return args.func(args)

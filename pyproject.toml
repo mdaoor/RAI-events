@@ -22,6 +22,8 @@ jupyter = ["ipython>=8"]
 fastapi = ["fastapi>=0.110"]
 recorder = ["boto3>=1.34", "zstandard>=0.22"]
 evaluator = ["pyyaml>=6"]
+registry = ["fastapi>=0.110", "uvicorn>=0.29", "sqlalchemy>=2.0", "pyyaml>=6"]
+gateway = ["fastapi>=0.110", "uvicorn>=0.29"]
 
 [project.scripts]
 rai-events = "rai_events.cli:main"
