@@ -76,7 +76,8 @@ pip install "rai-events[kafka]"     # or "rai-events[valkey]"; Valkey's client a
 docker compose -f deploy/compose.yaml up -d      # a local Kafka and Valkey, no TLS, for trying it out
 export RAI_EVENTS_BACKEND=kafka RAI_EVENTS_KAFKA_BOOTSTRAP_SERVERS=localhost:9092
 # or: RAI_EVENTS_BACKEND=valkey RAI_EVENTS_VALKEY_URL=valkey://localhost:6379/0
-rai-events emit --type rai.experiment.started --env dev --data '{"experiment_id": "e1"}'
+rai-events emit --type rai.killswitch.tested --env prod \
+  --data '{"environment": "prod", "result": "stopped", "time_to_stop_s": 42, "witnesses": ["emp-10442"]}'
 ```
 
 ```python
