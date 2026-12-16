@@ -4,6 +4,7 @@
     rai-events validate events.ndjson              # or - for stdin; one event per line, or a JSON array
     rai-events types [--stage inference]
     rai-events schema rai.training.completed
+    rai-events codegen handover --design handover.design.json --out src/rai_events/handover/v3_10 [--check]
 
 emit uses the backend from RAI_EVENTS_BACKEND (default file in ./.rai-events) and waits for the send; if the sink is
 down the event goes to the spool and emit says so (exit code 0, since the event is safe on disk), unless --strict.
@@ -103,6 +104,23 @@ def cmd_schema(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_codegen(args: argparse.Namespace) -> int:
+    from .handover import codegen
+    try:
+        stale = codegen.write(args.design, args.out, check=args.check)
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"codegen: {exc}", file=sys.stderr)
+        return 2
+    if args.check:
+        for path in stale:
+            print(f"stale: {path}", file=sys.stderr)
+        if stale:
+            print("the handover classes do not match the design: run rai-events codegen handover", file=sys.stderr)
+        return 1 if stale else 0
+    print(f"wrote {len(stale)} file(s) to {args.out}" if stale else f"{args.out} is up to date")
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="rai-events", description="RAI evidence events")
     ap.add_argument("--version", action="version", version=f"rai-events {__version__}")
@@ -136,6 +154,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     s = sub.add_parser("schema", help="print the data schema of one type")
     s.add_argument("type")
     s.set_defaults(func=cmd_schema)
+
+    g = sub.add_parser("codegen", help="generate the handover classes from a handover design")
+    g.add_argument("what", choices=["handover"])
+    g.add_argument("--design", required=True, help="handover.design.json, or the design.json kept beside the classes")
+    g.add_argument("--out", required=True, help="package folder, e.g. src/rai_events/handover/v3_10")
+    g.add_argument("--check", action="store_true", help="write nothing; exit 1 when the classes are stale")
+    g.set_defaults(func=cmd_codegen)
 
     args = ap.parse_args(argv)
     return args.func(args)

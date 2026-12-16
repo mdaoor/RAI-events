@@ -3,8 +3,8 @@
 Universal responsible AI (RAI) events: every step of an AI system's life, from the first idea to retirement, recorded
 as a standard CloudEvents event and kept as tamper-evident evidence.
 
-**Status: plan approved; phase 1 (envelope, schemas, validator, file, memory and HTTP backends, SDK, CLI) in
-review.** One pull request per phase.
+**Status: plan approved; phase 1 (envelope, schemas, validator, file, memory and HTTP backends, SDK, CLI) merged;
+phase 2 (a class for every handover input) in review.** One pull request per phase.
 
 ## Try phase 1
 
@@ -37,6 +37,36 @@ plan, run the tool, and CI checks they agree. Settings: `RAI_EVENTS_BACKEND` (me
 `RAI_EVENTS_FILE_PATH`, `RAI_EVENTS_HTTP_URL`, `RAI_EVENTS_HTTP_TOKEN`, `RAI_EVENTS_SOURCE`, `RAI_EVENTS_ENV`,
 `RAI_EVENTS_SYSTEM_ID`, `RAI_EVENTS_RELEASE`, `RAI_EVENTS_SPOOL_DIR`, `RAI_EVENTS_GOVERNANCE_POLICY` (spool, block,
 raise).
+
+## Try phase 2: a class for every handover input
+
+```python
+from rai_events.handover import Handover, InputPath, diff
+
+h = Handover.from_yaml("credit.handover.yaml")   # ai-handover or PyYAML reads the YAML; JSON needs neither
+h.regulatory.risk_tier                          # RegulatoryRiskTier.HIGH
+h.project.go_live                               # datetime.date(2027, 1, 2)
+h.covering("AIA 27")                            # every input path that gives evidence for Art. 27
+h.get(InputPath("risks.risks[0].owner"))        # read by path
+h.problems(gate="G1")                           # ai-handover's own rules: needs ai-handover installed
+h.to_doc()                                      # the same sections ai-handover writes
+diff(old, h)                                    # changed inputs per section, as ai-handover changed_fields
+```
+
+The classes in `src/rai_events/handover/v3_10` are generated from the handover design 3.10.0 (38 sections, 31 table
+rows, 5 chain steps, one enum per select or checks input) and are not edited by hand:
+
+```bash
+rai-events codegen handover --design path/to/handover.design.json --out src/rai_events/handover/v3_10
+rai-events codegen handover --design src/rai_events/handover/v3_10/design.json --out src/rai_events/handover/v3_10 --check
+```
+
+`design.json` beside the classes keeps only what they need (ids, labels, types, options, defaults, forms, owners,
+gates, required flags, patterns, cover codes). Help texts, references, starters and the validation rules stay in
+ai-handover. Loading follows ai-handover's rules, so a file read here and written back gives exactly the sections
+ai-handover writes; text that does not parse as its type (a date "20/11/2026", an option not in the list) is kept
+as written and reported by `problems()`. Inputs the design does not know go to `extras` and are written back under
+`unmapped`.
 
 ## What it will do
 

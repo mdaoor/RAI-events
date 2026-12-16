@@ -29,7 +29,7 @@ http = "rai_events.backends.http:HttpBackend"
 where = ["src"]
 
 [tool.setuptools.package-data]
-rai_events = ["schemas/*.json", "schemas/types/*.json"]
+rai_events = ["schemas/*.json", "schemas/types/*.json", "handover/v*/design.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
