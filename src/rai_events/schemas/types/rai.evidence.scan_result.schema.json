@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.evidence.scan_result:1.0.0",
+  "title": "rai.evidence.scan_result data",
+  "type": "object",
+  "required": [
+    "evidence_id",
+    "result"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string"
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "clean",
+        "infected",
+        "error"
+      ]
+    },
+    "detail": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "E",
+  "x-origin": "lightweight-RAI-server docs/events (as the server emits it today)"
+}

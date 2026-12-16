@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rai-registry/schemas/events/rai.system.drift_detected.schema.json",
+  "title": "rai.system.drift_detected data (outbound)",
+  "type": "object",
+  "required": [
+    "system_id",
+    "drift"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string"
+    },
+    "drift": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.evidence.anchored:1.0.0",
+  "title": "rai.evidence.anchored data",
+  "type": "object",
+  "required": [
+    "date",
+    "chains",
+    "merkle_root",
+    "audit_seq"
+  ],
+  "properties": {
+    "date": {},
+    "chains": {
+      "type": "array",
+      "items": {
+        "description": "head sha256"
+      }
+    },
+    "merkle_root": {},
+    "audit_seq": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "platform",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

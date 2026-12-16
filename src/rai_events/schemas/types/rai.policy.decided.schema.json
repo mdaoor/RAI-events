@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.policy.decided:1.0.0",
+  "title": "rai.policy.decided data",
+  "type": "object",
+  "required": [
+    "decision_id",
+    "package",
+    "bundle_revision",
+    "result",
+    "input_sha256",
+    "reasons"
+  ],
+  "properties": {
+    "decision_id": {},
+    "package": {},
+    "bundle_revision": {},
+    "result": {
+      "enum": [
+        "allow",
+        "deny"
+      ]
+    },
+    "input_sha256": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/Sha256"
+    },
+    "reasons": {
+      "type": "array",
+      "items": {}
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "operational",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6",
+  "x-evidenceclass-note": "operational (deny: governance)"
+}

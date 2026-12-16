@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rai-registry/schemas/events/rai.approval.recorded.schema.json",
+  "title": "rai.approval.recorded data (outbound)",
+  "type": "object",
+  "required": [
+    "approval_id",
+    "human_id",
+    "subject_type",
+    "subject",
+    "decision",
+    "on_behalf"
+  ],
+  "properties": {
+    "approval_id": {
+      "type": "string"
+    },
+    "human_id": {
+      "type": "string"
+    },
+    "subject_type": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string"
+    },
+    "on_behalf": {
+      "type": "boolean"
+    },
+    "system_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

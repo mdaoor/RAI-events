@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.project.approval_requested:1.0.0",
+  "title": "rai.project.approval_requested data",
+  "type": "object",
+  "required": [
+    "system_id",
+    "gate",
+    "risk_tier",
+    "rules_version",
+    "requested_by"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gate": {
+      "type": "string",
+      "pattern": "^G[0-3]$",
+      "description": "G0"
+    },
+    "risk_tier": {},
+    "rules_version": {},
+    "requested_by": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

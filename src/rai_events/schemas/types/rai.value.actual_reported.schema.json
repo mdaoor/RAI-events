@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.value.actual_reported:1.0.0",
+  "title": "rai.value.actual_reported data",
+  "type": "object",
+  "required": [
+    "system_id",
+    "period_start",
+    "period_end",
+    "realised_value",
+    "currency"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string"
+    },
+    "period_start": {
+      "type": "string"
+    },
+    "period_end": {
+      "type": "string"
+    },
+    "realised_value": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "kpi_values": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "monitoring",
+  "x-evidenceclass": "governance",
+  "x-status": "E",
+  "x-origin": "lightweight-RAI-server docs/events (as the server emits it today)"
+}

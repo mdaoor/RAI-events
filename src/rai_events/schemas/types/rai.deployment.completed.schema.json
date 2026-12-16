@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.deployment.completed:1.0.0",
+  "title": "rai.deployment.completed data",
+  "type": "object",
+  "required": [
+    "release",
+    "environment",
+    "strategy",
+    "traffic_percent",
+    "deployed",
+    "script",
+    "actor"
+  ],
+  "properties": {
+    "release": {},
+    "environment": {},
+    "strategy": {},
+    "traffic_percent": {
+      "type": "number",
+      "minimum": 0
+    },
+    "deployed": {
+      "anyOf": [
+        {
+          "$ref": "rai:schema:blocks:1.0.0#/$defs/ModelRef"
+        },
+        {
+          "$ref": "rai:schema:blocks:1.0.0#/$defs/ConfigRef"
+        }
+      ]
+    },
+    "script": {},
+    "actor": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/Actor"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "release",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

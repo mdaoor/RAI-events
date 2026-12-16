@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.inference.batch_scored:1.0.0",
+  "title": "rai.inference.batch_scored data",
+  "type": "object",
+  "required": [
+    "job_id",
+    "model",
+    "input",
+    "output",
+    "rows",
+    "outcome_distribution"
+  ],
+  "properties": {
+    "job_id": {},
+    "model": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/ModelRef"
+    },
+    "input": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/DatasetRef"
+    },
+    "output": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/DatasetRef"
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "outcome_distribution": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "inference",
+  "x-evidenceclass": "operational",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

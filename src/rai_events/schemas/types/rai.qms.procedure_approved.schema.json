@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.qms.procedure_approved:1.0.0",
+  "title": "rai.qms.procedure_approved data",
+  "type": "object",
+  "required": [
+    "procedure",
+    "version",
+    "approval_id"
+  ],
+  "properties": {
+    "procedure": {
+      "description": "design control, data management, resources, accountability, ..."
+    },
+    "version": {},
+    "approval_id": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

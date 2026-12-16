@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.model.drift_detected:1.0.0",
+  "title": "rai.model.drift_detected data",
+  "type": "object",
+  "required": [
+    "kind",
+    "feature",
+    "statistic",
+    "value",
+    "threshold"
+  ],
+  "properties": {
+    "kind": {
+      "enum": [
+        "data",
+        "concept",
+        "prediction"
+      ]
+    },
+    "feature": {},
+    "statistic": {},
+    "value": {},
+    "threshold": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "monitoring",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

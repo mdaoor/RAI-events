@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rai-registry/schemas/events/rai.value.actual_reported.schema.json",
+  "title": "rai.value.actual_reported data (inbound)",
+  "type": "object",
+  "required": [
+    "system_id",
+    "period_start",
+    "period_end",
+    "realised_value",
+    "currency"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string"
+    },
+    "period_start": {
+      "type": "string"
+    },
+    "period_end": {
+      "type": "string"
+    },
+    "realised_value": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "kpi_values": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

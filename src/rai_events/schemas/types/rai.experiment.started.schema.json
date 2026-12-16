@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.experiment.started:1.0.0",
+  "title": "rai.experiment.started data",
+  "type": "object",
+  "required": [
+    "experiment_id",
+    "objective",
+    "owner",
+    "datasets"
+  ],
+  "properties": {
+    "experiment_id": {},
+    "objective": {},
+    "owner": {},
+    "datasets": {
+      "type": "array",
+      "items": {
+        "$ref": "rai:schema:blocks:1.0.0#/$defs/DatasetRef"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "experiment",
+  "x-evidenceclass": "operational",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

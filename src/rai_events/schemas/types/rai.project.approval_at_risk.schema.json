@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.project.approval_at_risk:1.0.0",
+  "title": "rai.project.approval_at_risk data",
+  "type": "object",
+  "required": [
+    "system_id",
+    "approval_id",
+    "causes"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approval_id": {},
+    "causes": {
+      "type": "array",
+      "items": {
+        "description": "event ids"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

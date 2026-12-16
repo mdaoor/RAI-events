@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.contract.published:1.0.0",
+  "title": "rai.contract.published data",
+  "type": "object",
+  "required": [
+    "contract",
+    "breaking"
+  ],
+  "properties": {
+    "contract": {
+      "description": "name, version, path, sha256"
+    },
+    "breaking": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "data",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

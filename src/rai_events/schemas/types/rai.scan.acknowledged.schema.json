@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.scan.acknowledged:1.0.0",
+  "title": "rai.scan.acknowledged data",
+  "type": "object",
+  "required": [
+    "scan",
+    "run_id"
+  ],
+  "properties": {
+    "scan": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "E",
+  "x-origin": "lightweight-RAI-server docs/events (as the server emits it today)"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.data.deleted:1.0.0",
+  "title": "rai.data.deleted data",
+  "type": "object",
+  "required": [
+    "what",
+    "location",
+    "method",
+    "certificate"
+  ],
+  "properties": {
+    "what": {},
+    "location": {},
+    "method": {},
+    "certificate": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/EvidenceRef"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "retirement",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

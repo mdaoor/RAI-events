@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.ownership.assigned:1.0.0",
+  "title": "rai.ownership.assigned data",
+  "type": "object",
+  "required": [
+    "object",
+    "role",
+    "person",
+    "assigned_by"
+  ],
+  "properties": {
+    "object": {
+      "description": "type, id"
+    },
+    "role": {
+      "description": "accountable, responsible"
+    },
+    "person": {},
+    "assigned_by": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.handover.companion_stored:1.0.0",
+  "title": "rai.handover.companion_stored data",
+  "type": "object",
+  "required": [
+    "system_id",
+    "kind",
+    "evidence_id"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {},
+    "evidence_id": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "handover",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 3.3"
+}

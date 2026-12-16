@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.tool.invoked:1.0.0",
+  "title": "rai.tool.invoked data",
+  "type": "object",
+  "required": [
+    "agent",
+    "tool",
+    "mode",
+    "impact",
+    "approval_required",
+    "approved_by",
+    "outcome",
+    "reversible",
+    "request_id"
+  ],
+  "properties": {
+    "agent": {},
+    "tool": {},
+    "mode": {
+      "enum": [
+        "read",
+        "submit",
+        "write"
+      ]
+    },
+    "impact": {},
+    "approval_required": {
+      "type": "boolean"
+    },
+    "approved_by": {},
+    "outcome": {},
+    "reversible": {},
+    "request_id": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "inference",
+  "x-evidenceclass": "operational",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6",
+  "x-evidenceclass-note": "operational (write or high impact: governance)"
+}

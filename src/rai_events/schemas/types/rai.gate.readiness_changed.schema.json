@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.gate.readiness_changed:1.0.0",
+  "title": "rai.gate.readiness_changed data",
+  "type": "object",
+  "required": [
+    "system_id",
+    "gate",
+    "ready",
+    "blocking"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gate": {
+      "type": "string",
+      "pattern": "^G[0-3]$"
+    },
+    "ready": {
+      "type": "boolean"
+    },
+    "blocking": {
+      "type": "array",
+      "items": {
+        "description": "check id, reason, owner"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

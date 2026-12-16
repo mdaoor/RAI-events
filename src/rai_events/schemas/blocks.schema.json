@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:blocks:1.0.0",
+  "title": "Shared data blocks reused by every RAI event type",
+  "$defs": {
+    "Sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "ArtifactRef": {
+      "type": "object", "required": ["uri", "sha256"],
+      "properties": {"uri": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/Sha256"},
+                     "size": {"type": "integer", "minimum": 0}, "media_type": {"type": "string"},
+                     "version": {"type": "string"}}
+    },
+    "ContractRef": {
+      "type": "object", "required": ["name", "version"],
+      "properties": {"name": {"type": "string", "minLength": 1}, "version": {"type": "string", "minLength": 1}}
+    },
+    "DatasetRef": {
+      "type": "object", "required": ["name"],
+      "properties": {"name": {"type": "string", "minLength": 1}, "uri": {"type": "string", "minLength": 1},
+                     "version": {"type": "string", "minLength": 1,
+                                 "description": "Iceberg snapshot id, Delta version, Git LFS oid or file sha256"},
+                     "contract": {"$ref": "#/$defs/ContractRef"}, "data_class": {"type": "string"},
+                     "rows": {"type": "integer", "minimum": 0}}
+    },
+    "ModelRef": {
+      "type": "object", "required": ["name"],
+      "properties": {"name": {"type": "string", "minLength": 1}, "version": {"type": "string"},
+                     "registry_uri": {"type": "string"}, "artifact": {"$ref": "#/$defs/ArtifactRef"},
+                     "provider": {"type": "string"}, "model_name": {"type": "string"}}
+    },
+    "ConfigRef": {
+      "type": "object", "required": ["config_sha256"],
+      "properties": {
+        "config_sha256": {"$ref": "#/$defs/Sha256"},
+        "components": {"type": "array", "items": {
+          "type": "object", "required": ["component"],
+          "properties": {"component": {"type": "string", "minLength": 1}, "version": {"type": "string"},
+                         "sha256": {"type": "string", "pattern": "^([0-9a-f]{64})?$",
+                                    "description": "empty for a vendor model that cannot be hashed"}}}},
+        "git_commit": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"}}
+    },
+    "CodeRef": {
+      "type": "object", "anyOf": [{"required": ["repo"]}, {"required": ["path"]}],
+      "properties": {"repo": {"type": "string"}, "commit": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
+                     "path": {"type": "string"}, "ci_run_url": {"type": "string"}}
+    },
+    "Metric": {
+      "type": "object", "required": ["name", "value"],
+      "properties": {"name": {"type": "string", "minLength": 1}, "value": {"type": "number"},
+                     "threshold": {"type": "number"}, "direction": {"enum": ["higher", "lower"]},
+                     "passed": {"type": "boolean"}, "dataset": {"type": "string"}}
+    },
+    "GroupMetric": {
+      "allOf": [{"$ref": "#/$defs/Metric"}],
+      "type": "object", "required": ["group"],
+      "properties": {"group": {"type": "string", "minLength": 1, "description": "a group label, never a person"}}
+    },
+    "Finding": {
+      "type": "object", "required": ["id", "severity"],
+      "properties": {"id": {"type": "string"}, "severity": {"type": "string"}, "title": {"type": "string"},
+                     "reference": {"type": "string", "description": "CWE, MITRE ATLAS or OWASP LLM id"}}
+    },
+    "Actor": {
+      "type": "object", "required": ["kind", "id"],
+      "properties": {"kind": {"enum": ["person", "service", "agent"]},
+                     "id": {"type": "string", "minLength": 1,
+                            "description": "employee or service id, never a customer id"}}
+    },
+    "EvidenceRef": {
+      "type": "object",
+      "anyOf": [{"required": ["evidence_id"]}, {"required": ["uri", "sha256"]}],
+      "properties": {"evidence_id": {"type": "string", "minLength": 1}, "uri": {"type": "string", "minLength": 1},
+                     "sha256": {"$ref": "#/$defs/Sha256"}}
+    },
+    "InputPathRef": {
+      "type": "object", "required": ["path"],
+      "properties": {"path": {"type": "string", "minLength": 1}, "expected": {}}
+    }
+  }
+}

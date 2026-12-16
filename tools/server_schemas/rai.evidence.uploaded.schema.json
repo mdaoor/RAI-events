@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rai-registry/schemas/events/rai.evidence.uploaded.schema.json",
+  "title": "rai.evidence.uploaded data (outbound)",
+  "type": "object",
+  "required": [
+    "evidence_id",
+    "human_id",
+    "type",
+    "sha256",
+    "size"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string"
+    },
+    "human_id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "sha256": {
+      "type": "string"
+    },
+    "size": {
+      "type": "integer"
+    },
+    "system_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "media_type": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

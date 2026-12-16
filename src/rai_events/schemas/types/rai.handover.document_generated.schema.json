@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.handover.document_generated:1.0.0",
+  "title": "rai.handover.document_generated data",
+  "type": "object",
+  "required": [
+    "system_id",
+    "document",
+    "artifact"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "document": {
+      "description": "model_card, system_card, ..."
+    },
+    "artifact": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/ArtifactRef"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "handover",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 3.3"
+}

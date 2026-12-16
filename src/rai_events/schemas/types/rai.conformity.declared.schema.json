@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.conformity.declared:1.0.0",
+  "title": "rai.conformity.declared data",
+  "type": "object",
+  "required": [
+    "system_id",
+    "procedure",
+    "declaration",
+    "ce_marking"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "procedure": {
+      "description": "Art. 43"
+    },
+    "declaration": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/EvidenceRef"
+    },
+    "ce_marking": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

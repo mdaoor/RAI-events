@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.project.rejected:1.0.0",
+  "title": "rai.project.rejected data",
+  "type": "object",
+  "required": [
+    "system_id",
+    "reason"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approval_id": {},
+    "screen_id": {},
+    "reason": {}
+  },
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "required": [
+            "approval_id"
+          ]
+        },
+        {
+          "required": [
+            "screen_id"
+          ]
+        }
+      ]
+    }
+  ],
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

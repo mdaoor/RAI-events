@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.users.notified:1.0.0",
+  "title": "rai.users.notified data",
+  "type": "object",
+  "required": [
+    "audience",
+    "channel",
+    "notified_on"
+  ],
+  "properties": {
+    "audience": {},
+    "channel": {},
+    "notified_on": {
+      "type": "string",
+      "anyOf": [
+        {
+          "format": "date"
+        },
+        {
+          "format": "date-time"
+        }
+      ]
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "retirement",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

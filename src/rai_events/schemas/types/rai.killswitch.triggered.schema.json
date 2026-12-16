@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.killswitch.triggered:1.0.0",
+  "title": "rai.killswitch.triggered data",
+  "type": "object",
+  "required": [
+    "environment",
+    "reason",
+    "actor"
+  ],
+  "properties": {
+    "environment": {},
+    "reason": {},
+    "actor": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/Actor"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "release",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

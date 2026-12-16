@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.budget.exceeded:1.0.0",
+  "title": "rai.budget.exceeded data",
+  "type": "object",
+  "required": [
+    "budget",
+    "limit",
+    "value",
+    "action"
+  ],
+  "properties": {
+    "budget": {},
+    "limit": {},
+    "value": {},
+    "action": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "inference",
+  "x-evidenceclass": "operational",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.ownership.transferred:1.0.0",
+  "title": "rai.ownership.transferred data",
+  "type": "object",
+  "required": [
+    "object",
+    "from_person",
+    "to_person",
+    "reason",
+    "accepted_by_new_owner"
+  ],
+  "properties": {
+    "object": {},
+    "from_person": {},
+    "to_person": {},
+    "reason": {},
+    "accepted_by_new_owner": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

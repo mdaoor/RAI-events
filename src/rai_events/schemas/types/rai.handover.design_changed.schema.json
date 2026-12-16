@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.handover.design_changed:1.0.0",
+  "title": "rai.handover.design_changed data",
+  "type": "object",
+  "required": [
+    "design_id",
+    "from_version",
+    "to_version",
+    "sections_changed",
+    "fields_added",
+    "fields_removed"
+  ],
+  "properties": {
+    "design_id": {},
+    "from_version": {},
+    "to_version": {},
+    "sections_changed": {
+      "type": "array",
+      "items": {}
+    },
+    "fields_added": {
+      "type": "array",
+      "items": {}
+    },
+    "fields_removed": {
+      "type": "array",
+      "items": {}
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "handover",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 3.3"
+}

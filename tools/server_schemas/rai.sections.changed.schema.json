@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rai-registry/schemas/events/rai.sections.changed.schema.json",
+  "title": "rai.sections.changed data (outbound)",
+  "type": "object",
+  "required": [
+    "system_id",
+    "registry_version"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string"
+    },
+    "registry_version": {
+      "type": "integer"
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

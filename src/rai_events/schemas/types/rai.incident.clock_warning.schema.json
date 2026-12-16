@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.incident.clock_warning:1.0.0",
+  "title": "rai.incident.clock_warning data",
+  "type": "object",
+  "required": [
+    "incident_id",
+    "human_id",
+    "system_id"
+  ],
+  "properties": {
+    "incident_id": {
+      "type": "string"
+    },
+    "human_id": {
+      "type": "string"
+    },
+    "system_id": {
+      "type": "string"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "sev1",
+        "sev2",
+        "sev3",
+        "sev4"
+      ]
+    },
+    "clock": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "due_at": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "incident",
+  "x-evidenceclass": "governance",
+  "x-status": "E",
+  "x-origin": "lightweight-RAI-server docs/events (as the server emits it today)"
+}

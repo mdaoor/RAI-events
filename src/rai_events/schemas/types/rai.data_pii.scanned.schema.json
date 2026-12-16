@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.data_pii.scanned:1.0.0",
+  "title": "rai.data_pii.scanned data",
+  "type": "object",
+  "required": [
+    "dataset",
+    "tool",
+    "findings_by_kind",
+    "action"
+  ],
+  "properties": {
+    "dataset": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/DatasetRef"
+    },
+    "tool": {},
+    "findings_by_kind": {},
+    "action": {
+      "enum": [
+        "none",
+        "masked",
+        "removed",
+        "blocked"
+      ]
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "data",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

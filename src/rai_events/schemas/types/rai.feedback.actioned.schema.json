@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.feedback.actioned:1.0.0",
+  "title": "rai.feedback.actioned data",
+  "type": "object",
+  "required": [
+    "feedback_id",
+    "action"
+  ],
+  "properties": {
+    "feedback_id": {},
+    "action": {},
+    "risk_id": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}

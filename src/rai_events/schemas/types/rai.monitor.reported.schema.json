@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.monitor.reported:1.0.0",
+  "title": "rai.monitor.reported data",
+  "type": "object",
+  "required": [
+    "signal",
+    "value",
+    "window",
+    "warning",
+    "critical"
+  ],
+  "properties": {
+    "signal": {},
+    "value": {},
+    "window": {},
+    "warning": {},
+    "critical": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "monitoring",
+  "x-evidenceclass": "operational",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

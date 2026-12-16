@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.auth.reauthenticated:1.0.0",
+  "title": "rai.auth.reauthenticated data",
+  "type": "object",
+  "additionalProperties": true,
+  "x-note": "Fields follow the server's audit record; typed when the outbox moves to rai-events",
+  "x-stage": "security",
+  "x-evidenceclass": "security",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 4"
+}

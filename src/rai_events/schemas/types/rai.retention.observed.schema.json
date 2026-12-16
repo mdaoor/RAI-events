@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.retention.observed:1.0.0",
+  "title": "rai.retention.observed data",
+  "type": "object",
+  "required": [
+    "environment",
+    "store",
+    "retention_days"
+  ],
+  "properties": {
+    "environment": {},
+    "store": {},
+    "retention_days": {
+      "type": "number",
+      "minimum": 0,
+      "description": "as deployed"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "release",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

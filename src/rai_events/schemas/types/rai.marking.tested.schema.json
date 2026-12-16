@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.marking.tested:1.0.0",
+  "title": "rai.marking.tested data",
+  "type": "object",
+  "required": [
+    "method",
+    "sample_size",
+    "detection_rate",
+    "report"
+  ],
+  "properties": {
+    "method": {},
+    "sample_size": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "detection_rate": {},
+    "report": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/EvidenceRef"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "evaluation",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.human.reviewed:1.0.0",
+  "title": "rai.human.reviewed data",
+  "type": "object",
+  "required": [
+    "request_id",
+    "reviewer",
+    "decision",
+    "seconds_spent"
+  ],
+  "properties": {
+    "request_id": {},
+    "reviewer": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/Actor"
+    },
+    "decision": {
+      "enum": [
+        "confirmed",
+        "changed",
+        "rejected"
+      ]
+    },
+    "seconds_spent": {
+      "type": "number",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "inference",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

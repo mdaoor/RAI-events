@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.inference.served:1.0.0",
+  "title": "rai.inference.served data",
+  "type": "object",
+  "required": [
+    "request_id",
+    "latency_ms",
+    "outcome",
+    "explanation_given",
+    "ai_disclosed",
+    "human_review"
+  ],
+  "properties": {
+    "request_id": {},
+    "model": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/ModelRef"
+    },
+    "config": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/ConfigRef"
+    },
+    "latency_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "outcome": {
+      "description": "class, score band or `answered`/`refused`"
+    },
+    "explanation_given": {
+      "type": "boolean"
+    },
+    "ai_disclosed": {
+      "type": "boolean"
+    },
+    "human_review": {}
+  },
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "required": [
+            "model"
+          ]
+        },
+        {
+          "required": [
+            "config"
+          ]
+        }
+      ]
+    }
+  ],
+  "additionalProperties": true,
+  "x-stage": "inference",
+  "x-evidenceclass": "inference_sample",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

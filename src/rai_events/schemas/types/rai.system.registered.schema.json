@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.system.registered:1.0.0",
+  "title": "rai.system.registered data",
+  "type": "object",
+  "required": [
+    "system_id",
+    "name",
+    "form"
+  ],
+  "properties": {
+    "system_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "form": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "usecase",
+  "x-evidenceclass": "governance",
+  "x-status": "E",
+  "x-origin": "lightweight-RAI-server docs/events (as the server emits it today)"
+}

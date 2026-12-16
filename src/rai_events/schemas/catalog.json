@@ -1,0 +1,1410 @@
+{
+  "version": "1.0.0",
+  "source": "docs/plan/events.md",
+  "types": {
+    "rai.access.denied": {
+      "version": "1.0.0",
+      "stage": "security",
+      "evidenceclass": "security",
+      "status": "N"
+    },
+    "rai.alert.fired": {
+      "version": "1.0.0",
+      "stage": "monitoring",
+      "evidenceclass": "operational",
+      "status": "N"
+    },
+    "rai.approval.recorded": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.approval.verified": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.approval_rules.approved": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.audit.chain_verified": {
+      "version": "1.0.0",
+      "stage": "security",
+      "evidenceclass": "security",
+      "status": "N"
+    },
+    "rai.auth.failed": {
+      "version": "1.0.0",
+      "stage": "security",
+      "evidenceclass": "security",
+      "status": "N"
+    },
+    "rai.auth.reauthenticated": {
+      "version": "1.0.0",
+      "stage": "security",
+      "evidenceclass": "security",
+      "status": "N"
+    },
+    "rai.auth.signed_in": {
+      "version": "1.0.0",
+      "stage": "security",
+      "evidenceclass": "security",
+      "status": "N"
+    },
+    "rai.budget.exceeded": {
+      "version": "1.0.0",
+      "stage": "inference",
+      "evidenceclass": "operational",
+      "status": "N"
+    },
+    "rai.build.completed": {
+      "version": "1.0.0",
+      "stage": "release",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.bundle.published": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.change.approved": {
+      "version": "1.0.0",
+      "stage": "change",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.change.requested": {
+      "version": "1.0.0",
+      "stage": "change",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.condition.met": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.condition.overdue": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.condition.set": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.config.hashed": {
+      "version": "1.0.0",
+      "stage": "training",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.config.integrity_checked": {
+      "version": "1.0.0",
+      "stage": "release",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.conformity.declared": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.contract.published": {
+      "version": "1.0.0",
+      "stage": "data",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.control.applied": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.control.changed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.control.created": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.control.evaluated": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.control.observed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.control.proposed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.control.rule_changed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.control.status_changed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.corrective_action.taken": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.data.deleted": {
+      "version": "1.0.0",
+      "stage": "retirement",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.data_bias.examined": {
+      "version": "1.0.0",
+      "stage": "data",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.data_pii.scanned": {
+      "version": "1.0.0",
+      "stage": "data",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.data_quality.checked": {
+      "version": "1.0.0",
+      "stage": "data",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.dataset.accessed": {
+      "version": "1.0.0",
+      "stage": "experiment",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.dataset.registered": {
+      "version": "1.0.0",
+      "stage": "data",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.delegation.expired": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.delegation.granted": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.deployment.completed": {
+      "version": "1.0.0",
+      "stage": "release",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.deployment.rolled_back": {
+      "version": "1.0.0",
+      "stage": "release",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.design.uploaded": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.energy.reported": {
+      "version": "1.0.0",
+      "stage": "monitoring",
+      "evidenceclass": "operational",
+      "status": "N"
+    },
+    "rai.error.occurred": {
+      "version": "1.0.0",
+      "stage": "incident",
+      "evidenceclass": "operational",
+      "status": "N"
+    },
+    "rai.evaluation.accepted": {
+      "version": "1.0.0",
+      "stage": "evaluation",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.evaluation.completed": {
+      "version": "1.0.0",
+      "stage": "evaluation",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.evaluation.judge_calibrated": {
+      "version": "1.0.0",
+      "stage": "evaluation",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.evaluation.started": {
+      "version": "1.0.0",
+      "stage": "evaluation",
+      "evidenceclass": "operational",
+      "status": "N"
+    },
+    "rai.event.replayed": {
+      "version": "1.0.0",
+      "stage": "security",
+      "evidenceclass": "security",
+      "status": "N"
+    },
+    "rai.evidence.anchored": {
+      "version": "1.0.0",
+      "stage": "platform",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.evidence.external_recorded": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.evidence.legal_hold_changed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.evidence.read": {
+      "version": "1.0.0",
+      "stage": "security",
+      "evidenceclass": "security",
+      "status": "N"
+    },
+    "rai.evidence.recorded": {
+      "version": "1.0.0",
+      "stage": "platform",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.evidence.scan_result": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.evidence.uploaded": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.evidence.verified": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.exception.changed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.exception.decided": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.exception.expired": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.exception.granted": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.exception.proposed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.exception.requested": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.experiment.completed": {
+      "version": "1.0.0",
+      "stage": "experiment",
+      "evidenceclass": "operational",
+      "status": "N"
+    },
+    "rai.experiment.started": {
+      "version": "1.0.0",
+      "stage": "experiment",
+      "evidenceclass": "operational",
+      "status": "N"
+    },
+    "rai.export.created": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.export.imported": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.external_view.created": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.external_view.updated": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.feedback.actioned": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.feedback.received": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "operational",
+      "status": "N"
+    },
+    "rai.framework.legal_confirmed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.gate.changed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.gate.checked": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.gate.readiness_changed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.guardrail.triggered": {
+      "version": "1.0.0",
+      "stage": "inference",
+      "evidenceclass": "operational",
+      "status": "N"
+    },
+    "rai.handover.agents_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.alerts_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.applied": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.architecture_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.automation_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.built": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.business_value_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.changes_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.companion_stored": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.config_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.contracts_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.controls_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.created": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.data_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.decommission_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.design_changed": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.document_generated": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.error_catalogue_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.evaluation_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.exported": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.g1_signoff_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.g2_signoff_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.g3_signoff_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.gate_ready": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.governance_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.incident_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.ingested": {
+      "version": "1.0.0",
+      "stage": "usecase",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.handover.knowledge_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.logging_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.low_level_design_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.metric_acceptance_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.model_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.monitoring_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.oversight_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.post_market_monitoring_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.project_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.provider_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.purpose_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.regulatory_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.release_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.risks_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.row_added": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.row_changed": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.row_removed": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.runtime_controls_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.security_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.service_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.signed_off": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.solution_architecture_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.third_party_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.tools_declared": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.upgraded": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.handover.validated": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.human.reviewed": {
+      "version": "1.0.0",
+      "stage": "inference",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.incident.authority_notified": {
+      "version": "1.0.0",
+      "stage": "incident",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.incident.changed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.incident.classified": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.incident.clock_warning": {
+      "version": "1.0.0",
+      "stage": "incident",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.incident.closed": {
+      "version": "1.0.0",
+      "stage": "incident",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.incident.follow_up_recorded": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.incident.notification_recorded": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.incident.opened": {
+      "version": "1.0.0",
+      "stage": "incident",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.incident.reported": {
+      "version": "1.0.0",
+      "stage": "incident",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.incident.updated": {
+      "version": "1.0.0",
+      "stage": "incident",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.inference.batch_scored": {
+      "version": "1.0.0",
+      "stage": "inference",
+      "evidenceclass": "operational",
+      "status": "N"
+    },
+    "rai.inference.served": {
+      "version": "1.0.0",
+      "stage": "inference",
+      "evidenceclass": "inference_sample",
+      "status": "N"
+    },
+    "rai.inference.window_summary": {
+      "version": "1.0.0",
+      "stage": "inference",
+      "evidenceclass": "operational",
+      "status": "N"
+    },
+    "rai.killswitch.tested": {
+      "version": "1.0.0",
+      "stage": "release",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.killswitch.triggered": {
+      "version": "1.0.0",
+      "stage": "release",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.knowledge.indexed": {
+      "version": "1.0.0",
+      "stage": "data",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.literacy.training_completed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.marking.tested": {
+      "version": "1.0.0",
+      "stage": "evaluation",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.model.archived": {
+      "version": "1.0.0",
+      "stage": "retirement",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.model.drift_detected": {
+      "version": "1.0.0",
+      "stage": "monitoring",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.model.registered": {
+      "version": "1.0.0",
+      "stage": "training",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.monitor.breached": {
+      "version": "1.0.0",
+      "stage": "monitoring",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.monitor.reported": {
+      "version": "1.0.0",
+      "stage": "monitoring",
+      "evidenceclass": "operational",
+      "status": "N"
+    },
+    "rai.notice.resolved": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.oversight.trained": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.ownership.assigned": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.ownership.transferred": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.ownership.vacated": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.person.pseudonymised": {
+      "version": "1.0.0",
+      "stage": "security",
+      "evidenceclass": "security",
+      "status": "N"
+    },
+    "rai.person.roles_overridden": {
+      "version": "1.0.0",
+      "stage": "security",
+      "evidenceclass": "security",
+      "status": "N"
+    },
+    "rai.policy.acknowledged": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.policy.approved": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.policy.changed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.policy.created": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.policy.decided": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "operational",
+      "status": "N"
+    },
+    "rai.policy.retired": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.policy.version_added": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.policy.version_approved": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.policy.version_checked": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.policy.version_rejected": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.policy.version_submitted": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.project.approval_at_risk": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.project.approval_expired": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.project.approval_requested": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.project.approved": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.project.rejected": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.prompt.released": {
+      "version": "1.0.0",
+      "stage": "training",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.provider.informed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.qms.procedure_approved": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.redteam.completed": {
+      "version": "1.0.0",
+      "stage": "evaluation",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.register_entry.changed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.register_entry.created": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.registration.recorded": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.release.created": {
+      "version": "1.0.0",
+      "stage": "release",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.retention.observed": {
+      "version": "1.0.0",
+      "stage": "release",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.retirement.completed": {
+      "version": "1.0.0",
+      "stage": "retirement",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.retirement.started": {
+      "version": "1.0.0",
+      "stage": "retirement",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.review.completed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.review.due": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.review.overdue": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.review.waived": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.review_plan.created": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.risk.above_tolerance": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.risk.accepted": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.risk.assessed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.risk.changed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.risk.closed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.risk.created": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.risk.deleted": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.risk.proposed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.robustness.tested": {
+      "version": "1.0.0",
+      "stage": "evaluation",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.safety.tested": {
+      "version": "1.0.0",
+      "stage": "evaluation",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.scan.acknowledged": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.scan.completed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.scan.evaluated": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.scan.requested": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.scan.timed_out": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.scan_definition.changed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.sections.changed": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.share_link.created": {
+      "version": "1.0.0",
+      "stage": "security",
+      "evidenceclass": "security",
+      "status": "N"
+    },
+    "rai.share_link.opened": {
+      "version": "1.0.0",
+      "stage": "security",
+      "evidenceclass": "security",
+      "status": "N"
+    },
+    "rai.share_link.revoked": {
+      "version": "1.0.0",
+      "stage": "security",
+      "evidenceclass": "security",
+      "status": "N"
+    },
+    "rai.system.changed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.system.drift_detected": {
+      "version": "1.0.0",
+      "stage": "monitoring",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.system.registered": {
+      "version": "1.0.0",
+      "stage": "usecase",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.testset.documented": {
+      "version": "1.0.0",
+      "stage": "evaluation",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.token.created": {
+      "version": "1.0.0",
+      "stage": "security",
+      "evidenceclass": "security",
+      "status": "N"
+    },
+    "rai.token.revoked": {
+      "version": "1.0.0",
+      "stage": "security",
+      "evidenceclass": "security",
+      "status": "N"
+    },
+    "rai.tool.invoked": {
+      "version": "1.0.0",
+      "stage": "inference",
+      "evidenceclass": "operational",
+      "status": "N"
+    },
+    "rai.training.completed": {
+      "version": "1.0.0",
+      "stage": "training",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.training.failed": {
+      "version": "1.0.0",
+      "stage": "training",
+      "evidenceclass": "operational",
+      "status": "N"
+    },
+    "rai.training.started": {
+      "version": "1.0.0",
+      "stage": "training",
+      "evidenceclass": "operational",
+      "status": "N"
+    },
+    "rai.usecase.screened": {
+      "version": "1.0.0",
+      "stage": "usecase",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.users.notified": {
+      "version": "1.0.0",
+      "stage": "retirement",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.value.actual_confirmed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.value.actual_reported": {
+      "version": "1.0.0",
+      "stage": "monitoring",
+      "evidenceclass": "governance",
+      "status": "E"
+    },
+    "rai.value.rate_set": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.value.snapshot_recorded": {
+      "version": "1.0.0",
+      "stage": "handover",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.vendor.assessment_completed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.vendor.assessment_started": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.vendor.changed": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.vendor.created": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.vendor.decided": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.vendor.use_recorded": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    },
+    "rai.webhook_target.created": {
+      "version": "1.0.0",
+      "stage": "governance",
+      "evidenceclass": "governance",
+      "status": "N"
+    }
+  }
+}

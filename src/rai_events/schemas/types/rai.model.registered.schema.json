@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.model.registered:1.0.0",
+  "title": "rai.model.registered data",
+  "type": "object",
+  "required": [
+    "model",
+    "run_id",
+    "datasets",
+    "signature",
+    "stage"
+  ],
+  "properties": {
+    "model": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/ModelRef"
+    },
+    "run_id": {},
+    "datasets": {
+      "type": "array",
+      "items": {
+        "$ref": "rai:schema:blocks:1.0.0#/$defs/DatasetRef"
+      }
+    },
+    "signature": {},
+    "stage": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "training",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rai-registry/schemas/events/rai.bundle.published.schema.json",
+  "title": "rai.bundle.published data (outbound)",
+  "type": "object",
+  "required": [
+    "environment",
+    "revision",
+    "etag"
+  ],
+  "properties": {
+    "environment": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "etag": {
+      "type": "string"
+    },
+    "system_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

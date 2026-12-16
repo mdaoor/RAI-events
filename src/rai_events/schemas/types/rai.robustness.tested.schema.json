@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.robustness.tested:1.0.0",
+  "title": "rai.robustness.tested data",
+  "type": "object",
+  "required": [
+    "target",
+    "checks"
+  ],
+  "properties": {
+    "target": {
+      "anyOf": [
+        {
+          "$ref": "rai:schema:blocks:1.0.0#/$defs/ModelRef"
+        },
+        {
+          "$ref": "rai:schema:blocks:1.0.0#/$defs/ConfigRef"
+        }
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "description": "name, passed, value"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "evaluation",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

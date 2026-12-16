@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.dataset.accessed:1.0.0",
+  "title": "rai.dataset.accessed data",
+  "type": "object",
+  "required": [
+    "dataset",
+    "purpose",
+    "actor",
+    "legal_basis"
+  ],
+  "properties": {
+    "dataset": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/DatasetRef"
+    },
+    "purpose": {},
+    "actor": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/Actor"
+    },
+    "legal_basis": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "experiment",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

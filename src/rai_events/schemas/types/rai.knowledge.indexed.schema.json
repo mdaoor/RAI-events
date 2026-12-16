@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.knowledge.indexed:1.0.0",
+  "title": "rai.knowledge.indexed data",
+  "type": "object",
+  "required": [
+    "index",
+    "version",
+    "documents",
+    "sources",
+    "superseded_removed",
+    "access_rights_respected",
+    "embedding_model",
+    "pii_scan"
+  ],
+  "properties": {
+    "index": {},
+    "version": {},
+    "documents": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sources": {
+      "type": "array",
+      "items": {}
+    },
+    "superseded_removed": {},
+    "access_rights_respected": {},
+    "embedding_model": {},
+    "pii_scan": {
+      "$ref": "rai:schema:blocks:1.0.0#/$defs/EvidenceRef"
+    }
+  },
+  "additionalProperties": true,
+  "x-stage": "data",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

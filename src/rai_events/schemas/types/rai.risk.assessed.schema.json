@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.risk.assessed:1.0.0",
+  "title": "rai.risk.assessed data",
+  "type": "object",
+  "required": [
+    "risk_id",
+    "inherent",
+    "residual",
+    "tolerance",
+    "assessor"
+  ],
+  "properties": {
+    "risk_id": {},
+    "inherent": {},
+    "residual": {},
+    "tolerance": {},
+    "assessor": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "governance",
+  "x-evidenceclass": "governance",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 5"
+}
