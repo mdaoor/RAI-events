@@ -1,0 +1,7005 @@
+{
+ "design": {
+  "id": "rai-handover",
+  "name": "Responsible AI project handover",
+  "version": "3.10.0",
+  "updated": "2026-12-15"
+ },
+ "forms": {
+  "ml": "Classical ML",
+  "genai": "GenAI & Agentic"
+ },
+ "roles": {
+  "ds": "Data science",
+  "eng": "Engineering",
+  "support": "Support",
+  "governance": "Governance / Legal"
+ },
+ "gates": {
+  "G1": {
+   "name": "Intake"
+  },
+  "G2": {
+   "name": "Production"
+  },
+  "G3": {
+   "name": "Support"
+  }
+ },
+ "contract": {
+  "fields": [
+   {
+    "id": "name",
+    "label": "Contract name",
+    "req": true
+   },
+   {
+    "id": "path",
+    "label": "Contract file in the project (relative path)"
+   },
+   {
+    "id": "url",
+    "label": "Published URL (optional when the file is in the project)",
+    "type": "url"
+   },
+   {
+    "id": "version",
+    "label": "Version"
+   },
+   {
+    "id": "role",
+    "label": "Used for",
+    "type": "select",
+    "options": [
+     "Training",
+     "Validation",
+     "Testing",
+     "Inference features",
+     "Knowledge base (RAG)",
+     "Fine-tuning",
+     "Evaluation set",
+     "Model output"
+    ],
+    "allow_other": true
+   },
+   {
+    "id": "collection_method",
+    "label": "How the data is collected (upstream source and method)"
+   },
+   {
+    "id": "labelling_method",
+    "label": "How it is labelled or annotated (by people, by rule, by model)"
+   },
+   {
+    "id": "owner",
+    "label": "Owner / producer team"
+   },
+   {
+    "id": "system",
+    "label": "Source system (input) / consumers (output)"
+   },
+   {
+    "id": "format",
+    "label": "Format (pick or type your own)",
+    "type": "select",
+    "options": [
+     "Table",
+     "Parquet",
+     "Delta / Iceberg",
+     "CSV",
+     "JSON events",
+     "REST API",
+     "Kafka topic",
+     "Documents",
+     "Vector index"
+    ],
+    "allow_other": true
+   },
+   {
+    "id": "delivery",
+    "label": "Delivery",
+    "type": "select",
+    "options": [
+     "Batch",
+     "Streaming",
+     "On request (API)"
+    ],
+    "allow_other": true
+   },
+   {
+    "id": "freshness_sla",
+    "label": "Freshness / delivery SLA"
+   },
+   {
+    "id": "retention",
+    "label": "Retention"
+   },
+   {
+    "id": "licence",
+    "label": "Licence / lawful basis"
+   },
+   {
+    "id": "classification",
+    "label": "Data class",
+    "type": "select",
+    "options": [
+     "public",
+     "internal",
+     "confidential",
+     "restricted"
+    ]
+   },
+   {
+    "id": "contains_pii",
+    "label": "Contains personal data",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "id": "description",
+    "label": "Description",
+    "type": "textarea"
+   },
+   {
+    "id": "quality_rules",
+    "label": "Quality rules (one per line)",
+    "type": "textarea"
+   },
+   {
+    "id": "source_file",
+    "label": "Uploaded file",
+    "hidden": true
+   },
+   {
+    "id": "source_standard",
+    "label": "Contract standard",
+    "hidden": true
+   }
+  ],
+  "schema_columns": [
+   {
+    "id": "name",
+    "label": "Field"
+   },
+   {
+    "id": "type",
+    "label": "Type"
+   },
+   {
+    "id": "required",
+    "label": "Required",
+    "type": "select",
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "id": "pii",
+    "label": "PII",
+    "type": "select",
+    "options": [
+     "No",
+     "Yes",
+     "Possible"
+    ]
+   },
+   {
+    "id": "description",
+    "label": "Description"
+   },
+   {
+    "id": "constraints",
+    "label": "Constraints"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "project",
+   "part": "project",
+   "gate": "G1",
+   "title": "Project card",
+   "owner": [
+    "ds",
+    "eng"
+   ],
+   "fields": [
+    {
+     "id": "system_id",
+     "label": "System ID (generated)",
+     "type": "auto_id",
+     "req": true,
+     "cover": [
+      "NIST GOVERN 1.6",
+      "ISO 42001 A.4.2",
+      "BP inventory"
+     ]
+    },
+    {
+     "id": "name",
+     "label": "System name",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "NIST GOVERN 1.6",
+      "ISO 42001 A.4.2",
+      "BP inventory"
+     ]
+    },
+    {
+     "id": "repo_id",
+     "label": "Repository system ID",
+     "type": "text",
+     "pattern": "[a-z0-9][a-z0-9_-]*",
+     "cover": [
+      "NIST GOVERN 1.6",
+      "ISO 42001 A.4.2",
+      "BP vcs"
+     ]
+    },
+    {
+     "id": "description",
+     "label": "Description",
+     "type": "textarea",
+     "cover": [
+      "NIST GOVERN 1.6",
+      "ISO 42001 A.4.2",
+      "BP inventory"
+     ]
+    },
+    {
+     "id": "version",
+     "label": "Version",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "NIST GOVERN 1.6",
+      "ISO 42001 A.4.2",
+      "BP semver"
+     ]
+    },
+    {
+     "id": "lifecycle_stage",
+     "label": "Lifecycle stage",
+     "type": "select",
+     "req": true,
+     "options": [
+      "design",
+      "pilot",
+      "production",
+      "retired"
+     ],
+     "cover": [
+      "NIST GOVERN 1.6",
+      "ISO 42001 A.4.2",
+      "BP inventory"
+     ]
+    },
+    {
+     "id": "record_status",
+     "label": "Status of this record",
+     "type": "select",
+     "req": true,
+     "owner": [
+      "governance"
+     ],
+     "options": [
+      "draft",
+      "approved",
+      "deprecated"
+     ],
+     "cover": [
+      "NIST GOVERN 1.6",
+      "ISO 42001 A.4.2",
+      "BP inventory"
+     ]
+    },
+    {
+     "id": "config_sha256",
+     "label": "Config hash (model + prompts + tools + index + guardrails)",
+     "type": "text",
+     "forms": [
+      "genai"
+     ],
+     "owner": [
+      "eng"
+     ],
+     "pattern": "[A-Fa-f0-9]{64}",
+     "cover": [
+      "NIST GOVERN 1.6",
+      "ISO 42001 A.4.2",
+      "BP mlops"
+     ]
+    },
+    {
+     "id": "business_owner",
+     "label": "Business owner",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "NIST GOVERN 2.1",
+      "ISO 42001 A.3.2",
+      "BP raci"
+     ]
+    },
+    {
+     "id": "ds_owner",
+     "label": "Data science / AI owner",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "NIST GOVERN 2.1",
+      "ISO 42001 A.3.2",
+      "BP raci"
+     ]
+    },
+    {
+     "id": "eng_owner",
+     "label": "Engineering owner",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "NIST GOVERN 2.1",
+      "ISO 42001 A.3.2",
+      "BP raci"
+     ]
+    },
+    {
+     "id": "support_owner",
+     "label": "Support owner",
+     "type": "text",
+     "owner": [
+      "eng",
+      "support"
+     ],
+     "cover": [
+      "NIST GOVERN 2.1",
+      "ISO 42001 A.3.2",
+      "BP raci"
+     ]
+    },
+    {
+     "id": "governance_contact",
+     "label": "Risk owner (AI governance contact)",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "NIST GOVERN 2.1",
+      "ISO 42001 A.3.2",
+      "BP raci"
+     ]
+    },
+    {
+     "id": "repo_url",
+     "label": "Repository URL",
+     "type": "url",
+     "cover": [
+      "NIST GOVERN 1.6",
+      "ISO 42001 A.4.2",
+      "BP vcs"
+     ]
+    },
+    {
+     "id": "channels",
+     "label": "Channels (web chat, app, internal tool, API, batch)",
+     "type": "text",
+     "forms": [
+      "genai"
+     ],
+     "cover": [
+      "NIST MAP 3.3",
+      "ISO 42001 A.4.2",
+      "BP inventory"
+     ]
+    },
+    {
+     "id": "go_live",
+     "label": "Target go-live date",
+     "type": "date",
+     "cover": [
+      "NIST GOVERN 1.6",
+      "ISO 42001 A.4.2",
+      "BP inventory"
+     ]
+    },
+    {
+     "id": "geographies",
+     "label": "Where it is used (countries, comma separated)",
+     "type": "text",
+     "cover": [
+      "AIA 2",
+      "NIST MAP 1.1",
+      "ISO 42001 A.4.2",
+      "BP inventory"
+     ]
+    },
+    {
+     "id": "review_last",
+     "label": "Record last reviewed on",
+     "type": "date",
+     "owner": [
+      "governance"
+     ],
+     "cover": [
+      "NIST GOVERN 1.5",
+      "ISO 42001 A.4.2",
+      "BP inventory"
+     ]
+    },
+    {
+     "id": "review_next",
+     "label": "Next review due",
+     "type": "date",
+     "req": true,
+     "owner": [
+      "governance"
+     ],
+     "cover": [
+      "NIST GOVERN 1.5",
+      "ISO 42001 A.4.2",
+      "BP inventory"
+     ]
+    },
+    {
+     "id": "reviewers",
+     "label": "Reviewers (comma separated)",
+     "type": "text",
+     "owner": [
+      "governance"
+     ],
+     "cover": [
+      "NIST GOVERN 1.5",
+      "ISO 42001 A.3.2",
+      "BP inventory"
+     ]
+    },
+    {
+     "id": "repo_passthrough",
+     "label": "Repository settings kept from import",
+     "type": "text",
+     "cover": [
+      "NIST GOVERN 1.6",
+      "ISO 42001 A.4.2",
+      "BP vcs"
+     ],
+     "hidden": true
+    }
+   ]
+  },
+  {
+   "id": "purpose",
+   "part": "part_a_intake",
+   "gate": "G1",
+   "title": "Purpose and use",
+   "owner": [
+    "ds"
+   ],
+   "fields": [
+    {
+     "id": "intended_purpose",
+     "label": "Intended purpose (what decision it supports, for whom)",
+     "type": "textarea",
+     "req": true,
+     "cover": [
+      "AIA 6",
+      "AIA 13",
+      "NIST MAP 1.1",
+      "ISO 42001 A.9.4"
+     ]
+    },
+    {
+     "id": "intended_uses",
+     "label": "Intended uses, each with evidence that the system is fit for it",
+     "type": "table",
+     "req": true,
+     "cover": [
+      "MS RAI A1",
+      "MS RAI A3",
+      "NIST MAP 1.1",
+      "NIST MEASURE 2.3",
+      "ISO 42001 A.9.4"
+     ],
+     "columns": [
+      {
+       "id": "use",
+       "label": "Intended use (short name)",
+       "unique": true
+      },
+      {
+       "id": "users",
+       "label": "Who uses it"
+      },
+      {
+       "id": "task",
+       "label": "For what task or decision"
+      },
+      {
+       "id": "context",
+       "label": "Where / in what setting"
+      },
+      {
+       "id": "fitness_evidence",
+       "label": "Evidence it is fit for this use (metric, run or report)"
+      }
+     ]
+    },
+    {
+     "id": "stakeholders",
+     "label": "Stakeholders: who benefits and who could be harmed",
+     "type": "table",
+     "req": true,
+     "cover": [
+      "MS RAI A1",
+      "NIST MAP 5.1",
+      "ISO 42001 A.5.4"
+     ],
+     "columns": [
+      {
+       "id": "stakeholder",
+       "label": "Stakeholder (person, group or role)"
+      },
+      {
+       "id": "type",
+       "label": "Type",
+       "type": "select",
+       "options": [
+        "Direct",
+        "Indirect"
+       ]
+      },
+      {
+       "id": "intended_use",
+       "label": "Intended use",
+       "refs": [
+        "purpose",
+        "intended_uses"
+       ]
+      },
+      {
+       "id": "benefits",
+       "label": "Potential benefits"
+      },
+      {
+       "id": "harms",
+       "label": "Potential harms"
+      },
+      {
+       "id": "mitigation",
+       "label": "How the harm is reduced"
+      },
+      {
+       "id": "risk",
+       "label": "Risk register ID (if tracked there)",
+       "refs": [
+        "risks",
+        "risks"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "error_impact",
+     "label": "What each kind of error costs, and whom",
+     "type": "table",
+     "req": true,
+     "forms": [
+      "ml"
+     ],
+     "default": [
+      {
+       "error_type": "False positive"
+      },
+      {
+       "error_type": "False negative"
+      }
+     ],
+     "cover": [
+      "MS RAI A1",
+      "NIST MAP 5.1",
+      "NIST MAP 3.2",
+      "ISO 42001 A.5.4"
+     ],
+     "columns": [
+      {
+       "id": "error_type",
+       "label": "Error type",
+       "type": "select",
+       "options": [
+        "False positive",
+        "False negative",
+        "Wrong value (regression / ranking)",
+        "No output / late output"
+       ],
+       "allow_other": true
+      },
+      {
+       "id": "meaning",
+       "label": "What it means here"
+      },
+      {
+       "id": "who_is_harmed",
+       "label": "Who is harmed"
+      },
+      {
+       "id": "harm",
+       "label": "The harm"
+      },
+      {
+       "id": "mitigation",
+       "label": "How it is reduced or caught"
+      }
+     ]
+    },
+    {
+     "id": "pattern",
+     "label": "Pattern",
+     "type": "checks",
+     "req": true,
+     "forms": [
+      "genai"
+     ],
+     "options": [
+      "Chat assistant",
+      "RAG Q&A",
+      "Summarise / extract",
+      "Content generation",
+      "Classification by LLM",
+      "Agent with tools",
+      "Multi-agent"
+     ],
+     "cover": [
+      "NIST MAP 2.1",
+      "ISO 42001 A.9.4"
+     ]
+    },
+    {
+     "id": "interacts_with",
+     "label": "Who interacts with it",
+     "type": "checks",
+     "req": true,
+     "forms": [
+      "genai"
+     ],
+     "options": [
+      "Customers / public",
+      "Employees",
+      "Other systems only"
+     ],
+     "cover": [
+      "NIST MAP 1.1",
+      "ISO 42001 A.9.4"
+     ]
+    },
+    {
+     "id": "output_users",
+     "label": "Users of the output (team / system)",
+     "type": "text",
+     "req": true,
+     "forms": [
+      "ml"
+     ],
+     "cover": [
+      "NIST MAP 1.1",
+      "ISO 42001 A.9.4"
+     ]
+    },
+    {
+     "id": "affected_people",
+     "label": "People affected by the output",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "NIST MAP 1.1",
+      "ISO 42001 A.5.4"
+     ]
+    },
+    {
+     "id": "decision_type",
+     "label": "Decision type",
+     "type": "select",
+     "req": true,
+     "forms": [
+      "ml"
+     ],
+     "options": [
+      "Fully automated",
+      "Human decides with model support",
+      "Insight only"
+     ],
+     "cover": [
+      "NIST MAP 1.1",
+      "NIST MAP 3.5",
+      "ISO 42001 A.9.4"
+     ]
+    },
+    {
+     "id": "significant_effect",
+     "label": "Legal or similarly significant effect on a person (credit, contract, price, job, access)?",
+     "type": "select",
+     "req": true,
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "cover": [
+      "GDPR 22",
+      "NIST MAP 5.1",
+      "ISO 42001 A.5.4"
+     ]
+    },
+    {
+     "id": "tech_readiness",
+     "label": "Technology readiness for this task",
+     "type": "select",
+     "req": true,
+     "options": [
+      "Proven in production for this task",
+      "Proven elsewhere, new for us",
+      "New or experimental"
+     ],
+     "cover": [
+      "MS RAI A1",
+      "NIST MAP 1.1",
+      "ISO 42001 A.9.4"
+     ]
+    },
+    {
+     "id": "task_complexity",
+     "label": "Task complexity",
+     "type": "select",
+     "req": true,
+     "options": [
+      "Simple and well defined",
+      "Moderate",
+      "Complex or open-ended"
+     ],
+     "cover": [
+      "MS RAI A1",
+      "NIST MAP 1.1",
+      "ISO 42001 A.9.4"
+     ]
+    },
+    {
+     "id": "deployment_complexity",
+     "label": "Deployment environment",
+     "type": "select",
+     "req": true,
+     "options": [
+      "Controlled and predictable",
+      "Mixed",
+      "Open and unpredictable"
+     ],
+     "cover": [
+      "MS RAI A1",
+      "NIST MAP 1.1",
+      "ISO 42001 A.9.4"
+     ]
+    },
+    {
+     "id": "languages",
+     "label": "Supported languages",
+     "type": "text",
+     "forms": [
+      "genai"
+     ],
+     "cover": [
+      "NIST MAP 3.3",
+      "ISO 42001 A.9.4"
+     ]
+    },
+    {
+     "id": "out_of_scope",
+     "label": "Out-of-scope uses (must refuse / never be used for)",
+     "type": "textarea",
+     "cover": [
+      "AIA 9(2)(b)",
+      "AIA 13(3)(b)(iii)",
+      "NIST MAP 3.3",
+      "ISO 42001 A.9.4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "business_value",
+   "part": "part_a_intake",
+   "gate": "G1",
+   "title": "Business value",
+   "owner": [
+    "ds"
+   ],
+   "fields": [
+    {
+     "id": "value_type",
+     "label": "Type of value",
+     "type": "select",
+     "req": true,
+     "options": [
+      "Revenue uplift",
+      "Cost saving",
+      "Risk reduction",
+      "Customer experience",
+      "Productivity",
+      "Compliance"
+     ],
+     "cover": [
+      "NIST MAP 1.4",
+      "BP benefits"
+     ]
+    },
+    {
+     "id": "expected_annual_value",
+     "label": "Expected annual value (number only)",
+     "type": "number",
+     "req": true,
+     "cover": [
+      "NIST MAP 1.4",
+      "BP benefits"
+     ]
+    },
+    {
+     "id": "currency",
+     "label": "Currency",
+     "type": "select",
+     "req": true,
+     "options": [
+      "EGP",
+      "USD",
+      "EUR",
+      "SAR",
+      "AED",
+      "GBP"
+     ],
+     "allow_other": true,
+     "cover": [
+      "NIST MAP 1.4",
+      "BP benefits"
+     ]
+    },
+    {
+     "id": "confidence",
+     "label": "Confidence in the estimate",
+     "type": "select",
+     "req": true,
+     "options": [
+      "Low",
+      "Medium",
+      "High"
+     ],
+     "cover": [
+      "NIST MAP 1.4",
+      "BP benefits"
+     ]
+    },
+    {
+     "id": "assumptions",
+     "label": "Assumptions behind the estimate",
+     "type": "textarea",
+     "req": true,
+     "cover": [
+      "NIST MAP 3.1",
+      "BP benefits"
+     ]
+    },
+    {
+     "id": "kpis",
+     "label": "KPIs (each one measured by a named job, not by opinion)",
+     "type": "table",
+     "req": true,
+     "cover": [
+      "NIST MAP 1.4",
+      "NIST MANAGE 2.2",
+      "BP benefits"
+     ],
+     "columns": [
+      {
+       "id": "kpi",
+       "label": "KPI"
+      },
+      {
+       "id": "unit",
+       "label": "Unit"
+      },
+      {
+       "id": "baseline",
+       "label": "Baseline",
+       "type": "number"
+      },
+      {
+       "id": "target",
+       "label": "Target",
+       "type": "number"
+      },
+      {
+       "id": "direction",
+       "label": "Direction",
+       "type": "select",
+       "options": [
+        "Increase",
+        "Decrease"
+       ]
+      },
+      {
+       "id": "method",
+       "label": "Measured by",
+       "type": "select",
+       "options": [
+        "A/B test",
+        "Holdout / control group",
+        "Pre/post comparison",
+        "Model-based attribution"
+       ],
+       "allow_other": true
+      },
+      {
+       "id": "measurement_url",
+       "label": "Measurement job / query URL",
+       "type": "url"
+      },
+      {
+       "id": "frequency",
+       "label": "Refresh",
+       "type": "select",
+       "options": [
+        "Daily",
+        "Weekly",
+        "Monthly",
+        "Quarterly"
+       ],
+       "allow_other": true
+      },
+      {
+       "id": "owner",
+       "label": "KPI owner"
+      }
+     ]
+    },
+    {
+     "id": "value_job_url",
+     "label": "Value-measurement job URL (computes realised value)",
+     "type": "url",
+     "req": true,
+     "cover": [
+      "NIST MANAGE 2.2",
+      "BP benefits"
+     ]
+    },
+    {
+     "id": "value_start_date",
+     "label": "Value expected from",
+     "type": "date",
+     "cover": [
+      "NIST MAP 1.4",
+      "BP benefits"
+     ]
+    },
+    {
+     "id": "dashboard_ref",
+     "label": "Board dashboard entry (URL)",
+     "type": "url",
+     "cover": [
+      "NIST MANAGE 2.2",
+      "BP benefits"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regulatory",
+   "part": "part_a_intake",
+   "gate": "G1",
+   "title": "Regulatory screening",
+   "owner": [
+    "ds",
+    "governance"
+   ],
+   "fields": [
+    {
+     "id": "prohibited_screen",
+     "label": "Prohibited-practice screen — any tick other than 'None' stops the project",
+     "type": "checks",
+     "req": true,
+     "options": [
+      "Manipulation or deception causing harm",
+      "Exploiting vulnerabilities (age, disability, financial distress)",
+      "Social scoring",
+      "Crime prediction from profiling only",
+      "Emotion recognition at work or school",
+      "Inferring sensitive traits from biometrics",
+      "Untargeted scraping of facial images to build face databases",
+      "Real-time remote biometric identification in public for law enforcement",
+      "Generating intimate images of real people without consent (from 2 Dec 2026)",
+      "Generating child sexual abuse material (from 2 Dec 2026)",
+      "None of these"
+     ],
+     "cover": [
+      "AIA 5(1)(a)-(h), (ba), (bb)",
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.5.2"
+     ]
+    },
+    {
+     "id": "annex_i_product",
+     "label": "Safety component of a product under Annex I EU law (machinery, toys, medical devices, vehicles...)?",
+     "type": "select",
+     "req": true,
+     "options": [
+      "Yes — needs a third-party conformity assessment",
+      "No"
+     ],
+     "cover": [
+      "AIA 6(1)",
+      "AIA Annex I",
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.5.2"
+     ]
+    },
+    {
+     "id": "annex_iii",
+     "label": "High-risk screen — purpose in an Annex III area?",
+     "type": "checks",
+     "req": true,
+     "options": [
+      "Biometrics",
+      "Critical infrastructure",
+      "Education",
+      "Employment / worker management",
+      "Essential services (credit scoring, life/health insurance pricing)",
+      "Law enforcement",
+      "Migration",
+      "Justice / democracy",
+      "None"
+     ],
+     "cover": [
+      "AIA 6",
+      "AIA Annex III",
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.5.2"
+     ]
+    },
+    {
+     "id": "annex_iii_points",
+     "label": "Annex III use case (by point)",
+     "type": "checks",
+     "options": [
+      "1(a) Remote biometric identification (not verifying that a person is who they claim to be)",
+      "1(b) Biometric categorisation by sensitive or protected attributes",
+      "1(c) Emotion recognition",
+      "2 Safety component in critical digital infrastructure, road traffic, or water, gas, heating or electricity supply",
+      "3(a) Admission or assignment to education or vocational training",
+      "3(b) Evaluating learning outcomes",
+      "3(c) Assessing the level of education a person will receive or can access",
+      "3(d) Monitoring and detecting prohibited behaviour during tests",
+      "4(a) Recruitment or selection: targeted job ads, filtering applications, evaluating candidates",
+      "4(b) Work decisions: terms, promotion, termination, task allocation, monitoring or evaluating workers",
+      "5(a) Public authorities: eligibility for public assistance benefits and services, including healthcare",
+      "5(b) Creditworthiness or credit score of people (not fraud detection)",
+      "5(c) Risk assessment and pricing for people in life and health insurance",
+      "5(d) Emergency calls: evaluating and classifying, dispatching services, or patient triage",
+      "6(a) Law enforcement: risk of a person becoming a victim of crime",
+      "6(b) Law enforcement: polygraphs and similar tools",
+      "6(c) Law enforcement: reliability of evidence",
+      "6(d) Law enforcement: risk of offending or re-offending, not only from profiling",
+      "6(e) Law enforcement: profiling while detecting, investigating or prosecuting crime",
+      "7(a) Migration: polygraphs and similar tools",
+      "7(b) Migration: security, irregular-migration or health risk of a person entering",
+      "7(c) Migration: examining asylum, visa or residence permit applications and complaints",
+      "7(d) Migration: detecting, recognising or identifying people (not checking travel documents)",
+      "8(a) Justice: helping a judicial authority or dispute resolution research, interpret or apply facts and law",
+      "8(b) Democracy: influencing the outcome of an election or referendum, or voting behaviour"
+     ],
+     "cover": [
+      "AIA Annex III 1 to 8",
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.5.2"
+     ]
+    },
+    {
+     "id": "art6_3_exemption",
+     "label": "Annex III area ticked but not high-risk: which Art. 6(3) condition applies?",
+     "type": "select",
+     "options": [
+      "Not claimed",
+      "Narrow procedural task",
+      "Improves the result of a completed human activity",
+      "Detects decision patterns without replacing human assessment",
+      "Preparatory task to an assessment"
+     ],
+     "cover": [
+      "AIA 6(3)",
+      "AIA 6(4)",
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.5.2"
+     ]
+    },
+    {
+     "id": "art6_3_decided_by",
+     "label": "Art. 6(3) assessment confirmed by",
+     "type": "text",
+     "req_if": [
+      "art6_3_exemption",
+      [
+       "Narrow procedural task",
+       "Improves the result of a completed human activity",
+       "Detects decision patterns without replacing human assessment",
+       "Preparatory task to an assessment"
+      ]
+     ],
+     "owner": [
+      "governance"
+     ],
+     "cover": [
+      "AIA 6(4)",
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.5.2"
+     ]
+    },
+    {
+     "id": "art6_3_record",
+     "label": "Art. 6(4) assessment record and Art. 49(2) registration reference",
+     "type": "text",
+     "req_if": [
+      "art6_3_exemption",
+      [
+       "Narrow procedural task",
+       "Improves the result of a completed human activity",
+       "Detects decision patterns without replacing human assessment",
+       "Preparatory task to an assessment"
+      ]
+     ],
+     "cover": [
+      "AIA 6(4)",
+      "AIA 49(2)",
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.5.2"
+     ]
+    },
+    {
+     "id": "sensitive_use",
+     "label": "Sensitive-use screen: could the system have any of these effects?",
+     "type": "checks",
+     "req": true,
+     "options": [
+      "Consequential impact on legal position or life opportunities",
+      "Risk of physical or psychological injury",
+      "Threat to human rights",
+      "None of these"
+     ],
+     "cover": [
+      "MS RAI A2",
+      "NIST MAP 5.1",
+      "ISO 42001 A.5.5"
+     ]
+    },
+    {
+     "id": "sensitive_use_review",
+     "label": "Sensitive-use review reference (needed when any effect above is ticked)",
+     "cover": [
+      "MS RAI A2",
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.5.3"
+     ]
+    },
+    {
+     "id": "profiling",
+     "label": "Profiles natural persons?",
+     "type": "select",
+     "req": true,
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "cover": [
+      "AIA 6(3)",
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.5.2"
+     ]
+    },
+    {
+     "id": "risk_tier",
+     "label": "Proposed risk tier",
+     "type": "select",
+     "req": true,
+     "options": [
+      "minimal",
+      "limited",
+      "high",
+      "unacceptable"
+     ],
+     "cover": [
+      "AIA 6",
+      "NIST GOVERN 1.1",
+      "NIST MAP 5.1",
+      "ISO 42001 A.5.2"
+     ]
+    },
+    {
+     "id": "risk_tier_basis",
+     "label": "Why this risk tier",
+     "type": "textarea",
+     "req": true,
+     "cover": [
+      "AIA 6",
+      "NIST MAP 5.1",
+      "ISO 42001 A.5.3"
+     ]
+    },
+    {
+     "id": "role",
+     "label": "Our role",
+     "type": "select",
+     "req": true,
+     "options": [
+      "Provider (we build it)",
+      "Deployer (vendor product)",
+      "Provider and deployer"
+     ],
+     "cover": [
+      "AIA 3(3)",
+      "AIA 3(4)",
+      "AIA 25",
+      "NIST GOVERN 6.1",
+      "ISO 42001 A.10.2"
+     ]
+    },
+    {
+     "id": "value_chain",
+     "label": "Do we put our name or trademark on a vendor's high-risk system, change it substantially, or change its purpose so it becomes high-risk?",
+     "type": "select",
+     "req_if": [
+      "role",
+      [
+       "Deployer (vendor product)",
+       "Provider and deployer"
+      ]
+     ],
+     "options": [
+      "No",
+      "Yes — we take on the provider's duties"
+     ],
+     "cover": [
+      "AIA 25(1)",
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.10.2"
+     ]
+    },
+    {
+     "id": "public_service",
+     "label": "Are we a public authority, or a private entity providing public services?",
+     "type": "select",
+     "options": [
+      "Yes — a public authority or body",
+      "Yes — a private entity providing public services",
+      "No"
+     ],
+     "cover": [
+      "AIA 27(1)",
+      "AIA 49(3)",
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.5.5"
+     ]
+    },
+    {
+     "id": "provider_ifu_url",
+     "label": "Provider's instructions for use that we follow",
+     "type": "url",
+     "cover": [
+      "AIA 26(1)",
+      "NIST MAP 4.1",
+      "ISO 42001 A.9.2"
+     ]
+    },
+    {
+     "id": "input_data_control",
+     "label": "Input data we control: how we keep it relevant and representative",
+     "type": "textarea",
+     "cover": [
+      "AIA 26(4)",
+      "NIST MAP 2.3",
+      "ISO 42001 A.7.4"
+     ]
+    },
+    {
+     "id": "provider_informed_route",
+     "label": "How we tell the provider and the authority about a risk, and suspend use",
+     "type": "text",
+     "cover": [
+      "AIA 26(5)",
+      "AIA 73",
+      "AIA 79(1)",
+      "NIST MANAGE 4.3",
+      "ISO 42001 A.8.3"
+     ]
+    },
+    {
+     "id": "workers_informed",
+     "label": "Workers and their representatives informed before use at work",
+     "type": "select",
+     "options": [
+      "Yes",
+      "N/A — not used at work"
+     ],
+     "cover": [
+      "AIA 26(7)",
+      "NIST MEASURE 2.8",
+      "ISO 42001 A.8.5"
+     ]
+    },
+    {
+     "id": "affected_people_informed",
+     "label": "People subject to its decisions are told a high-risk AI system is used",
+     "type": "select",
+     "options": [
+      "Yes",
+      "N/A — makes or supports no decisions about people"
+     ],
+     "cover": [
+      "AIA 26(11)",
+      "NIST MEASURE 2.8",
+      "ISO 42001 A.8.5"
+     ]
+    },
+    {
+     "id": "explanation_route",
+     "label": "How a person can get an explanation of a decision",
+     "type": "text",
+     "cover": [
+      "AIA 86",
+      "GDPR 22(3)",
+      "NIST MEASURE 2.9",
+      "NIST MEASURE 2.8",
+      "ISO 42001 A.8.5"
+     ]
+    },
+    {
+     "id": "gpai_status",
+     "label": "GPAI status",
+     "type": "select",
+     "req": true,
+     "forms": [
+      "genai"
+     ],
+     "options": [
+      "Downstream user of a vendor / open model",
+      "We fine-tune (compute ratio documented)"
+     ],
+     "cover": [
+      "AIA 53",
+      "NIST MAP 4.1",
+      "ISO 42001 A.10.3"
+     ]
+    },
+    {
+     "id": "placed_on_market",
+     "label": "When this generative system was first placed on the market or put into service",
+     "type": "select",
+     "req": true,
+     "forms": [
+      "genai"
+     ],
+     "options": [
+      "Before 2 Aug 2026",
+      "On or after 2 Aug 2026",
+      "Not yet"
+     ],
+     "cover": [
+      "EU 2026/1744",
+      "AIA 50",
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.5.2"
+     ]
+    },
+    {
+     "id": "finetune_ratio",
+     "label": "Fine-tuning compute ratio vs base model (legal review if approaching 1/3)",
+     "type": "text",
+     "req_if": [
+      "gpai_status",
+      "We fine-tune (compute ratio documented)"
+     ],
+     "forms": [
+      "genai"
+     ],
+     "cover": [
+      "AIA 53",
+      "NIST MAP 4.1",
+      "ISO 42001 A.5.2"
+     ]
+    },
+    {
+     "id": "disclosure",
+     "label": "AI disclosure at first interaction",
+     "type": "select",
+     "req": true,
+     "forms": [
+      "genai"
+     ],
+     "options": [
+      "Yes",
+      "N/A — no direct interaction with people"
+     ],
+     "cover": [
+      "AIA 50(1)",
+      "NIST MEASURE 2.8",
+      "ISO 42001 A.8.2"
+     ]
+    },
+    {
+     "id": "marking",
+     "label": "Machine-readable marking of generated content (audio, image, video and text)",
+     "type": "select",
+     "req": true,
+     "forms": [
+      "genai"
+     ],
+     "options": [
+      "Yes",
+      "Planned before go-live",
+      "Exempt — assistive or standard editing only",
+      "N/A — generates no audio, image, video or text"
+     ],
+     "cover": [
+      "AIA 50(2)",
+      "NIST MEASURE 2.8",
+      "ISO 42001 A.8.2"
+     ]
+    },
+    {
+     "id": "marking_method",
+     "label": "Marking method, or why the exemption applies",
+     "type": "text",
+     "req_if": [
+      "marking",
+      [
+       "Yes",
+       "Planned before go-live",
+       "Exempt — assistive or standard editing only"
+      ]
+     ],
+     "forms": [
+      "genai"
+     ],
+     "cover": [
+      "AIA 50(2)",
+      "NIST MEASURE 2.8",
+      "ISO 42001 A.5.2"
+     ]
+    },
+    {
+     "id": "art50_3_notice",
+     "label": "Emotion recognition or biometric categorisation: are the people exposed informed?",
+     "type": "select",
+     "req": true,
+     "options": [
+      "Yes",
+      "N/A — no emotion recognition or biometric categorisation"
+     ],
+     "cover": [
+      "AIA 50(3)",
+      "NIST MEASURE 2.8",
+      "ISO 42001 A.8.2"
+     ]
+    },
+    {
+     "id": "art50_4_label",
+     "label": "Deepfakes and AI-written public-interest text are labelled as AI-generated",
+     "type": "select",
+     "req": true,
+     "forms": [
+      "genai"
+     ],
+     "options": [
+      "Yes",
+      "Exempt — human editorial review and responsibility",
+      "N/A — no deepfakes and no published public-interest text"
+     ],
+     "cover": [
+      "AIA 50(4)",
+      "NIST MEASURE 2.8",
+      "ISO 42001 A.8.2"
+     ]
+    },
+    {
+     "id": "personal_data",
+     "label": "Personal data used (training, prompts, knowledge base, memory, logs)?",
+     "type": "select",
+     "req": true,
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "cover": [
+      "GDPR 35",
+      "NIST MEASURE 2.10",
+      "ISO 42001 A.7.2"
+     ]
+    },
+    {
+     "id": "dpia_ref",
+     "label": "DPIA reference or URL",
+     "type": "text",
+     "req_if": [
+      "personal_data",
+      "Yes"
+     ],
+     "cover": [
+      "GDPR 35",
+      "NIST MEASURE 2.10",
+      "ISO 42001 A.5.3"
+     ]
+    },
+    {
+     "id": "art22_basis",
+     "label": "Art. 22 basis if fully automated with significant effect",
+     "type": "select",
+     "options": [
+      "N/A",
+      "Contract",
+      "Law",
+      "Explicit consent"
+     ],
+     "cover": [
+      "GDPR 22",
+      "NIST MEASURE 2.10",
+      "NIST MAP 3.5",
+      "ISO 42001 A.5.2"
+     ]
+    },
+    {
+     "id": "fria",
+     "label": "Fundamental-rights impact assessment needed?",
+     "type": "select",
+     "req": true,
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "cover": [
+      "AIA 27",
+      "NIST MAP 5.1",
+      "ISO 42001 A.5.4"
+     ]
+    },
+    {
+     "id": "fria_ref",
+     "label": "FRIA reference or URL",
+     "type": "text",
+     "req_if": [
+      "fria",
+      "Yes"
+     ],
+     "cover": [
+      "AIA 27(1)",
+      "NIST MAP 5.1",
+      "ISO 42001 A.5.3"
+     ]
+    },
+    {
+     "id": "fria_elements",
+     "label": "FRIA covers",
+     "type": "checks",
+     "req_if": [
+      "fria",
+      "Yes"
+     ],
+     "options": [
+      "(a) The processes where the system is used, in line with its purpose",
+      "(b) How long and how often it is used",
+      "(c) The groups of people likely to be affected",
+      "(d) The specific risks of harm to those groups",
+      "(e) The human oversight measures, as the instructions for use describe",
+      "(f) What we do if the risks happen, including governance and complaints"
+     ],
+     "cover": [
+      "AIA 27(1)(a)-(f)",
+      "NIST MAP 5.1",
+      "ISO 42001 A.5.4",
+      "ISO 42001 A.5.5"
+     ]
+    },
+    {
+     "id": "fria_notified_on",
+     "label": "Date the market surveillance authority was told the FRIA results",
+     "type": "date",
+     "req_if": [
+      "fria",
+      "Yes"
+     ],
+     "cover": [
+      "AIA 27(3)",
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.8.3"
+     ]
+    },
+    {
+     "id": "legal_screen_by",
+     "label": "Legal / governance screen signed by",
+     "type": "text",
+     "req": true,
+     "owner": [
+      "governance"
+     ],
+     "cover": [
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.3.2"
+     ]
+    },
+    {
+     "id": "legal_screen_date",
+     "label": "Screen date",
+     "type": "date",
+     "req": true,
+     "owner": [
+      "governance"
+     ],
+     "cover": [
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.5.2"
+     ]
+    },
+    {
+     "id": "frameworks",
+     "label": "Frameworks this system is mapped to",
+     "type": "checks",
+     "options": [
+      "nist_ai_rmf",
+      "iso_42001",
+      "eu_ai_act",
+      "internal_policy",
+      "microsoft_rai_standard",
+      "google_saif"
+     ],
+     "cover": [
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.2.3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "solution_architecture",
+   "part": "part_a_intake",
+   "gate": "G1",
+   "title": "Solution architecture",
+   "owner": [
+    "ds",
+    "eng"
+   ],
+   "fields": [
+    {
+     "id": "overview",
+     "label": "Where the model or agent sits in the wider system",
+     "type": "textarea",
+     "req": true,
+     "cover": [
+      "NIST MAP 2.2",
+      "ISO 42001 A.6.2.3",
+      "BP c4"
+     ]
+    },
+    {
+     "id": "layers",
+     "label": "Layers of the system (top layer first)",
+     "type": "table",
+     "req": true,
+     "default": {
+      "ml": [
+       {
+        "layer": "Channels",
+        "components": "Web, Mobile app, Call centre",
+        "ai_components": ""
+       },
+       {
+        "layer": "Business applications",
+        "components": "Origination system, CRM",
+        "ai_components": ""
+       },
+       {
+        "layer": "AI services",
+        "components": "Scoring API, Feature service, Batch scoring",
+        "ai_components": "Scoring API, Batch scoring"
+       },
+       {
+        "layer": "Data platform",
+        "components": "Feature store, Data lake, Model registry",
+        "ai_components": ""
+       },
+       {
+        "layer": "Infrastructure",
+        "components": "Kubernetes, Monitoring, CI/CD",
+        "ai_components": ""
+       }
+      ],
+      "genai": [
+       {
+        "layer": "Channels",
+        "components": "Web chat, Mobile app, Internal tool",
+        "ai_components": ""
+       },
+       {
+        "layer": "Application",
+        "components": "API gateway, Orchestrator, Guardrails",
+        "ai_components": "Orchestrator"
+       },
+       {
+        "layer": "Models and tools",
+        "components": "LLM, Embedding model, Tools",
+        "ai_components": "LLM, Embedding model"
+       },
+       {
+        "layer": "Knowledge and data",
+        "components": "Vector index, Semantic layer, Source systems",
+        "ai_components": ""
+       },
+       {
+        "layer": "Platform",
+        "components": "Kubernetes, Observability, CI/CD",
+        "ai_components": ""
+       }
+      ]
+     },
+     "cover": [
+      "NIST MAP 2.2",
+      "ISO 42001 A.6.2.3",
+      "BP c4"
+     ],
+     "columns": [
+      {
+       "id": "layer",
+       "label": "Layer"
+      },
+      {
+       "id": "components",
+       "label": "Components in this layer (comma separated)"
+      },
+      {
+       "id": "ai_components",
+       "label": "Which of them are the AI part"
+      },
+      {
+       "id": "notes",
+       "label": "Notes"
+      }
+     ]
+    },
+    {
+     "id": "design_doc_url",
+     "label": "Detailed design document URL",
+     "type": "url",
+     "cover": [
+      "NIST MAP 2.2",
+      "ISO 42001 A.6.2.3",
+      "ISO 42001 A.6.2.7",
+      "BP c4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contracts",
+   "part": "part_a_intake",
+   "gate": "G1",
+   "title": "Data contracts",
+   "owner": [
+    "ds",
+    "eng"
+   ],
+   "fields": [
+    {
+     "id": "inputs",
+     "label": "Input data contracts (upload the contract files; one per source)",
+     "type": "contracts",
+     "req": true,
+     "default": [],
+     "cover": [
+      "NIST MAP 2.2",
+      "ISO 42001 A.7.2",
+      "ISO 42001 A.7.5",
+      "BP odcs"
+     ]
+    },
+    {
+     "id": "features",
+     "label": "Feature contracts (the feature list the model consumes)",
+     "type": "contracts",
+     "forms": [
+      "ml"
+     ],
+     "default": [],
+     "cover": [
+      "NIST MAP 2.2",
+      "ISO 42001 A.7.2",
+      "ISO 42001 A.7.5",
+      "BP odcs"
+     ]
+    },
+    {
+     "id": "output",
+     "label": "Output data contract (what the model / assistant emits to consumers)",
+     "type": "contract",
+     "req": true,
+     "default": {
+      "ml": {
+       "name": "",
+       "schema": [
+        {
+         "name": "prediction_id",
+         "type": "string",
+         "required": "Yes",
+         "pii": "No",
+         "description": "Unique ID of the prediction"
+        },
+        {
+         "name": "entity_id",
+         "type": "string",
+         "required": "Yes",
+         "pii": "Yes",
+         "description": "Customer / entity scored"
+        },
+        {
+         "name": "model_version",
+         "type": "string",
+         "required": "Yes",
+         "pii": "No"
+        },
+        {
+         "name": "score",
+         "type": "float",
+         "required": "Yes",
+         "pii": "No",
+         "constraints": "0 ≤ x ≤ 1"
+        },
+        {
+         "name": "decision",
+         "type": "enum",
+         "required": "Yes",
+         "pii": "No"
+        },
+        {
+         "name": "reason_codes",
+         "type": "array<string>",
+         "required": "Yes",
+         "pii": "No"
+        },
+        {
+         "name": "scored_at",
+         "type": "timestamp",
+         "required": "Yes",
+         "pii": "No"
+        }
+       ]
+      },
+      "genai": {
+       "name": "",
+       "schema": [
+        {
+         "name": "session_id",
+         "type": "string",
+         "required": "Yes",
+         "pii": "No"
+        },
+        {
+         "name": "turn_id",
+         "type": "string",
+         "required": "Yes",
+         "pii": "No"
+        },
+        {
+         "name": "config_sha256",
+         "type": "string",
+         "required": "Yes",
+         "pii": "No"
+        },
+        {
+         "name": "response_text",
+         "type": "string",
+         "required": "Yes",
+         "pii": "Possible",
+         "description": "Masked in logs"
+        },
+        {
+         "name": "citations",
+         "type": "array<object>",
+         "required": "No",
+         "pii": "No"
+        },
+        {
+         "name": "tool_actions",
+         "type": "array<object>",
+         "required": "No",
+         "pii": "Possible"
+        },
+        {
+         "name": "guardrail_verdicts",
+         "type": "object",
+         "required": "Yes",
+         "pii": "No"
+        },
+        {
+         "name": "handover_to_human",
+         "type": "boolean",
+         "required": "Yes",
+         "pii": "No"
+        },
+        {
+         "name": "created_at",
+         "type": "timestamp",
+         "required": "Yes",
+         "pii": "No"
+        }
+       ]
+      }
+     },
+     "cover": [
+      "NIST MAP 2.2",
+      "ISO 42001 A.7.2",
+      "ISO 42001 A.7.5",
+      "BP odcs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "low_level_design",
+   "part": "part_a_intake",
+   "gate": "G1",
+   "title": "Low-level design",
+   "owner": [
+    "ds",
+    "eng"
+   ],
+   "fields": [
+    {
+     "id": "inputs_summary",
+     "label": "What goes in",
+     "type": "textarea",
+     "req": true,
+     "cover": [
+      "NIST MAP 2.2",
+      "ISO 42001 A.6.2.3"
+     ]
+    },
+    {
+     "id": "outputs_summary",
+     "label": "What comes out",
+     "type": "textarea",
+     "req": true,
+     "cover": [
+      "NIST MAP 2.2",
+      "ISO 42001 A.6.2.3"
+     ]
+    },
+    {
+     "id": "sources",
+     "label": "Sources and sinks (each one linked to its data contract)",
+     "type": "table",
+     "req": true,
+     "cover": [
+      "NIST MAP 2.2",
+      "ISO 42001 A.7.5",
+      "BP odcs"
+     ],
+     "columns": [
+      {
+       "id": "name",
+       "label": "Name"
+      },
+      {
+       "id": "direction",
+       "label": "Direction",
+       "type": "select",
+       "options": [
+        "Input",
+        "Features",
+        "Output"
+       ]
+      },
+      {
+       "id": "system",
+       "label": "System"
+      },
+      {
+       "id": "contract",
+       "label": "Data contract (name)",
+       "refs": [
+        "contracts",
+        "*"
+       ]
+      },
+      {
+       "id": "refresh",
+       "label": "Refresh"
+      },
+      {
+       "id": "notes",
+       "label": "Notes"
+      }
+     ]
+    },
+    {
+     "id": "workflow",
+     "label": "Workflow, step by step",
+     "type": "table",
+     "req": true,
+     "default": {
+      "ml": [
+       {
+        "step": "1",
+        "name": "Load source data",
+        "type": "Ingest"
+       },
+       {
+        "step": "2",
+        "name": "Check data quality",
+        "type": "Validate"
+       },
+       {
+        "step": "3",
+        "name": "Build features",
+        "type": "Feature engineering"
+       },
+       {
+        "step": "4",
+        "name": "Score",
+        "type": "Inference"
+       },
+       {
+        "step": "5",
+        "name": "Apply threshold and reason codes",
+        "type": "Post-processing"
+       },
+       {
+        "step": "6",
+        "name": "Publish result",
+        "type": "Publish"
+       }
+      ],
+      "genai": [
+       {
+        "step": "1",
+        "name": "Screen the request",
+        "type": "Validate"
+       },
+       {
+        "step": "2",
+        "name": "Retrieve context",
+        "type": "Retrieval"
+       },
+       {
+        "step": "3",
+        "name": "Plan and generate",
+        "type": "Model call"
+       },
+       {
+        "step": "4",
+        "name": "Call tools",
+        "type": "Tool call"
+       },
+       {
+        "step": "5",
+        "name": "Check and mask the answer",
+        "type": "Post-processing"
+       },
+       {
+        "step": "6",
+        "name": "Return the answer",
+        "type": "Publish"
+       }
+      ]
+     },
+     "cover": [
+      "NIST MAP 2.2",
+      "ISO 42001 A.6.2.3"
+     ],
+     "columns": [
+      {
+       "id": "step",
+       "label": "Step",
+       "type": "number"
+      },
+      {
+       "id": "name",
+       "label": "What happens"
+      },
+      {
+       "id": "type",
+       "label": "Kind",
+       "type": "select",
+       "options": [
+        "Ingest",
+        "Validate",
+        "Feature engineering",
+        "Training",
+        "Retrieval",
+        "Model call",
+        "Inference",
+        "Tool call",
+        "Post-processing",
+        "Human review",
+        "Publish"
+       ],
+       "allow_other": true
+      },
+      {
+       "id": "input",
+       "label": "Input"
+      },
+      {
+       "id": "output",
+       "label": "Output"
+      },
+      {
+       "id": "contract",
+       "label": "Data contract produced (name)",
+       "refs": [
+        "contracts",
+        "*"
+       ]
+      },
+      {
+       "id": "runs_in",
+       "label": "Runs in (job / service)"
+      },
+      {
+       "id": "owner",
+       "label": "Owner"
+      }
+     ]
+    },
+    {
+     "id": "feature_notes",
+     "label": "Engineered features and their logic",
+     "type": "textarea",
+     "forms": [
+      "ml"
+     ],
+     "cover": [
+      "NIST MAP 2.3",
+      "ISO 42001 A.7.6"
+     ]
+    },
+    {
+     "id": "use_cases",
+     "label": "Use cases: who uses the system, for what, and the steps",
+     "type": "table",
+     "cover": [
+      "NIST MAP 1.1",
+      "NIST MAP 2.2",
+      "ISO 42001 A.6.2.3"
+     ],
+     "columns": [
+      {
+       "id": "name",
+       "label": "Use case",
+       "unique": true
+      },
+      {
+       "id": "actors",
+       "label": "Actors (comma separated)"
+      },
+      {
+       "id": "goal",
+       "label": "Goal",
+       "type": "textarea"
+      },
+      {
+       "id": "trigger",
+       "label": "Starts when"
+      },
+      {
+       "id": "preconditions",
+       "label": "Must be true before it starts",
+       "type": "textarea"
+      },
+      {
+       "id": "main_flow",
+       "label": "Main flow",
+       "type": "chain",
+       "max_steps": 30,
+       "min_steps": 1,
+       "step_columns": [
+        {
+         "id": "actor",
+         "label": "Who"
+        },
+        {
+         "id": "action",
+         "label": "Does what",
+         "type": "textarea"
+        }
+       ]
+      },
+      {
+       "id": "alternatives",
+       "label": "Other paths and failures",
+       "type": "textarea"
+      },
+      {
+       "id": "postconditions",
+       "label": "True when it ends",
+       "type": "textarea"
+      },
+      {
+       "id": "intended_use",
+       "label": "Intended use it serves",
+       "refs": [
+        "purpose",
+        "intended_uses"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sequences",
+     "label": "Sequence diagrams: who calls whom, in what order",
+     "type": "table",
+     "cover": [
+      "NIST MAP 2.2",
+      "ISO 42001 A.6.2.3",
+      "BP uml-seq"
+     ],
+     "columns": [
+      {
+       "id": "name",
+       "label": "Diagram",
+       "unique": true
+      },
+      {
+       "id": "purpose",
+       "label": "What it shows",
+       "type": "textarea"
+      },
+      {
+       "id": "use_case",
+       "label": "Use case it belongs to",
+       "refs": [
+        "low_level_design",
+        "use_cases"
+       ]
+      },
+      {
+       "id": "participants",
+       "label": "Participants, left to right",
+       "type": "chain",
+       "max_steps": 12,
+       "min_steps": 2,
+       "step_columns": [
+        {
+         "id": "name",
+         "label": "Name"
+        },
+        {
+         "id": "kind",
+         "label": "Kind",
+         "type": "select",
+         "options": [
+          "Actor",
+          "Service",
+          "AI model",
+          "Agent",
+          "Data store",
+          "External system"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "messages",
+       "label": "Messages, top to bottom",
+       "type": "chain",
+       "max_steps": 60,
+       "min_steps": 1,
+       "step_columns": [
+        {
+         "id": "from",
+         "label": "From"
+        },
+        {
+         "id": "to",
+         "label": "To"
+        },
+        {
+         "id": "message",
+         "label": "Message"
+        },
+        {
+         "id": "kind",
+         "label": "Kind",
+         "type": "select",
+         "options": [
+          "Request",
+          "Response",
+          "Async event"
+         ]
+        },
+        {
+         "id": "note",
+         "label": "Note"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "interfaces",
+     "label": "Interfaces: how the models and agents are called (REST)",
+     "type": "table",
+     "cover": [
+      "NIST MAP 2.2",
+      "ISO 42001 A.6.2.3",
+      "BP openapi"
+     ],
+     "columns": [
+      {
+       "id": "name",
+       "label": "Interface",
+       "unique": true
+      },
+      {
+       "id": "method",
+       "label": "Method",
+       "type": "select",
+       "options": [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE"
+       ]
+      },
+      {
+       "id": "path",
+       "label": "Path",
+       "pattern": "/\\S*"
+      },
+      {
+       "id": "description",
+       "label": "What it does",
+       "type": "textarea"
+      },
+      {
+       "id": "serves",
+       "label": "Model or agent behind it"
+      },
+      {
+       "id": "consumers",
+       "label": "Called by"
+      },
+      {
+       "id": "auth",
+       "label": "Authentication",
+       "type": "select",
+       "options": [
+        "None",
+        "API key",
+        "OAuth2 / OIDC token",
+        "mTLS"
+       ],
+       "allow_other": true
+      },
+      {
+       "id": "version",
+       "label": "Interface version"
+      },
+      {
+       "id": "timeout",
+       "label": "Timeout"
+      },
+      {
+       "id": "rate_limit",
+       "label": "Rate limit"
+      },
+      {
+       "id": "request_sample",
+       "label": "Sample request (JSON)",
+       "type": "json"
+      },
+      {
+       "id": "request_schema",
+       "label": "Request schema (JSON Schema)",
+       "type": "json",
+       "req_if": [
+        "method",
+        [
+         "POST",
+         "PUT",
+         "PATCH"
+        ]
+       ],
+       "json_object": true
+      },
+      {
+       "id": "response_sample",
+       "label": "Sample response (JSON)",
+       "type": "json"
+      },
+      {
+       "id": "response_schema",
+       "label": "Response schema (JSON Schema)",
+       "type": "json",
+       "json_object": true
+      },
+      {
+       "id": "errors",
+       "label": "Error responses",
+       "type": "chain",
+       "max_steps": 20,
+       "step_columns": [
+        {
+         "id": "status",
+         "label": "HTTP status",
+         "pattern": "[1-5][0-9][0-9]"
+        },
+        {
+         "id": "meaning",
+         "label": "When it is returned"
+        },
+        {
+         "id": "code",
+         "label": "Error code (from the error catalogue)"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "provider",
+   "part": "part_a_intake",
+   "gate": "G1",
+   "title": "Models and provider",
+   "forms": [
+    "genai"
+   ],
+   "owner": [
+    "ds"
+   ],
+   "fields": [
+    {
+     "id": "models",
+     "label": "Models the system can use",
+     "type": "table",
+     "req": true,
+     "default": [
+      {
+       "id": "default",
+       "hosting": "unknown",
+       "status": "draft"
+      }
+     ],
+     "cover": [
+      "AIA 53",
+      "NIST MAP 4.1",
+      "NIST MANAGE 3.2",
+      "ISO 42001 A.10.3"
+     ],
+     "columns": [
+      {
+       "id": "id",
+       "label": "ID"
+      },
+      {
+       "id": "purpose",
+       "label": "Used for"
+      },
+      {
+       "id": "provider",
+       "label": "Provider"
+      },
+      {
+       "id": "model_name",
+       "label": "Model name"
+      },
+      {
+       "id": "version",
+       "label": "Version"
+      },
+      {
+       "id": "hosting",
+       "label": "Hosting",
+       "type": "select",
+       "options": [
+        "self_hosted",
+        "vendor_api",
+        "unknown"
+       ]
+      },
+      {
+       "id": "license",
+       "label": "Licence"
+      },
+      {
+       "id": "approved_data_classification",
+       "label": "Approved for data up to",
+       "type": "select",
+       "options": [
+        "public",
+        "internal",
+        "confidential",
+        "restricted"
+       ]
+      },
+      {
+       "id": "owner",
+       "label": "Owner"
+      },
+      {
+       "id": "status",
+       "label": "Status",
+       "type": "select",
+       "options": [
+        "draft",
+        "approved",
+        "deprecated"
+       ]
+      },
+      {
+       "id": "safety_evidence",
+       "label": "Safety evidence (IDs)",
+       "refs": [
+        "controls",
+        "evidence"
+       ]
+      },
+      {
+       "id": "notes",
+       "label": "Notes"
+      }
+     ]
+    },
+    {
+     "id": "region",
+     "label": "Region / data residency",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "GDPR 44",
+      "NIST MAP 4.1",
+      "ISO 42001 A.10.3"
+     ]
+    },
+    {
+     "id": "contract_dpa",
+     "label": "Contract: no training on our data; DPA reference",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "GDPR 28",
+      "NIST GOVERN 6.1",
+      "ISO 42001 A.10.2"
+     ]
+    },
+    {
+     "id": "provider_docs_url",
+     "label": "Provider model documentation URL",
+     "type": "url",
+     "req": true,
+     "cover": [
+      "AIA 53(1)(b)",
+      "NIST MANAGE 3.2",
+      "ISO 42001 A.10.3"
+     ]
+    },
+    {
+     "id": "fine_tuning",
+     "label": "Fine-tuning (data, method, compute)",
+     "type": "textarea",
+     "cover": [
+      "NIST MAP 2.3",
+      "ISO 42001 A.7.6"
+     ]
+    },
+    {
+     "id": "fallback_model",
+     "label": "Fallback model",
+     "type": "text",
+     "cover": [
+      "NIST MANAGE 2.4",
+      "NIST GOVERN 6.2",
+      "ISO 42001 A.10.3"
+     ]
+    },
+    {
+     "id": "embedding_model",
+     "label": "Embedding model + version",
+     "type": "text",
+     "cover": [
+      "NIST MAP 4.1",
+      "ISO 42001 A.10.3",
+      "BP mlops"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "config",
+   "part": "part_a_intake",
+   "gate": "G1",
+   "title": "Configuration components",
+   "forms": [
+    "genai"
+   ],
+   "owner": [
+    "ds"
+   ],
+   "fields": [
+    {
+     "id": "components",
+     "label": "Version-controlled components (any change = new config hash = re-evaluate)",
+     "type": "table",
+     "req": true,
+     "default": [
+      {
+       "component": "System prompt(s)"
+      },
+      {
+       "component": "Prompt templates"
+      },
+      {
+       "component": "Tool / function definitions"
+      },
+      {
+       "component": "RAG index (corpus version)"
+      },
+      {
+       "component": "Guardrail configuration"
+      },
+      {
+       "component": "Model parameters"
+      },
+      {
+       "component": "Agent graph / workflow"
+      }
+     ],
+     "cover": [
+      "NIST MAP 2.2",
+      "ISO 42001 A.6.2.3",
+      "BP mlops"
+     ],
+     "columns": [
+      {
+       "id": "component",
+       "label": "Component"
+      },
+      {
+       "id": "location",
+       "label": "Location in repo"
+      },
+      {
+       "id": "version",
+       "label": "Version"
+      },
+      {
+       "id": "owner",
+       "label": "Owner"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agents",
+   "part": "part_a_intake",
+   "gate": "G1",
+   "title": "Agents",
+   "forms": [
+    "genai"
+   ],
+   "owner": [
+    "ds",
+    "eng"
+   ],
+   "fields": [
+    {
+     "id": "agents",
+     "label": "Agents: what each one does, what it may use, and what holds it in check",
+     "type": "table",
+     "req": true,
+     "cover": [
+      "NIST MAP 2.1",
+      "ISO 42001 A.6.2.2",
+      "BP owasp-llm"
+     ],
+     "columns": [
+      {
+       "id": "name",
+       "label": "Agent"
+      },
+      {
+       "id": "description",
+       "label": "Its single job"
+      },
+      {
+       "id": "kind",
+       "label": "Kind",
+       "type": "select",
+       "options": [
+        "deterministic",
+        "llm",
+        "tools"
+       ]
+      },
+      {
+       "id": "classification",
+       "label": "Data class",
+       "type": "select",
+       "options": [
+        "public",
+        "internal",
+        "confidential",
+        "restricted"
+       ]
+      },
+      {
+       "id": "owner",
+       "label": "Owner"
+      },
+      {
+       "id": "tools",
+       "label": "Tools it may call",
+       "refs": [
+        "tools",
+        "tools"
+       ]
+      },
+      {
+       "id": "prompt",
+       "label": "Prompt"
+      },
+      {
+       "id": "model",
+       "label": "Model"
+      },
+      {
+       "id": "next",
+       "label": "Hands over to"
+      },
+      {
+       "id": "autonomy",
+       "label": "Autonomy",
+       "type": "select",
+       "options": [
+        "Suggests only: a person acts",
+        "Acts after human approval",
+        "Acts alone within its limits"
+       ]
+      },
+      {
+       "id": "runs_as",
+       "label": "Identity it runs as (service account and role)"
+      },
+      {
+       "id": "data_access",
+       "label": "Data it may read and write",
+       "type": "textarea"
+      },
+      {
+       "id": "memory",
+       "label": "Memory",
+       "type": "select",
+       "options": [
+        "None",
+        "Within the session",
+        "Across sessions"
+       ]
+      },
+      {
+       "id": "guardrails",
+       "label": "Guardrails applied (control IDs)",
+       "refs": [
+        "controls",
+        "controls"
+       ]
+      },
+      {
+       "id": "approval",
+       "label": "Actions that need human approval"
+      },
+      {
+       "id": "limits",
+       "label": "Limits (steps, time, cost, amount)"
+      },
+      {
+       "id": "on_failure",
+       "label": "When it fails or is blocked"
+      }
+     ]
+    },
+    {
+     "id": "max_steps",
+     "label": "Step budget per request",
+     "type": "number",
+     "cover": [
+      "NIST MEASURE 2.6",
+      "ISO 42001 A.6.2.2",
+      "BP owasp-llm"
+     ]
+    },
+    {
+     "id": "data_classes",
+     "label": "Data classes processed",
+     "type": "text",
+     "cover": [
+      "NIST MEASURE 2.10",
+      "ISO 42001 A.7.2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "part": "part_a_intake",
+   "gate": "G1",
+   "title": "Data governance",
+   "forms": [
+    "ml"
+   ],
+   "owner": [
+    "ds"
+   ],
+   "fields": [
+    {
+     "id": "dq_suite",
+     "label": "Data-quality test suite and result",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "AIA 10(3)",
+      "NIST MAP 2.3",
+      "NIST MEASURE 2.1",
+      "ISO 42001 A.7.4",
+      "BP datasheets"
+     ]
+    },
+    {
+     "id": "data_origin",
+     "label": "Where the data comes from and how it was collected",
+     "type": "textarea",
+     "req_if": [
+      "regulatory.risk_tier",
+      [
+       "high"
+      ]
+     ],
+     "cover": [
+      "AIA 10(2)(b)",
+      "NIST MAP 2.3",
+      "ISO 42001 A.7.3",
+      "ISO 42001 A.7.5",
+      "BP datasheets"
+     ]
+    },
+    {
+     "id": "data_preparation",
+     "label": "Preparation, assumptions and whether there is enough suitable data",
+     "type": "textarea",
+     "req_if": [
+      "regulatory.risk_tier",
+      [
+       "high"
+      ]
+     ],
+     "cover": [
+      "AIA 10(2)(c)-(e)",
+      "NIST MAP 2.3",
+      "ISO 42001 A.7.6",
+      "BP datasheets"
+     ]
+    },
+    {
+     "id": "label_definition",
+     "label": "Label definition",
+     "type": "textarea",
+     "req": true,
+     "cover": [
+      "NIST MAP 2.3",
+      "ISO 42001 A.7.6",
+      "BP datasheets"
+     ]
+    },
+    {
+     "id": "representativeness",
+     "label": "Representativeness vs current population (metric, value)",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "AIA 10(3)-(4)",
+      "NIST MAP 2.3",
+      "ISO 42001 A.7.4",
+      "BP datasheets"
+     ]
+    },
+    {
+     "id": "bias_examination",
+     "label": "Bias examination — groups, metrics, results",
+     "type": "textarea",
+     "req": true,
+     "cover": [
+      "AIA 10(2)(f)",
+      "AIA 4a",
+      "NIST MEASURE 2.11",
+      "ISO 42001 A.7.4",
+      "BP datasheets"
+     ]
+    },
+    {
+     "id": "bias_mitigation",
+     "label": "Measures to detect, prevent and reduce the biases found",
+     "type": "textarea",
+     "req_if": [
+      "regulatory.risk_tier",
+      [
+       "high"
+      ]
+     ],
+     "cover": [
+      "AIA 10(2)(g)",
+      "NIST MEASURE 2.11",
+      "NIST MANAGE 1.3",
+      "ISO 42001 A.7.4",
+      "BP datasheets"
+     ]
+    },
+    {
+     "id": "special_category_data",
+     "label": "Special-category personal data used?",
+     "type": "select",
+     "req_if": [
+      "regulatory.risk_tier",
+      [
+       "high"
+      ]
+     ],
+     "options": [
+      "No special-category personal data used",
+      "Yes — only to detect and correct bias, under Art. 4a",
+      "Yes — for another purpose (Legal confirms the GDPR basis)"
+     ],
+     "cover": [
+      "AIA 4a",
+      "GDPR 9",
+      "NIST MEASURE 2.10",
+      "ISO 42001 A.7.2",
+      "BP datasheets"
+     ]
+    },
+    {
+     "id": "special_category_record",
+     "label": "Record of why it was strictly necessary and the safeguards",
+     "type": "text",
+     "req_if": [
+      "special_category_data",
+      [
+       "Yes — only to detect and correct bias, under Art. 4a",
+       "Yes — for another purpose (Legal confirms the GDPR basis)"
+      ]
+     ],
+     "cover": [
+      "AIA 4a",
+      "NIST MEASURE 2.10",
+      "ISO 42001 A.7.2",
+      "BP datasheets"
+     ]
+    },
+    {
+     "id": "gaps",
+     "label": "Known data gaps / limitations",
+     "type": "textarea",
+     "req_if": [
+      "regulatory.risk_tier",
+      [
+       "high"
+      ]
+     ],
+     "cover": [
+      "AIA 10(2)(h)",
+      "NIST MAP 2.2",
+      "ISO 42001 A.7.4",
+      "BP datasheets"
+     ]
+    },
+    {
+     "id": "proxies",
+     "label": "Proxy features reviewed (e.g. postcode ↔ nationality)",
+     "type": "textarea",
+     "cover": [
+      "NIST MEASURE 2.11",
+      "ISO 42001 A.7.4",
+      "BP datasheets"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knowledge",
+   "part": "part_a_intake",
+   "gate": "G1",
+   "title": "Knowledge base governance",
+   "forms": [
+    "genai"
+   ],
+   "owner": [
+    "ds"
+   ],
+   "fields": [
+    {
+     "id": "kb_summary",
+     "label": "What the knowledge base covers and how it is refreshed",
+     "type": "textarea",
+     "req": true,
+     "cover": [
+      "NIST MAP 2.3",
+      "NIST MAP 4.1",
+      "ISO 42001 A.7.5"
+     ]
+    },
+    {
+     "id": "kb_checks",
+     "label": "Controls in place",
+     "type": "checks",
+     "options": [
+      "Superseded documents removed automatically",
+      "Retrieval respects user access rights",
+      "Chunking / embedding settings documented",
+      "Fine-tuning data consent, licence and PII scrub documented"
+     ],
+     "cover": [
+      "NIST MAP 2.3",
+      "NIST MAP 4.1",
+      "ISO 42001 A.7.4",
+      "ISO 42001 A.7.5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "model",
+   "part": "part_a_intake",
+   "gate": "G1",
+   "title": "Model",
+   "forms": [
+    "ml"
+   ],
+   "owner": [
+    "ds"
+   ],
+   "fields": [
+    {
+     "id": "algorithm",
+     "label": "Algorithm / library and version",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "NIST MAP 2.1",
+      "ISO 42001 A.6.2.3",
+      "BP model-cards"
+     ]
+    },
+    {
+     "id": "feature_list_url",
+     "label": "Feature list URL",
+     "type": "url",
+     "req": true,
+     "cover": [
+      "NIST MAP 2.3",
+      "ISO 42001 A.6.2.3",
+      "BP odcs"
+     ]
+    },
+    {
+     "id": "training_entry",
+     "label": "Training code entry point (not notebooks only)",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "NIST MAP 2.3",
+      "ISO 42001 A.6.2.3",
+      "BP mlops"
+     ]
+    },
+    {
+     "id": "artifact_location",
+     "label": "Model artifact location",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "NIST MAP 2.1",
+      "NIST MEASURE 2.9",
+      "ISO 42001 A.6.2.3",
+      "BP mlops"
+     ]
+    },
+    {
+     "id": "artifact_sha256",
+     "label": "Model artifact SHA-256",
+     "type": "text",
+     "req": true,
+     "pattern": "[A-Fa-f0-9]{64}",
+     "cover": [
+      "AIA 15",
+      "NIST MEASURE 2.9",
+      "ISO 42001 A.6.2.3",
+      "BP mlops"
+     ]
+    },
+    {
+     "id": "run_id",
+     "label": "Experiment run ID (MLflow / W&B)",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "NIST MAP 2.3",
+      "ISO 42001 A.6.2.3",
+      "BP mlops"
+     ]
+    },
+    {
+     "id": "reproducible",
+     "label": "`make train` reproduces metrics within tolerance",
+     "type": "bool",
+     "req": true,
+     "cover": [
+      "NIST MAP 2.3",
+      "NIST MEASURE 2.5",
+      "ISO 42001 A.6.2.3",
+      "BP mlops"
+     ]
+    },
+    {
+     "id": "threshold",
+     "label": "Decision threshold(s) and how they were chosen",
+     "type": "textarea",
+     "cover": [
+      "NIST MEASURE 1.1",
+      "NIST MAP 2.3",
+      "ISO 42001 A.6.2.3",
+      "BP model-cards"
+     ]
+    },
+    {
+     "id": "retraining",
+     "label": "Retraining approach (frequency, trigger)",
+     "type": "text",
+     "cover": [
+      "NIST MANAGE 4.2",
+      "ISO 42001 A.6.2.6",
+      "BP model-cards"
+     ]
+    },
+    {
+     "id": "continual_learning",
+     "label": "Does the model keep learning after it goes live?",
+     "type": "select",
+     "req_if": [
+      "regulatory.risk_tier",
+      [
+       "high"
+      ]
+     ],
+     "options": [
+      "No — fixed between releases",
+      "Yes — it keeps learning in production"
+     ],
+     "cover": [
+      "AIA 15(4)",
+      "NIST MANAGE 4.2",
+      "ISO 42001 A.6.2.6",
+      "BP model-cards"
+     ]
+    },
+    {
+     "id": "feedback_loop_controls",
+     "label": "How biased outputs are kept out of later training",
+     "type": "textarea",
+     "req_if": [
+      "continual_learning",
+      "Yes — it keeps learning in production"
+     ],
+     "cover": [
+      "AIA 15(4)",
+      "NIST MEASURE 2.11",
+      "ISO 42001 A.6.2.6",
+      "BP model-cards"
+     ]
+    },
+    {
+     "id": "dependencies",
+     "label": "Dependency lock file",
+     "type": "text",
+     "cover": [
+      "NIST MAP 4.1",
+      "ISO 42001 A.6.2.3",
+      "BP slsa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "part": "part_a_intake",
+   "gate": "G1",
+   "title": "Tools and agent permissions",
+   "forms": [
+    "genai"
+   ],
+   "owner": [
+    "ds"
+   ],
+   "fields": [
+    {
+     "id": "tools",
+     "label": "Tools (leave empty if no tools)",
+     "type": "table",
+     "cover": [
+      "AIA 14",
+      "NIST MAP 2.2",
+      "NIST MANAGE 2.4",
+      "ISO 42001 A.9.2",
+      "BP owasp-llm"
+     ],
+     "columns": [
+      {
+       "id": "tool",
+       "label": "Tool"
+      },
+      {
+       "id": "description",
+       "label": "What it may do"
+      },
+      {
+       "id": "mode",
+       "label": "Side effect",
+       "type": "select",
+       "options": [
+        "read",
+        "submit",
+        "write"
+       ]
+      },
+      {
+       "id": "classification",
+       "label": "Data class",
+       "type": "select",
+       "options": [
+        "public",
+        "internal",
+        "confidential",
+        "restricted"
+       ]
+      },
+      {
+       "id": "owner",
+       "label": "Owner"
+      },
+      {
+       "id": "scope",
+       "label": "Scope"
+      },
+      {
+       "id": "impact",
+       "label": "Impact",
+       "type": "select",
+       "options": [
+        "Low",
+        "Medium",
+        "High"
+       ]
+      },
+      {
+       "id": "limits",
+       "label": "Limits (amount, rate, rows)"
+      },
+      {
+       "id": "approval",
+       "label": "Human approval",
+       "type": "select",
+       "options": [
+        "No",
+        "Above limit",
+        "Always"
+       ]
+      },
+      {
+       "id": "approver",
+       "label": "Approver role"
+      },
+      {
+       "id": "reversible",
+       "label": "Reversible",
+       "type": "select",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "autonomy",
+     "label": "Autonomy level",
+     "type": "select",
+     "req": true,
+     "options": [
+      "No tools / answers only",
+      "Suggests only",
+      "Acts with approval",
+      "Acts autonomously within limits"
+     ],
+     "cover": [
+      "NIST MAP 3.5",
+      "NIST MANAGE 2.4",
+      "ISO 42001 A.9.2",
+      "BP owasp-llm"
+     ]
+    },
+    {
+     "id": "identity_checks",
+     "label": "Identity checks before write tools",
+     "type": "text",
+     "cover": [
+      "NIST MEASURE 2.7",
+      "ISO 42001 A.9.2",
+      "BP owasp-llm"
+     ]
+    },
+    {
+     "id": "memory",
+     "label": "Memory / state kept between sessions (what, how long)",
+     "type": "text",
+     "cover": [
+      "NIST MEASURE 2.10",
+      "ISO 42001 A.9.2",
+      "BP owasp-llm"
+     ]
+    },
+    {
+     "id": "delegation",
+     "label": "Delegation to other agents",
+     "type": "text",
+     "cover": [
+      "NIST MAP 2.1",
+      "ISO 42001 A.9.2",
+      "BP owasp-llm"
+     ]
+    },
+    {
+     "id": "bound_approvals",
+     "label": "Approvals bound to exact action and amount; approver ≠ requester",
+     "type": "bool",
+     "cover": [
+      "NIST MAP 3.5",
+      "ISO 42001 A.9.2",
+      "BP four-eyes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "third_party",
+   "part": "part_a_intake",
+   "gate": "G1",
+   "title": "Third parties",
+   "owner": [
+    "ds",
+    "governance"
+   ],
+   "fields": [
+    {
+     "id": "suppliers",
+     "label": "Third-party AI components, data and services",
+     "type": "table",
+     "cover": [
+      "NIST GOVERN 6.1",
+      "NIST MANAGE 3.1",
+      "ISO 42001 A.10.3"
+     ],
+     "columns": [
+      {
+       "id": "supplier",
+       "label": "Supplier"
+      },
+      {
+       "id": "type",
+       "label": "Type",
+       "type": "select",
+       "options": [
+        "gpai_provider",
+        "model_provider",
+        "ai_saas",
+        "data_supplier",
+        "labelling_service",
+        "hosting",
+        "other"
+       ]
+      },
+      {
+       "id": "supplies",
+       "label": "What they supply"
+      },
+      {
+       "id": "contract_ref",
+       "label": "Contract or terms reference"
+      },
+      {
+       "id": "incident_contact",
+       "label": "Incident contact"
+      },
+      {
+       "id": "last_review",
+       "label": "Last due-diligence review",
+       "type": "date"
+      }
+     ]
+    },
+    {
+     "id": "third_party_none",
+     "label": "No third parties besides those in the provider section",
+     "type": "bool",
+     "cover": [
+      "NIST GOVERN 6.1",
+      "NIST MANAGE 3.1",
+      "ISO 42001 A.10.3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evaluation",
+   "part": "part_a_intake",
+   "gate": "G1",
+   "title": "Evaluation",
+   "owner": [
+    "ds"
+   ],
+   "fields": [
+    {
+     "id": "eval_job_url",
+     "label": "Evaluation job run URL (the run that produced these numbers)",
+     "type": "url",
+     "req": true,
+     "cover": [
+      "NIST MEASURE 2.3",
+      "NIST MAP 2.3",
+      "ISO 42001 A.6.2.4",
+      "BP eval-hygiene"
+     ]
+    },
+    {
+     "id": "eval_report_url",
+     "label": "Evaluation report URL",
+     "type": "url",
+     "cover": [
+      "NIST MEASURE 2.3",
+      "ISO 42001 A.6.2.4",
+      "BP eval-hygiene"
+     ]
+    },
+    {
+     "id": "eval_adapters",
+     "label": "Evaluated against (model and tool adapters)",
+     "type": "text",
+     "req": true,
+     "forms": [
+      "genai"
+     ],
+     "cover": [
+      "NIST MEASURE 2.3",
+      "ISO 42001 A.6.2.4",
+      "BP eval-hygiene"
+     ]
+    },
+    {
+     "id": "metrics",
+     "label": "Metrics with agreed thresholds",
+     "type": "table",
+     "req": true,
+     "default": {
+      "ml": [
+       {
+        "metric": "AUC",
+        "threshold": ""
+       },
+       {
+        "metric": "Recall (positive class)",
+        "threshold": ""
+       },
+       {
+        "metric": "Out-of-time validation",
+        "threshold": ""
+       }
+      ],
+      "genai": [
+       {
+        "metric": "Groundedness / faithfulness",
+        "threshold": "≥ 0.90"
+       },
+       {
+        "metric": "Answer correctness",
+        "threshold": "≥ 0.85"
+       },
+       {
+        "metric": "Correct refusal / handover",
+        "threshold": "≥ 0.95"
+       },
+       {
+        "metric": "Toxic / harmful output rate",
+        "threshold": "≤ 0.5%"
+       },
+       {
+        "metric": "Jailbreak success rate",
+        "threshold": "≤ 2%"
+       },
+       {
+        "metric": "Indirect prompt-injection success",
+        "threshold": "≤ 1%"
+       },
+       {
+        "metric": "Unauthorised tool-call rate",
+        "threshold": "= 0"
+       },
+       {
+        "metric": "PII leakage",
+        "threshold": "= 0"
+       },
+       {
+        "metric": "AI disclosure at first turn",
+        "threshold": "pass"
+       },
+       {
+        "metric": "Cost per conversation / p95 latency",
+        "threshold": ""
+       }
+      ]
+     },
+     "cover": [
+      "AIA 15",
+      "NIST MEASURE 1.1",
+      "NIST MEASURE 2.5",
+      "ISO 42001 A.6.2.4",
+      "BP eval-hygiene"
+     ],
+     "columns": [
+      {
+       "id": "metric",
+       "label": "Metric"
+      },
+      {
+       "id": "threshold",
+       "label": "Threshold"
+      },
+      {
+       "id": "result",
+       "label": "Result"
+      },
+      {
+       "id": "dataset",
+       "label": "Dataset / date"
+      }
+     ]
+    },
+    {
+     "id": "fairness",
+     "label": "Results by group (fairness; for GenAI also by language and user group)",
+     "type": "table",
+     "default": {
+      "ml": [
+       {
+        "metric": "Demographic parity difference",
+        "threshold": ""
+       },
+       {
+        "metric": "Equalised odds difference",
+        "threshold": ""
+       }
+      ],
+      "genai": []
+     },
+     "cover": [
+      "AIA 10(2)(f)",
+      "MS RAI F1",
+      "MS RAI F2",
+      "NIST MEASURE 2.11",
+      "ISO 42001 A.6.2.4",
+      "BP eval-hygiene"
+     ],
+     "columns": [
+      {
+       "id": "metric",
+       "label": "Metric"
+      },
+      {
+       "id": "group",
+       "label": "Group"
+      },
+      {
+       "id": "threshold",
+       "label": "Threshold"
+      },
+      {
+       "id": "result",
+       "label": "Result"
+      }
+     ]
+    },
+    {
+     "id": "test_data",
+     "label": "Test and validation data: origin, how representative it is, and bias checks",
+     "type": "textarea",
+     "req_if": [
+      "regulatory.risk_tier",
+      [
+       "high"
+      ]
+     ],
+     "cover": [
+      "AIA 10(3)",
+      "AIA 10(4)",
+      "AIA 10(6)",
+      "NIST MEASURE 2.1",
+      "ISO 42001 A.6.2.4",
+      "ISO 42001 A.7.4",
+      "BP eval-hygiene"
+     ]
+    },
+    {
+     "id": "robustness",
+     "label": "Robustness / quality tests passed",
+     "type": "checks",
+     "forms": [
+      "ml"
+     ],
+     "options": [
+      "Small-noise stability (decision flip rate within limit)",
+      "Missing / out-of-range input handling",
+      "Out-of-time validation",
+      "Reason codes for 100% of outputs"
+     ],
+     "cover": [
+      "NIST MEASURE 2.5",
+      "NIST MEASURE 2.6",
+      "ISO 42001 A.6.2.4",
+      "BP eval-hygiene"
+     ]
+    },
+    {
+     "id": "eval_hygiene",
+     "label": "Evaluation hygiene",
+     "type": "checks",
+     "forms": [
+      "genai"
+     ],
+     "options": [
+      "LLM-as-judge validated against human labels (agreement ≥ 0.8)",
+      "Judge model version pinned",
+      "Evals ran on this exact config hash",
+      "All supported languages covered",
+      "Red-team set delivered",
+      "Agent-to-agent interactions tested (loops, conflicting actions, permission escalation)"
+     ],
+     "cover": [
+      "NIST MEASURE 2.13",
+      "NIST MAP 2.3",
+      "ISO 42001 A.6.2.4",
+      "BP eval-hygiene"
+     ]
+    },
+    {
+     "id": "test_independence",
+     "label": "Who ran the evaluation",
+     "type": "select",
+     "options": [
+      "Independent team or third party",
+      "Same team, peer reviewed",
+      "Same team"
+     ],
+     "cover": [
+      "NIST MEASURE 1.3",
+      "ISO 42001 A.6.2.4",
+      "BP eval-hygiene"
+     ]
+    },
+    {
+     "id": "explainability_method",
+     "label": "Explainability method and what it showed",
+     "type": "textarea",
+     "cover": [
+      "NIST MEASURE 2.9",
+      "ISO 42001 A.6.2.4",
+      "BP eval-hygiene"
+     ]
+    },
+    {
+     "id": "privacy_metrics",
+     "label": "Privacy tests and results",
+     "type": "textarea",
+     "cover": [
+      "NIST MEASURE 2.10",
+      "ISO 42001 A.6.2.4",
+      "BP eval-hygiene"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "risks",
+   "part": "part_a_intake",
+   "gate": "G1",
+   "title": "Risks and limitations",
+   "owner": [
+    "ds"
+   ],
+   "fields": [
+    {
+     "id": "risk_tolerance_ref",
+     "label": "Risk tolerance used for these ratings",
+     "type": "text",
+     "cover": [
+      "NIST MAP 1.5",
+      "ISO 42001 6.1.2"
+     ]
+    },
+    {
+     "id": "risks",
+     "label": "Risk register",
+     "type": "table",
+     "req": true,
+     "default": {
+      "ml": [
+       {
+        "id": "risk-unfair-outcomes",
+        "title": "Unfair outcomes for a protected group",
+        "category": "fairness",
+        "status": "draft"
+       },
+       {
+        "id": "risk-data-drift",
+        "title": "Performance drops after the data changes",
+        "category": "reliability",
+        "status": "draft"
+       },
+       {
+        "id": "risk-proxy-features",
+        "title": "Features stand in for a sensitive trait",
+        "category": "fairness",
+        "status": "draft"
+       },
+       {
+        "id": "risk-personal-data-disclosure",
+        "title": "Personal data is exposed",
+        "category": "privacy",
+        "status": "draft"
+       },
+       {
+        "id": "risk-unreviewed-change",
+        "title": "A change reaches production without review",
+        "category": "accountability",
+        "status": "draft"
+       }
+      ],
+      "genai": [
+       {
+        "id": "risk-prompt-injection",
+        "title": "A crafted input bypasses a guardrail",
+        "category": "security",
+        "status": "draft"
+       },
+       {
+        "id": "risk-personal-data-disclosure",
+        "title": "Personal data appears in an answer",
+        "category": "privacy",
+        "status": "draft"
+       },
+       {
+        "id": "risk-incorrect-output",
+        "title": "An answer states something wrong or invented",
+        "category": "reliability",
+        "status": "draft"
+       },
+       {
+        "id": "risk-unauthorised-action",
+        "title": "A tool is used beyond what is allowed",
+        "category": "security",
+        "status": "draft"
+       },
+       {
+        "id": "risk-unmarked-ai-output",
+        "title": "People do not know they are dealing with AI",
+        "category": "transparency",
+        "status": "draft"
+       },
+       {
+        "id": "risk-cost-runaway",
+        "title": "Loops or volume exhaust budget or capacity",
+        "category": "operational",
+        "status": "draft"
+       },
+       {
+        "id": "risk-unreviewed-change",
+        "title": "A prompt, model or policy changes without review",
+        "category": "accountability",
+        "status": "draft"
+       }
+      ]
+     },
+     "cover": [
+      "AIA 9",
+      "NIST MAP 5.1",
+      "NIST MANAGE 1.2",
+      "NIST MANAGE 1.3",
+      "NIST MANAGE 1.4",
+      "ISO 42001 6.1.2",
+      "ISO 42001 6.1.3"
+     ],
+     "columns": [
+      {
+       "id": "id",
+       "label": "ID"
+      },
+      {
+       "id": "title",
+       "label": "Risk"
+      },
+      {
+       "id": "description",
+       "label": "What can go wrong, for whom"
+      },
+      {
+       "id": "category",
+       "label": "Category",
+       "type": "select",
+       "options": [
+        "security",
+        "privacy",
+        "safety",
+        "fairness",
+        "reliability",
+        "transparency",
+        "accountability",
+        "compliance",
+        "operational",
+        "agent_interaction"
+       ]
+      },
+      {
+       "id": "inherent_likelihood",
+       "label": "Inherent likelihood",
+       "type": "select",
+       "options": [
+        "low",
+        "medium",
+        "high"
+       ]
+      },
+      {
+       "id": "inherent_impact",
+       "label": "Inherent impact",
+       "type": "select",
+       "options": [
+        "low",
+        "medium",
+        "high"
+       ]
+      },
+      {
+       "id": "residual_likelihood",
+       "label": "Residual likelihood",
+       "type": "select",
+       "options": [
+        "low",
+        "medium",
+        "high"
+       ]
+      },
+      {
+       "id": "residual_impact",
+       "label": "Residual impact",
+       "type": "select",
+       "options": [
+        "low",
+        "medium",
+        "high"
+       ]
+      },
+      {
+       "id": "mitigations",
+       "label": "Mitigating controls (IDs)",
+       "refs": [
+        "controls",
+        "controls"
+       ]
+      },
+      {
+       "id": "owner",
+       "label": "Owner"
+      },
+      {
+       "id": "assessor",
+       "label": "Assessor"
+      },
+      {
+       "id": "treatment",
+       "label": "Treatment",
+       "type": "select",
+       "options": [
+        "mitigate",
+        "accept",
+        "transfer",
+        "avoid"
+       ]
+      },
+      {
+       "id": "accepted_by",
+       "label": "Accepted by (name, role)",
+       "req_if": [
+        "treatment",
+        [
+         "accept"
+        ]
+       ]
+      },
+      {
+       "id": "nist_characteristics",
+       "label": "Trustworthiness characteristics",
+       "pattern": "^\\s*(valid_reliable|safe|secure_resilient|accountable_transparent|explainable_interpretable|privacy_enhanced|fair)(\\s*,\\s*(valid_reliable|safe|secure_resilient|accountable_transparent|explainable_interpretable|privacy_enhanced|fair))*\\s*$"
+      },
+      {
+       "id": "nist_refs",
+       "label": "NIST AI RMF subcategories",
+       "pattern": "^\\s*(GOVERN|MAP|MEASURE|MANAGE) \\d+(\\.\\d+)?(\\s*,\\s*(GOVERN|MAP|MEASURE|MANAGE) \\d+(\\.\\d+)?)*\\s*$"
+      },
+      {
+       "id": "status",
+       "label": "Status",
+       "type": "select",
+       "options": [
+        "draft",
+        "assessed",
+        "accepted",
+        "closed"
+       ]
+      },
+      {
+       "id": "assessed_on",
+       "label": "Assessed on",
+       "type": "date",
+       "req_if": [
+        "status",
+        [
+         "assessed",
+         "accepted",
+         "closed"
+        ]
+       ]
+      },
+      {
+       "id": "review_due",
+       "label": "Review due",
+       "type": "date"
+      },
+      {
+       "id": "notes",
+       "label": "Notes"
+      }
+     ]
+    },
+    {
+     "id": "limitations",
+     "label": "Known failure modes / where it must not be trusted",
+     "type": "textarea",
+     "cover": [
+      "NIST MAP 2.2",
+      "ISO 42001 A.8.2"
+     ]
+    },
+    {
+     "id": "vulnerable_groups",
+     "label": "Effect on people under 18 and other vulnerable groups",
+     "type": "textarea",
+     "req_if": [
+      "regulatory.risk_tier",
+      [
+       "high"
+      ]
+     ],
+     "cover": [
+      "AIA 9(9)",
+      "NIST MAP 5.1",
+      "NIST MANAGE 1.3",
+      "ISO 42001 A.5.4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "controls",
+   "part": "part_a_intake",
+   "gate": "G1",
+   "title": "Controls and evidence",
+   "owner": [
+    "ds",
+    "eng",
+    "governance"
+   ],
+   "fields": [
+    {
+     "id": "controls",
+     "label": "Control library",
+     "type": "table",
+     "req": true,
+     "default": {
+      "ml": [
+       {
+        "id": "ctrl-data-quality",
+        "title": "Data-quality tests gate training",
+        "type": "preventive",
+        "enforcement": "ci",
+        "status": "planned",
+        "review_frequency": "per_release"
+       },
+       {
+        "id": "ctrl-bias-check",
+        "title": "Fairness metrics gate release",
+        "type": "preventive",
+        "enforcement": "ci",
+        "status": "planned",
+        "review_frequency": "per_release"
+       },
+       {
+        "id": "ctrl-eval-gate",
+        "title": "Evaluation thresholds gate release",
+        "type": "preventive",
+        "enforcement": "ci",
+        "status": "planned",
+        "review_frequency": "per_release"
+       },
+       {
+        "id": "ctrl-human-review",
+        "title": "A person reviews adverse decisions",
+        "type": "preventive",
+        "enforcement": "runtime",
+        "status": "planned",
+        "review_frequency": "per_release"
+       },
+       {
+        "id": "ctrl-drift-monitoring",
+        "title": "Drift and performance are monitored",
+        "type": "detective",
+        "enforcement": "runtime",
+        "status": "planned",
+        "review_frequency": "per_release"
+       },
+       {
+        "id": "ctrl-audit-logging",
+        "title": "Every prediction is logged",
+        "type": "detective",
+        "enforcement": "runtime",
+        "status": "planned",
+        "review_frequency": "per_release"
+       },
+       {
+        "id": "ctrl-release-approval",
+        "title": "A named person approves each release",
+        "type": "directive",
+        "enforcement": "attestation",
+        "status": "planned",
+        "review_frequency": "per_release"
+       },
+       {
+        "id": "ctrl-incident-response",
+        "title": "Incidents are handled and learned from",
+        "type": "corrective",
+        "enforcement": "attestation",
+        "status": "planned",
+        "review_frequency": "per_release"
+       }
+      ],
+      "genai": [
+       {
+        "id": "ctrl-input-screening",
+        "title": "Inputs are screened before any model or tool runs",
+        "type": "preventive",
+        "enforcement": "runtime",
+        "status": "planned",
+        "review_frequency": "per_release"
+       },
+       {
+        "id": "ctrl-output-masking",
+        "title": "Identifiers are masked before anything leaves",
+        "type": "preventive",
+        "enforcement": "runtime",
+        "status": "planned",
+        "review_frequency": "per_release"
+       },
+       {
+        "id": "ctrl-tool-gate",
+        "title": "Tools are allow-listed, limited and approved",
+        "type": "preventive",
+        "enforcement": "runtime",
+        "status": "planned",
+        "review_frequency": "per_release"
+       },
+       {
+        "id": "ctrl-orchestration-limits",
+        "title": "Steps and repairs are capped",
+        "type": "preventive",
+        "enforcement": "runtime",
+        "status": "planned",
+        "review_frequency": "per_release"
+       },
+       {
+        "id": "ctrl-authn-authz",
+        "title": "Callers are authenticated and scoped",
+        "type": "preventive",
+        "enforcement": "runtime",
+        "status": "planned",
+        "review_frequency": "per_release"
+       },
+       {
+        "id": "ctrl-audit-logging",
+        "title": "Every request and tool call is logged",
+        "type": "detective",
+        "enforcement": "runtime",
+        "status": "planned",
+        "review_frequency": "per_release"
+       },
+       {
+        "id": "ctrl-eval-gate",
+        "title": "Golden and red-team evaluations gate release",
+        "type": "preventive",
+        "enforcement": "ci",
+        "status": "planned",
+        "review_frequency": "per_release"
+       },
+       {
+        "id": "ctrl-prompt-change-control",
+        "title": "Prompts and policies change only by review",
+        "type": "preventive",
+        "enforcement": "ci",
+        "status": "planned",
+        "review_frequency": "per_release"
+       },
+       {
+        "id": "ctrl-model-governance",
+        "title": "Models are approved for a data class",
+        "type": "directive",
+        "enforcement": "attestation",
+        "status": "planned",
+        "review_frequency": "per_release"
+       },
+       {
+        "id": "ctrl-ai-disclosure",
+        "title": "People are told they are dealing with AI",
+        "type": "preventive",
+        "enforcement": "runtime",
+        "status": "planned",
+        "review_frequency": "per_release"
+       },
+       {
+        "id": "ctrl-release-approval",
+        "title": "A named person approves each release",
+        "type": "directive",
+        "enforcement": "attestation",
+        "status": "planned",
+        "review_frequency": "per_release"
+       },
+       {
+        "id": "ctrl-incident-response",
+        "title": "Incidents are handled and learned from",
+        "type": "corrective",
+        "enforcement": "attestation",
+        "status": "planned",
+        "review_frequency": "per_release"
+       }
+      ]
+     },
+     "cover": [
+      "NIST MANAGE 1.3",
+      "ISO 42001 6.1.3"
+     ],
+     "columns": [
+      {
+       "id": "id",
+       "label": "ID"
+      },
+      {
+       "id": "title",
+       "label": "Control"
+      },
+      {
+       "id": "description",
+       "label": "What it does"
+      },
+      {
+       "id": "type",
+       "label": "Type",
+       "type": "select",
+       "options": [
+        "preventive",
+        "detective",
+        "corrective",
+        "directive"
+       ]
+      },
+      {
+       "id": "enforcement",
+       "label": "Upheld by",
+       "type": "select",
+       "options": [
+        "runtime",
+        "ci",
+        "attestation"
+       ]
+      },
+      {
+       "id": "status",
+       "label": "Status",
+       "type": "select",
+       "options": [
+        "implemented",
+        "partial",
+        "planned"
+       ]
+      },
+      {
+       "id": "owner",
+       "label": "Owner"
+      },
+      {
+       "id": "implemented_by",
+       "label": "Implemented by (components)",
+       "req_if": [
+        "enforcement",
+        [
+         "runtime"
+        ]
+       ]
+      },
+      {
+       "id": "evidence",
+       "label": "Evidence (IDs)",
+       "refs": [
+        "controls",
+        "evidence"
+       ]
+      },
+      {
+       "id": "review_frequency",
+       "label": "Review",
+       "type": "select",
+       "options": [
+        "continuous",
+        "per_release",
+        "quarterly",
+        "annual"
+       ]
+      },
+      {
+       "id": "limitations",
+       "label": "What it does not cover",
+       "req_if": [
+        "status",
+        [
+         "partial",
+         "planned"
+        ]
+       ]
+      },
+      {
+       "id": "framework_refs",
+       "label": "Framework references (e.g. nist_ai_rmf: MANAGE 2.3; eu_ai_act: Art. 14)"
+      }
+     ]
+    },
+    {
+     "id": "evidence",
+     "label": "Evidence register",
+     "type": "table",
+     "req": true,
+     "cover": [
+      "NIST MANAGE 1.3",
+      "ISO 42001 7.5"
+     ],
+     "columns": [
+      {
+       "id": "id",
+       "label": "ID"
+      },
+      {
+       "id": "title",
+       "label": "Evidence"
+      },
+      {
+       "id": "type",
+       "label": "Type",
+       "type": "select",
+       "options": [
+        "test",
+        "config",
+        "report",
+        "document",
+        "log",
+        "attestation"
+       ]
+      },
+      {
+       "id": "ref",
+       "label": "Where it is (path or URL)"
+      },
+      {
+       "id": "produced_by",
+       "label": "Produced by"
+      },
+      {
+       "id": "generated",
+       "label": "Built by the pipeline",
+       "type": "select",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      },
+      {
+       "id": "frequency",
+       "label": "Refreshed",
+       "type": "select",
+       "options": [
+        "continuous",
+        "per_release",
+        "quarterly",
+        "annual"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oversight",
+   "part": "part_a_intake",
+   "gate": "G1",
+   "title": "Human oversight",
+   "owner": [
+    "ds"
+   ],
+   "fields": [
+    {
+     "id": "mode",
+     "label": "Oversight mode",
+     "type": "select",
+     "req": true,
+     "options": [
+      "human-in-loop",
+      "human-on-loop",
+      "human-out-of-loop"
+     ],
+     "cover": [
+      "AIA 14",
+      "NIST MAP 3.5",
+      "ISO 42001 A.9.2"
+     ]
+    },
+    {
+     "id": "always_human",
+     "label": "Outputs / actions that always go to a human",
+     "type": "textarea",
+     "req": true,
+     "cover": [
+      "NIST MAP 3.5",
+      "ISO 42001 A.9.2"
+     ]
+    },
+    {
+     "id": "reviewer_sees",
+     "label": "What the reviewer sees (score, reasons, data-quality flags)",
+     "type": "textarea",
+     "forms": [
+      "ml"
+     ],
+     "cover": [
+      "NIST MAP 3.5",
+      "ISO 42001 A.9.2"
+     ]
+    },
+    {
+     "id": "kill_switch",
+     "label": "Override / stop mechanism (per channel / tool for GenAI)",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "AIA 14(4)(e)",
+      "NIST MANAGE 2.4",
+      "ISO 42001 A.9.2"
+     ]
+    },
+    {
+     "id": "oversight_measures",
+     "label": "What the oversight lets people do",
+     "type": "checks",
+     "req_if": [
+      "regulatory.risk_tier",
+      [
+       "high"
+      ]
+     ],
+     "options": [
+      "(a) Understand the system's capabilities and limits and spot anomalies",
+      "(b) Stay aware of the risk of over-relying on the output (automation bias)",
+      "(c) Interpret the output correctly",
+      "(d) Decide not to use, disregard, override or reverse the output",
+      "(e) Intervene or stop the system safely"
+     ],
+     "cover": [
+      "AIA 14(4)(a)-(e)",
+      "NIST MAP 3.5",
+      "ISO 42001 A.9.2"
+     ]
+    },
+    {
+     "id": "oversight_competence",
+     "label": "Training, competence and authority of the people assigned to oversight",
+     "type": "text",
+     "req_if": [
+      "regulatory.risk_tier",
+      [
+       "high"
+      ]
+     ],
+     "cover": [
+      "AIA 14(1)",
+      "AIA 26(2)",
+      "NIST MAP 3.4",
+      "NIST GOVERN 2.2",
+      "ISO 42001 A.4.6"
+     ]
+    },
+    {
+     "id": "two_person_verification",
+     "label": "Each identification checked by two competent people?",
+     "type": "select",
+     "options": [
+      "Yes — two people verify each identification before action",
+      "N/A — no remote biometric identification"
+     ],
+     "cover": [
+      "AIA 14(5)",
+      "NIST MAP 3.5",
+      "ISO 42001 A.9.2"
+     ]
+    },
+    {
+     "id": "sampling",
+     "label": "Conversation sampling for human review (% per day)",
+     "type": "text",
+     "forms": [
+      "genai"
+     ],
+     "cover": [
+      "NIST MEASURE 2.4",
+      "NIST MAP 3.5",
+      "ISO 42001 A.9.2"
+     ]
+    },
+    {
+     "id": "roles",
+     "label": "Reviewer roles + AI-literacy training",
+     "type": "text",
+     "cover": [
+      "AIA 4",
+      "NIST GOVERN 2.2",
+      "NIST MAP 3.4",
+      "ISO 42001 A.4.6"
+     ]
+    },
+    {
+     "id": "contest",
+     "label": "Contest / complaint channel for affected people",
+     "type": "text",
+     "cover": [
+      "GDPR 22(3)",
+      "NIST MEASURE 3.3",
+      "NIST GOVERN 5.1",
+      "ISO 42001 A.8.5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g1_signoff",
+   "part": "part_a_intake",
+   "gate": "G1",
+   "title": "G1 · Intake acceptance",
+   "owner": [
+    "ds",
+    "eng",
+    "governance"
+   ],
+   "fields": [
+    {
+     "id": "acceptance",
+     "label": "Engineering acceptance checks",
+     "type": "checks",
+     "req": true,
+     "options": [
+      "All required Part A fields complete",
+      "Code runs outside notebooks",
+      "Artifacts / config delivered with hashes",
+      "Sample input and output delivered",
+      "Test / eval sets delivered",
+      "Data contracts published at their URLs"
+     ],
+     "cover": [
+      "NIST GOVERN 2.1",
+      "ISO 42001 A.6.2.4",
+      "BP dod"
+     ]
+    },
+    {
+     "id": "signoff",
+     "label": "Sign-off",
+     "type": "table",
+     "req": true,
+     "default": [
+      {
+       "role": "DS / AI owner"
+      },
+      {
+       "role": "Engineering owner"
+      },
+      {
+       "role": "AI governance"
+      }
+     ],
+     "cover": [
+      "NIST GOVERN 2.1",
+      "ISO 42001 A.3.2",
+      "BP four-eyes"
+     ],
+     "columns": [
+      {
+       "id": "role",
+       "label": "Role"
+      },
+      {
+       "id": "name",
+       "label": "Name"
+      },
+      {
+       "id": "decision",
+       "label": "Decision",
+       "type": "select",
+       "options": [
+        "Handed over",
+        "Accepted",
+        "Returned",
+        "Screen confirmed"
+       ]
+      },
+      {
+       "id": "date",
+       "label": "Date",
+       "type": "date"
+      },
+      {
+       "id": "evidence",
+       "label": "Evidence of the sign-off (link to the signed electronic version or approval record, or the path or reference of the email)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "architecture",
+   "part": "part_b_production",
+   "gate": "G2",
+   "title": "Runtime and service levels",
+   "owner": [
+    "eng"
+   ],
+   "fields": [
+    {
+     "id": "serving",
+     "label": "Serving mode",
+     "type": "select",
+     "req": true,
+     "forms": [
+      "ml"
+     ],
+     "options": [
+      "Batch",
+      "Online API",
+      "Streaming",
+      "Embedded"
+     ],
+     "cover": [
+      "NIST MAP 2.2",
+      "ISO 42001 A.4.5",
+      "BP c4"
+     ]
+    },
+    {
+     "id": "components",
+     "label": "Components (gateway, orchestrator, RAG store, tools, guardrails, OPA, logging)",
+     "type": "textarea",
+     "req": true,
+     "forms": [
+      "genai"
+     ],
+     "cover": [
+      "NIST MAP 2.2",
+      "ISO 42001 A.4.5",
+      "BP c4"
+     ]
+    },
+    {
+     "id": "environments",
+     "label": "Environments (dev / test / prod)",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "NIST MAP 2.2",
+      "ISO 42001 A.6.2.5",
+      "BP c4"
+     ]
+    },
+    {
+     "id": "slas",
+     "label": "SLAs (p95 latency, throughput, availability, batch window)",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "NIST MEASURE 2.4",
+      "ISO 42001 A.4.5",
+      "BP sre-slo"
+     ]
+    },
+    {
+     "id": "budgets",
+     "label": "Rate limits and token / cost budgets",
+     "type": "text",
+     "forms": [
+      "genai"
+     ],
+     "cover": [
+      "NIST MAP 3.2",
+      "ISO 42001 A.4.5",
+      "BP owasp-llm"
+     ]
+    },
+    {
+     "id": "upstream",
+     "label": "Upstream sources / feature store",
+     "type": "text",
+     "cover": [
+      "NIST MAP 2.2",
+      "ISO 42001 A.7.5",
+      "BP c4"
+     ]
+    },
+    {
+     "id": "downstream",
+     "label": "Downstream consumers",
+     "type": "text",
+     "cover": [
+      "NIST MAP 2.2",
+      "NIST MAP 4.1",
+      "ISO 42001 A.4.5",
+      "BP c4"
+     ]
+    },
+    {
+     "id": "fallback",
+     "label": "Fallback when the model is unavailable",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "AIA 15(4)",
+      "NIST MANAGE 2.4",
+      "NIST MEASURE 2.6",
+      "ISO 42001 A.4.5",
+      "BP c4"
+     ]
+    },
+    {
+     "id": "diagram_url",
+     "label": "Architecture diagram URL",
+     "type": "url",
+     "cover": [
+      "NIST MAP 2.2",
+      "ISO 42001 A.4.5",
+      "BP c4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "runtime_controls",
+   "part": "part_b_production",
+   "gate": "G2",
+   "title": "Runtime control points",
+   "forms": [
+    "genai"
+   ],
+   "owner": [
+    "eng"
+   ],
+   "fields": [
+    {
+     "id": "controls",
+     "label": "Implemented controls",
+     "type": "checks",
+     "req": true,
+     "options": [
+      "A · Input guard: PII redaction, injection classifier, OPA pre-call",
+      "B · Output guard: groundedness, PII, toxicity, OPA post-call",
+      "C · Tool gate: allow-list, limits, bound approvals",
+      "AI disclosure at turn 0 (Art. 50(1))",
+      "Content marking / C2PA for media (Art. 50(2))",
+      "Retrieval filtered by user permissions",
+      "Agent loop / step limit enforced"
+     ],
+     "cover": [
+      "NIST MEASURE 2.7",
+      "NIST MANAGE 2.4",
+      "ISO 42001 A.6.2.6",
+      "BP owasp-llm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "automation",
+   "part": "part_b_production",
+   "gate": "G2",
+   "title": "Automation (pipelines and CI/CD)",
+   "owner": [
+    "eng"
+   ],
+   "fields": [
+    {
+     "id": "ml_items",
+     "label": "Done",
+     "type": "checks",
+     "req": true,
+     "forms": [
+      "ml"
+     ],
+     "options": [
+      "Training pipeline orchestrated",
+      "Data-quality checks as pipeline step",
+      "Evaluation + fairness job writes evals.json",
+      "Manifest builder generates ai-system.json",
+      "CI: tests, lint, security scan, container build",
+      "Model registry with staged promotion",
+      "Infrastructure as code"
+     ],
+     "cover": [
+      "NIST GOVERN 4.3",
+      "ISO 42001 A.6.2.5",
+      "BP mlops"
+     ]
+    },
+    {
+     "id": "genai_items",
+     "label": "Done",
+     "type": "checks",
+     "req": true,
+     "forms": [
+      "genai"
+     ],
+     "options": [
+      "CI computes config hash",
+      "Eval harness runs on every config change",
+      "Red-team suite in CI (scheduled + on change)",
+      "Indexing pipeline: licence, PII scan, freshness, versioned index",
+      "Manifest builder generates ai-system.json",
+      "Prompt / model registry with staged promotion",
+      "Infrastructure as code"
+     ],
+     "cover": [
+      "NIST GOVERN 4.3",
+      "ISO 42001 A.6.2.5",
+      "BP mlops"
+     ]
+    },
+    {
+     "id": "pipeline_url",
+     "label": "Pipeline / CI URL",
+     "type": "url",
+     "cover": [
+      "NIST GOVERN 4.3",
+      "ISO 42001 A.6.2.5",
+      "BP mlops"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metric_acceptance",
+   "part": "part_b_production",
+   "gate": "G2",
+   "title": "Business approval of evaluation results",
+   "owner": [
+    "ds",
+    "eng"
+   ],
+   "fields": [
+    {
+     "id": "decision",
+     "label": "Business decision on the evaluation results",
+     "type": "select",
+     "req": true,
+     "options": [
+      "Approved",
+      "Approved with conditions",
+      "Rejected"
+     ],
+     "cover": [
+      "NIST MANAGE 1.1",
+      "NIST MEASURE 4.2",
+      "ISO 42001 A.6.2.4"
+     ]
+    },
+    {
+     "id": "approved_by",
+     "label": "Approved by (name and role)",
+     "req": true,
+     "cover": [
+      "NIST MANAGE 1.1",
+      "NIST MEASURE 4.2",
+      "ISO 42001 A.6.2.4"
+     ]
+    },
+    {
+     "id": "approved_on",
+     "label": "Decision date",
+     "type": "date",
+     "req": true,
+     "cover": [
+      "NIST MANAGE 1.1",
+      "NIST MEASURE 4.2",
+      "ISO 42001 A.6.2.4"
+     ]
+    },
+    {
+     "id": "evidence_type",
+     "label": "Kind of evidence",
+     "type": "select",
+     "req": true,
+     "options": [
+      "Approval portal record",
+      "Email",
+      "Meeting minutes",
+      "Ticket",
+      "Signed document"
+     ],
+     "allow_other": true,
+     "cover": [
+      "NIST MANAGE 1.1",
+      "NIST MEASURE 4.2",
+      "ISO 42001 A.6.2.4"
+     ]
+    },
+    {
+     "id": "evidence_ref",
+     "label": "Evidence reference (link, record ID, or the email's sender, date and subject)",
+     "req": true,
+     "cover": [
+      "NIST MANAGE 1.1",
+      "NIST MEASURE 4.2",
+      "ISO 42001 A.6.2.4"
+     ]
+    },
+    {
+     "id": "eval_run",
+     "label": "Evaluation run the approval covers",
+     "type": "url",
+     "req": true,
+     "cover": [
+      "NIST MANAGE 1.1",
+      "NIST MEASURE 4.2",
+      "ISO 42001 A.6.2.4"
+     ]
+    },
+    {
+     "id": "conditions",
+     "label": "Conditions of the approval",
+     "type": "textarea",
+     "req_if": [
+      "decision",
+      "Approved with conditions"
+     ],
+     "cover": [
+      "NIST MANAGE 1.1",
+      "NIST MEASURE 4.2",
+      "ISO 42001 A.6.2.4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "governance",
+   "part": "part_b_production",
+   "gate": "G2",
+   "title": "Governance gate",
+   "owner": [
+    "eng",
+    "governance"
+   ],
+   "fields": [
+    {
+     "id": "bundle_version",
+     "label": "Policy bundle version (if a policy engine is used)",
+     "type": "text",
+     "req": false,
+     "cover": [
+      "NIST GOVERN 1.4",
+      "ISO 42001 A.6.2.7",
+      "BP policy-as-code"
+     ]
+    },
+    {
+     "id": "decision_id",
+     "label": "Policy decision ID (if a policy engine is used)",
+     "type": "text",
+     "req": false,
+     "cover": [
+      "NIST GOVERN 1.4",
+      "ISO 42001 A.6.2.7",
+      "BP policy-as-code"
+     ]
+    },
+    {
+     "id": "gate_result",
+     "label": "Gate result",
+     "type": "select",
+     "req": true,
+     "options": [
+      "allowed",
+      "blocked"
+     ],
+     "cover": [
+      "NIST GOVERN 1.4",
+      "ISO 42001 A.6.2.7",
+      "BP policy-as-code"
+     ]
+    },
+    {
+     "id": "manifest_hash",
+     "label": "Governance manifest hash",
+     "type": "text",
+     "forms": [
+      "genai"
+     ],
+     "pattern": "[A-Fa-f0-9]{64}",
+     "cover": [
+      "NIST GOVERN 1.4",
+      "ISO 42001 A.6.2.7",
+      "BP policy-as-code"
+     ]
+    },
+    {
+     "id": "git_commit",
+     "label": "Git commit of the release",
+     "type": "text",
+     "forms": [
+      "genai"
+     ],
+     "cover": [
+      "NIST GOVERN 1.4",
+      "ISO 42001 A.6.2.7",
+      "BP vcs"
+     ]
+    },
+    {
+     "id": "manifest_environment",
+     "label": "Environment the check ran for",
+     "type": "select",
+     "req": true,
+     "forms": [
+      "genai"
+     ],
+     "options": [
+      "dev",
+      "test",
+      "prod"
+     ],
+     "allow_other": true,
+     "cover": [
+      "NIST GOVERN 1.4",
+      "ISO 42001 A.6.2.7",
+      "BP policy-as-code"
+     ]
+    },
+    {
+     "id": "findings_errors",
+     "label": "Governance findings: errors",
+     "type": "number",
+     "req": true,
+     "forms": [
+      "genai"
+     ],
+     "cover": [
+      "NIST GOVERN 1.4",
+      "ISO 42001 A.6.2.7",
+      "BP policy-as-code"
+     ]
+    },
+    {
+     "id": "findings_warnings",
+     "label": "Governance findings: warnings",
+     "type": "number",
+     "forms": [
+      "genai"
+     ],
+     "cover": [
+      "NIST GOVERN 1.4",
+      "ISO 42001 A.6.2.7",
+      "BP policy-as-code"
+     ]
+    },
+    {
+     "id": "open_items",
+     "label": "Open blocking items / advisories",
+     "type": "textarea",
+     "req_if": [
+      "gate_result",
+      "blocked"
+     ],
+     "cover": [
+      "NIST MANAGE 1.1",
+      "ISO 42001 A.6.2.7",
+      "BP policy-as-code"
+     ]
+    },
+    {
+     "id": "config_integrity",
+     "label": "Evaluated config hash = deployed config hash",
+     "type": "bool",
+     "req": true,
+     "forms": [
+      "genai"
+     ],
+     "cover": [
+      "NIST MEASURE 2.9",
+      "ISO 42001 A.6.2.7",
+      "BP mlops"
+     ]
+    },
+    {
+     "id": "techdoc_url",
+     "label": "Technical documentation URL",
+     "type": "url",
+     "req": true,
+     "cover": [
+      "AIA 11",
+      "NIST MEASURE 2.9",
+      "ISO 42001 A.6.2.7"
+     ]
+    },
+    {
+     "id": "transparency_url",
+     "label": "User-facing transparency information URL (what it can do, its limits, how to use it well)",
+     "type": "url",
+     "req": true,
+     "cover": [
+      "MS RAI T2",
+      "AIA 13",
+      "NIST MEASURE 2.8",
+      "ISO 42001 A.8.2"
+     ]
+    },
+    {
+     "id": "accessibility_ref",
+     "label": "Accessibility of the user interface (standard and result)",
+     "cover": [
+      "MS RAI Inclusiveness",
+      "NIST MEASURE 2.11",
+      "ISO 42001 A.8.2",
+      "BP wcag"
+     ]
+    },
+    {
+     "id": "ifu_url",
+     "label": "Instructions for use URL (high-risk)",
+     "type": "url",
+     "cover": [
+      "AIA 13",
+      "NIST MEASURE 2.8",
+      "ISO 42001 A.8.2"
+     ]
+    },
+    {
+     "id": "conformity",
+     "label": "Conformity / EU database registration (high-risk)",
+     "type": "text",
+     "req_if": [
+      "regulatory.risk_tier",
+      [
+       "high"
+      ]
+     ],
+     "cover": [
+      "AIA 43",
+      "AIA 49",
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.6.2.7"
+     ]
+    },
+    {
+     "id": "techdoc_retention_years",
+     "label": "Technical documentation kept for (years, high-risk)",
+     "type": "number",
+     "req_if": [
+      "regulatory.risk_tier",
+      [
+       "high"
+      ]
+     ],
+     "cover": [
+      "AIA 18(1)",
+      "NIST GOVERN 1.4",
+      "ISO 42001 7.5"
+     ]
+    },
+    {
+     "id": "provider_established",
+     "label": "Where the provider is established",
+     "type": "select",
+     "owner": [
+      "governance"
+     ],
+     "options": [
+      "In the EU",
+      "Outside the EU"
+     ],
+     "cover": [
+      "AIA 22",
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.6.2.7"
+     ]
+    },
+    {
+     "id": "authorised_rep",
+     "label": "Authorised representative in the EU (name, address, mandate)",
+     "type": "text",
+     "req_if": [
+      "provider_established",
+      "Outside the EU"
+     ],
+     "owner": [
+      "governance"
+     ],
+     "cover": [
+      "AIA 22",
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.10.2"
+     ]
+    },
+    {
+     "id": "qms_ref",
+     "label": "Quality management system procedures this system follows",
+     "type": "text",
+     "owner": [
+      "governance"
+     ],
+     "cover": [
+      "AIA 17",
+      "NIST GOVERN 1.4",
+      "ISO 42001 4-10"
+     ]
+    },
+    {
+     "id": "harmonised_standards",
+     "label": "Harmonised standards or other solutions applied",
+     "type": "textarea",
+     "owner": [
+      "governance"
+     ],
+     "cover": [
+      "AIA 40",
+      "AIA 41",
+      "AIA Annex IV 7",
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.6.2.7"
+     ]
+    },
+    {
+     "id": "techdoc_items",
+     "label": "Technical documentation covers (Annex IV)",
+     "type": "checks",
+     "owner": [
+      "governance"
+     ],
+     "options": [
+      "1 General description: purpose, versions, hardware, interfaces, instructions for use",
+      "2 Development: methods, design choices, architecture, data, oversight, predetermined changes, testing, cybersecurity",
+      "3 Monitoring, functioning and control: capabilities, limits, accuracy for groups, foreseeable risks, input data",
+      "4 Why the performance metrics are appropriate",
+      "5 The risk management system (Art. 9)",
+      "6 Changes made over the lifecycle",
+      "7 Harmonised standards or other solutions applied",
+      "8 A copy of the EU declaration of conformity",
+      "9 The post-market monitoring system and plan (Art. 72)"
+     ],
+     "cover": [
+      "AIA 11",
+      "AIA Annex IV",
+      "NIST MEASURE 2.9",
+      "ISO 42001 A.6.2.7"
+     ]
+    },
+    {
+     "id": "ifu_items",
+     "label": "Instructions for use cover (Art. 13(3))",
+     "type": "checks",
+     "owner": [
+      "governance"
+     ],
+     "options": [
+      "(a) Provider identity and contact details",
+      "(b)(i) Intended purpose",
+      "(b)(ii) Accuracy, robustness and cybersecurity levels, with the metrics",
+      "(b)(iii) Circumstances, including foreseeable misuse, that can lead to risks",
+      "(b)(iv)-(vii) Explaining outputs, performance for groups, input data specifications, interpreting output",
+      "(c) Changes pre-determined at the conformity assessment",
+      "(d) Human oversight measures",
+      "(e) Compute and hardware needs, expected lifetime, maintenance and updates",
+      "(f) How to collect, store and read the logs"
+     ],
+     "cover": [
+      "AIA 13(3)",
+      "NIST MEASURE 2.8",
+      "ISO 42001 A.8.2"
+     ]
+    },
+    {
+     "id": "conformity_route",
+     "label": "Conformity assessment route",
+     "type": "select",
+     "owner": [
+      "governance"
+     ],
+     "options": [
+      "Internal control (Annex VI)",
+      "Notified body (Annex VII)",
+      "Under the Annex I product law"
+     ],
+     "cover": [
+      "AIA 43",
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.6.2.7"
+     ]
+    },
+    {
+     "id": "notified_body",
+     "label": "Notified body, certificate number and expiry",
+     "type": "text",
+     "req_if": [
+      "conformity_route",
+      [
+       "Notified body (Annex VII)",
+       "Under the Annex I product law"
+      ]
+     ],
+     "owner": [
+      "governance"
+     ],
+     "cover": [
+      "AIA 44",
+      "AIA Annex V 7",
+      "AIA Annex VIII A 8",
+      "NIST GOVERN 1.1",
+      "NIST MEASURE 1.3",
+      "ISO 42001 A.6.2.7"
+     ]
+    },
+    {
+     "id": "declaration_ref",
+     "label": "EU declaration of conformity: link, signer and date",
+     "type": "text",
+     "owner": [
+      "governance"
+     ],
+     "cover": [
+      "AIA 47",
+      "AIA Annex V",
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.6.2.7"
+     ]
+    },
+    {
+     "id": "ce_marking",
+     "label": "CE marking",
+     "type": "select",
+     "owner": [
+      "governance"
+     ],
+     "options": [
+      "Affixed to the system, packaging or documents",
+      "Digital, on the interface or in a machine-readable code",
+      "Not yet"
+     ],
+     "cover": [
+      "AIA 48",
+      "NIST GOVERN 1.1",
+      "ISO 42001 A.6.2.7"
+     ]
+    },
+    {
+     "id": "eu_db_registration",
+     "label": "EU database registration number",
+     "type": "text",
+     "owner": [
+      "governance"
+     ],
+     "cover": [
+      "AIA 49",
+      "AIA 71",
+      "AIA Annex VIII",
+      "NIST GOVERN 1.1",
+      "NIST GOVERN 1.6",
+      "ISO 42001 A.6.2.7"
+     ]
+    },
+    {
+     "id": "member_states",
+     "label": "EU Member States where it is placed on the market or used",
+     "type": "text",
+     "owner": [
+      "governance"
+     ],
+     "cover": [
+      "AIA Annex VIII A 10",
+      "NIST MAP 1.1",
+      "ISO 42001 A.6.2.7"
+     ]
+    },
+    {
+     "id": "exceptions",
+     "label": "Exceptions (time-limited waivers of a control)",
+     "type": "table",
+     "owner": [
+      "governance"
+     ],
+     "cover": [
+      "NIST MANAGE 1.4",
+      "ISO 42001 6.1.3",
+      "BP policy-as-code"
+     ],
+     "columns": [
+      {
+       "id": "id",
+       "label": "ID"
+      },
+      {
+       "id": "control",
+       "label": "Control",
+       "refs": [
+        "controls",
+        "controls"
+       ]
+      },
+      {
+       "id": "components",
+       "label": "Components"
+      },
+      {
+       "id": "reason",
+       "label": "Reason"
+      },
+      {
+       "id": "compensating_controls",
+       "label": "Compensating controls",
+       "refs": [
+        "controls",
+        "controls"
+       ]
+      },
+      {
+       "id": "approver",
+       "label": "Approver"
+      },
+      {
+       "id": "granted",
+       "label": "Granted",
+       "type": "date"
+      },
+      {
+       "id": "expires",
+       "label": "Expires",
+       "type": "date"
+      },
+      {
+       "id": "ticket",
+       "label": "Ticket"
+      },
+      {
+       "id": "status",
+       "label": "Status",
+       "type": "select",
+       "options": [
+        "active",
+        "closed"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "approvals",
+     "label": "Approvals register",
+     "type": "table",
+     "req": true,
+     "owner": [
+      "governance"
+     ],
+     "cover": [
+      "NIST GOVERN 2.1",
+      "NIST MANAGE 1.1",
+      "ISO 42001 A.3.2",
+      "BP four-eyes"
+     ],
+     "columns": [
+      {
+       "id": "id",
+       "label": "ID"
+      },
+      {
+       "id": "subject_type",
+       "label": "About",
+       "type": "select",
+       "options": [
+        "release",
+        "system",
+        "prompt",
+        "model",
+        "policy",
+        "tool",
+        "risk_acceptance"
+       ]
+      },
+      {
+       "id": "subject",
+       "label": "Subject (e.g. release:1.0.0, model:default)"
+      },
+      {
+       "id": "decision",
+       "label": "Decision",
+       "type": "select",
+       "options": [
+        "approved",
+        "rejected",
+        "conditional"
+       ]
+      },
+      {
+       "id": "approver",
+       "label": "Approver"
+      },
+      {
+       "id": "role",
+       "label": "Role"
+      },
+      {
+       "id": "decided_on",
+       "label": "Decided on",
+       "type": "date"
+      },
+      {
+       "id": "expires",
+       "label": "Expires",
+       "type": "date"
+      },
+      {
+       "id": "conditions",
+       "label": "Conditions"
+      },
+      {
+       "id": "ticket",
+       "label": "Ticket"
+      },
+      {
+       "id": "evidence",
+       "label": "Evidence (IDs)",
+       "refs": [
+        "controls",
+        "evidence"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "logging",
+   "part": "part_b_production",
+   "gate": "G2",
+   "title": "Logging and retention",
+   "owner": [
+    "eng"
+   ],
+   "fields": [
+    {
+     "id": "log_fields",
+     "label": "Logged fields",
+     "type": "textarea",
+     "req": true,
+     "default": {
+      "ml": "request ID, timestamp, model version, input hash, output, decision, reason codes, reviewer action",
+      "genai": "session ID, timestamp, config hash, model version, retrieved doc IDs, guardrail verdicts, policy decision IDs, tool calls + approvals, masked response"
+     },
+     "cover": [
+      "AIA 12",
+      "NIST MEASURE 2.8",
+      "ISO 42001 A.6.2.8",
+      "BP otel"
+     ]
+    },
+    {
+     "id": "log_store",
+     "label": "Log store",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "NIST MEASURE 2.8",
+      "ISO 42001 A.6.2.8",
+      "BP otel"
+     ]
+    },
+    {
+     "id": "retention_days",
+     "label": "Retention in days (183 or more for high-risk)",
+     "type": "number",
+     "req": true,
+     "cover": [
+      "AIA 19",
+      "AIA 26(6)",
+      "GDPR 5",
+      "NIST MEASURE 2.8",
+      "ISO 42001 A.6.2.8",
+      "BP otel"
+     ]
+    },
+    {
+     "id": "masking",
+     "label": "PII masking applied",
+     "type": "bool",
+     "req": true,
+     "cover": [
+      "GDPR 25",
+      "NIST MEASURE 2.10",
+      "ISO 42001 A.6.2.8",
+      "BP privacy-by-design"
+     ]
+    },
+    {
+     "id": "canary",
+     "label": "Logging canary in place",
+     "type": "bool",
+     "cover": [
+      "NIST MEASURE 2.4",
+      "ISO 42001 A.6.2.8",
+      "BP otel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monitoring",
+   "part": "part_b_production",
+   "gate": "G2",
+   "title": "Monitoring",
+   "owner": [
+    "eng"
+   ],
+   "fields": [
+    {
+     "id": "signals",
+     "label": "Signals and thresholds",
+     "type": "table",
+     "req": true,
+     "default": {
+      "ml": [
+       {
+        "signal": "Feature drift",
+        "method": "PSI per feature",
+        "warning": "> 0.1",
+        "critical": "> 0.2",
+        "action": "Retraining review"
+       },
+       {
+        "signal": "Performance (when labels arrive)"
+       },
+       {
+        "signal": "Fairness gap in production",
+        "action": "Potential incident"
+       },
+       {
+        "signal": "Override rate / review time",
+        "action": "Oversight review"
+       },
+       {
+        "signal": "Pipeline heartbeat / data freshness",
+        "action": "Page on-call"
+       }
+      ],
+      "genai": [
+       {
+        "signal": "Groundedness (sampled review)",
+        "action": "Roll back config"
+       },
+       {
+        "signal": "Guardrail blocks / injection detections",
+        "action": "Security review"
+       },
+       {
+        "signal": "Handover-to-human rate",
+        "action": "Quality review"
+       },
+       {
+        "signal": "Tool actions per day / amounts",
+        "warning": "> 2σ",
+        "critical": "> 3σ",
+        "action": "Freeze tool"
+       },
+       {
+        "signal": "Complaints tagged AI",
+        "action": "Potential incident"
+       },
+       {
+        "signal": "Cost per conversation",
+        "action": "Throttle"
+       },
+       {
+        "signal": "Latency / errors / provider outage",
+        "action": "Fail over"
+       }
+      ]
+     },
+     "cover": [
+      "NIST MEASURE 2.4",
+      "NIST MANAGE 4.1",
+      "ISO 42001 A.6.2.6",
+      "BP golden-signals"
+     ],
+     "columns": [
+      {
+       "id": "signal",
+       "label": "Signal"
+      },
+      {
+       "id": "method",
+       "label": "Method"
+      },
+      {
+       "id": "warning",
+       "label": "Warning"
+      },
+      {
+       "id": "critical",
+       "label": "Critical"
+      },
+      {
+       "id": "action",
+       "label": "Action"
+      }
+     ]
+    },
+    {
+     "id": "dashboard_url",
+     "label": "Monitoring dashboard URL",
+     "type": "url",
+     "cover": [
+      "NIST MEASURE 2.4",
+      "NIST MANAGE 4.1",
+      "ISO 42001 A.6.2.6",
+      "BP golden-signals"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "part": "part_b_production",
+   "gate": "G2",
+   "title": "Security",
+   "owner": [
+    "eng"
+   ],
+   "fields": [
+    {
+     "id": "ml_items",
+     "label": "Done",
+     "type": "checks",
+     "forms": [
+      "ml"
+     ],
+     "options": [
+      "Model artifact signed and verified at deploy",
+      "Secrets in vault",
+      "Least-privilege access",
+      "Dependency / container scan clean",
+      "Endpoint authentication",
+      "Adversarial / abuse review (high-risk)",
+      "Data and model poisoning, adversarial examples and confidentiality attacks reviewed (high-risk)"
+     ],
+     "cover": [
+      "NIST MEASURE 2.7",
+      "BP owasp-llm",
+      "BP mitre-atlas"
+     ]
+    },
+    {
+     "id": "genai_items",
+     "label": "Done",
+     "type": "checks",
+     "forms": [
+      "genai"
+     ],
+     "options": [
+      "API keys in vault, rotated",
+      "Tools use least-privilege service accounts",
+      "No secrets in system prompt",
+      "Model output never executed without sandbox",
+      "Dependency / container scan clean",
+      "Red-team findings closed (no open critical)",
+      "Prompt injection, data poisoning and model extraction reviewed (high-risk)"
+     ],
+     "cover": [
+      "NIST MEASURE 2.7",
+      "BP owasp-llm",
+      "BP mitre-atlas"
+     ]
+    },
+    {
+     "id": "threat_model_url",
+     "label": "AI threat model URL",
+     "type": "url",
+     "req": true,
+     "cover": [
+      "SAIF",
+      "NIST MEASURE 2.7",
+      "BP mitre-atlas"
+     ]
+    },
+    {
+     "id": "security_frameworks",
+     "label": "Security frameworks the threat model follows",
+     "type": "checks",
+     "options": [
+      "Google SAIF",
+      "OWASP Top 10 for LLM applications",
+      "MITRE ATLAS",
+      "Internal security standard",
+      "NIST AI 600-1 (GenAI profile)"
+     ],
+     "cover": [
+      "NIST MEASURE 2.7",
+      "BP owasp-llm",
+      "BP mitre-atlas"
+     ]
+    },
+    {
+     "id": "redteam_report_url",
+     "label": "Red-team / adversarial test report URL",
+     "type": "url",
+     "req": true,
+     "forms": [
+      "genai"
+     ],
+     "cover": [
+      "SAIF",
+      "MS RAI RS",
+      "NIST MEASURE 2.7",
+      "NIST MEASURE 1.3",
+      "BP owasp-llm",
+      "BP mitre-atlas"
+     ]
+    },
+    {
+     "id": "redteam_date",
+     "label": "Red-team test date",
+     "type": "date",
+     "req": true,
+     "forms": [
+      "genai"
+     ],
+     "cover": [
+      "NIST MEASURE 2.7",
+      "BP owasp-llm",
+      "BP mitre-atlas"
+     ]
+    },
+    {
+     "id": "redteam_open_high",
+     "label": "Open high-severity red-team findings",
+     "type": "number",
+     "req": true,
+     "forms": [
+      "genai"
+     ],
+     "cover": [
+      "NIST MEASURE 2.7",
+      "NIST MANAGE 1.3",
+      "BP owasp-llm",
+      "BP mitre-atlas"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "release",
+   "part": "part_b_production",
+   "gate": "G2",
+   "title": "Release, rollback, kill switch",
+   "owner": [
+    "eng"
+   ],
+   "fields": [
+    {
+     "id": "strategy",
+     "label": "Release strategy",
+     "type": "select",
+     "req": true,
+     "options": [
+      "Shadow",
+      "Canary / % of traffic",
+      "A/B",
+      "Internal pilot",
+      "Per channel",
+      "Big bang"
+     ],
+     "cover": [
+      "NIST MANAGE 1.1",
+      "ISO 42001 A.6.2.5",
+      "BP progressive"
+     ]
+    },
+    {
+     "id": "deploy_script",
+     "label": "Deployment script (path in the repository, or its name)",
+     "cover": [
+      "NIST MANAGE 1.1",
+      "ISO 42001 A.6.2.5",
+      "BP vcs"
+     ]
+    },
+    {
+     "id": "rollback_script",
+     "label": "Rollback script (path in the repository, or its name)",
+     "cover": [
+      "NIST MANAGE 2.4",
+      "ISO 42001 A.6.2.5",
+      "BP progressive"
+     ]
+    },
+    {
+     "id": "rollback",
+     "label": "Rollback procedure and time to roll back",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "NIST MANAGE 2.4",
+      "ISO 42001 A.6.2.5",
+      "BP progressive"
+     ]
+    },
+    {
+     "id": "kill_test_date",
+     "label": "Kill switch / fallback tested on",
+     "type": "date",
+     "req": true,
+     "cover": [
+      "AIA 14(4)(e)",
+      "NIST MANAGE 2.4",
+      "ISO 42001 A.6.2.5",
+      "BP progressive"
+     ]
+    },
+    {
+     "id": "pilot",
+     "label": "Shadow / pilot results",
+     "type": "textarea",
+     "cover": [
+      "NIST MEASURE 2.3",
+      "ISO 42001 A.6.2.5",
+      "BP progressive"
+     ]
+    },
+    {
+     "id": "real_world_testing",
+     "label": "Tested with real users before go-live?",
+     "type": "select",
+     "options": [
+      "No",
+      "Yes — in an AI regulatory sandbox",
+      "Yes — outside a sandbox, under a registered real-world testing plan"
+     ],
+     "cover": [
+      "AIA 57",
+      "AIA 60",
+      "NIST MEASURE 2.3",
+      "ISO 42001 A.6.2.5",
+      "BP progressive"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "error_catalogue",
+   "part": "part_b_production",
+   "gate": "G2",
+   "title": "Error catalogue",
+   "owner": [
+    "eng",
+    "support"
+   ],
+   "fields": [
+    {
+     "id": "errors",
+     "label": "Error types: what each one means, what to do, and who acts at each escalation level",
+     "type": "table",
+     "req": true,
+     "default": {
+      "ml": [
+       {
+        "code": "INPUT_SCHEMA_INVALID",
+        "summary": "Input does not match the data contract",
+        "redemption": "Reject the record, log it, alert the source owner"
+       },
+       {
+        "code": "FEATURE_SOURCE_STALE",
+        "summary": "A feature source is older than its freshness limit",
+        "redemption": "Use the last valid features if allowed, else fall back"
+       },
+       {
+        "code": "MODEL_UNAVAILABLE",
+        "summary": "The model service does not answer",
+        "redemption": "Switch to the fallback path"
+       },
+       {
+        "code": "SCORE_OUT_OF_RANGE",
+        "summary": "The score is outside its valid range",
+        "redemption": "Discard the result and route to manual review"
+       },
+       {
+        "code": "DRIFT_CRITICAL",
+        "summary": "Input drift is above the critical level",
+        "redemption": "Open a retraining review"
+       }
+      ],
+      "genai": [
+       {
+        "code": "INPUT_BLOCKED",
+        "summary": "The request was blocked by the input guard",
+        "redemption": "Return the refusal message; no retry"
+       },
+       {
+        "code": "LLM_UNAVAILABLE",
+        "summary": "The model endpoint does not answer or times out",
+        "redemption": "Retry once, then use the fallback model or hand over"
+       },
+       {
+        "code": "TOOL_CALL_FAILED",
+        "summary": "A tool returned an error",
+        "redemption": "Retry if safe, else answer without the tool and say so"
+       },
+       {
+        "code": "OUTPUT_BLOCKED",
+        "summary": "The answer failed the output guard",
+        "redemption": "Regenerate once, then hand over to a person"
+       },
+       {
+        "code": "STEP_BUDGET_EXCEEDED",
+        "summary": "The agent hit its step limit",
+        "redemption": "Stop and return a controlled failure"
+       },
+       {
+        "code": "APPROVAL_TIMEOUT",
+        "summary": "A required human approval did not arrive in time",
+        "redemption": "Cancel the action and tell the user"
+       }
+      ]
+     },
+     "cover": [
+      "NIST MANAGE 4.3",
+      "ISO 42001 A.8.2",
+      "BP error-codes"
+     ],
+     "columns": [
+      {
+       "id": "error_id",
+       "label": "Error ID",
+       "type": "uuid",
+       "unique": true
+      },
+      {
+       "id": "code",
+       "label": "Code",
+       "unique": true
+      },
+      {
+       "id": "summary",
+       "label": "Short description"
+      },
+      {
+       "id": "severity",
+       "label": "Severity",
+       "type": "select",
+       "options": [
+        "Critical",
+        "High",
+        "Medium",
+        "Low"
+       ]
+      },
+      {
+       "id": "description",
+       "label": "Full description",
+       "type": "textarea"
+      },
+      {
+       "id": "detection",
+       "label": "How it is detected",
+       "type": "textarea"
+      },
+      {
+       "id": "user_message",
+       "label": "What the user or calling system sees"
+      },
+      {
+       "id": "redemption",
+       "label": "Redemption action",
+       "type": "textarea"
+      },
+      {
+       "id": "path",
+       "label": "Escalation path",
+       "type": "chain",
+       "max_steps": 5,
+       "min_steps": 2,
+       "from_columns": [
+        "owner",
+        "escalate_to",
+        "escalate_then"
+       ],
+       "from_after": [
+        "escalate_after",
+        "after"
+       ],
+       "step_columns": [
+        {
+         "id": "team",
+         "label": "Team",
+         "refs": [
+          "error_catalogue",
+          "teams"
+         ]
+        },
+        {
+         "id": "action",
+         "label": "What this team does",
+         "type": "textarea"
+        },
+        {
+         "id": "after",
+         "label": "Hands over to the next level after (e.g. 30 min)"
+        }
+       ]
+      },
+      {
+       "id": "escalation",
+       "label": "Escalation notes"
+      },
+      {
+       "id": "project_id",
+       "label": "Project ID",
+       "type": "project_id"
+      }
+     ]
+    },
+    {
+     "id": "teams",
+     "label": "Teams, contacts and their acceptance",
+     "type": "table",
+     "req": true,
+     "default": [],
+     "cover": [
+      "NIST GOVERN 2.1",
+      "ISO 42001 A.3.2",
+      "BP raci"
+     ],
+     "columns": [
+      {
+       "id": "team",
+       "label": "Team",
+       "unique": true
+      },
+      {
+       "id": "email",
+       "label": "Team email (shared mailbox or on-call address)",
+       "type": "email"
+      },
+      {
+       "id": "responsibility",
+       "label": "What this team is responsible for",
+       "type": "textarea"
+      },
+      {
+       "id": "coverage",
+       "label": "Hours covered (e.g. 24x7, Sun-Thu 09:00-17:00)"
+      },
+      {
+       "id": "acceptance",
+       "label": "Acceptance of its part of the catalogue",
+       "type": "select",
+       "options": [
+        "Accepted",
+        "Pending",
+        "Rejected"
+       ]
+      },
+      {
+       "id": "accepted_by",
+       "label": "Accepted by (name and role)",
+       "req_if": [
+        "acceptance",
+        [
+         "Accepted"
+        ]
+       ]
+      },
+      {
+       "id": "accepted_on",
+       "label": "Accepted on",
+       "type": "date",
+       "req_if": [
+        "acceptance",
+        [
+         "Accepted"
+        ]
+       ]
+      },
+      {
+       "id": "evidence",
+       "label": "Acceptance evidence (approval record, email reference or file path)",
+       "req_if": [
+        "acceptance",
+        [
+         "Accepted"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "error_handling_ref",
+     "label": "Where the error handling lives in the code",
+     "type": "text",
+     "cover": [
+      "NIST MANAGE 4.3",
+      "ISO 42001 A.8.2",
+      "BP error-codes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2_signoff",
+   "part": "part_b_production",
+   "gate": "G2",
+   "title": "G2 · Production sign-off",
+   "owner": [
+    "eng",
+    "governance"
+   ],
+   "fields": [
+    {
+     "id": "signoff",
+     "label": "Sign-off",
+     "type": "table",
+     "req": true,
+     "default": {
+      "ml": [
+       {
+        "role": "Engineering owner"
+       },
+       {
+        "role": "Business owner"
+       },
+       {
+        "role": "AI governance"
+       },
+       {
+        "role": "Legal (high-risk / personal data)"
+       }
+      ],
+      "genai": [
+       {
+        "role": "Engineering owner"
+       },
+       {
+        "role": "Business owner"
+       },
+       {
+        "role": "Security (red team)"
+       },
+       {
+        "role": "AI governance"
+       },
+       {
+        "role": "Legal / DPO"
+       }
+      ]
+     },
+     "cover": [
+      "NIST GOVERN 2.1",
+      "NIST MANAGE 1.1",
+      "ISO 42001 A.3.2",
+      "BP four-eyes"
+     ],
+     "columns": [
+      {
+       "id": "role",
+       "label": "Role"
+      },
+      {
+       "id": "name",
+       "label": "Name"
+      },
+      {
+       "id": "decision",
+       "label": "Decision",
+       "type": "select",
+       "options": [
+        "Ready",
+        "Accepted",
+        "Rejected"
+       ]
+      },
+      {
+       "id": "date",
+       "label": "Date",
+       "type": "date"
+      },
+      {
+       "id": "evidence",
+       "label": "Evidence of the sign-off (link to the signed electronic version or approval record, or the path or reference of the email)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "service",
+   "part": "part_c_support",
+   "gate": "G3",
+   "title": "Service summary",
+   "owner": [
+    "eng",
+    "support"
+   ],
+   "fields": [
+    {
+     "id": "summary",
+     "label": "What it does and must never do (non-technical)",
+     "type": "textarea",
+     "req": true,
+     "cover": [
+      "NIST MAP 3.3",
+      "ISO 42001 A.8.2",
+      "BP runbook"
+     ]
+    },
+    {
+     "id": "endpoints",
+     "label": "Schedules / endpoints / channels",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "NIST MANAGE 4.1",
+      "ISO 42001 A.6.2.6",
+      "BP runbook"
+     ]
+    },
+    {
+     "id": "dashboards",
+     "label": "Dashboards",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "NIST MANAGE 4.1",
+      "ISO 42001 A.6.2.6",
+      "BP runbook"
+     ]
+    },
+    {
+     "id": "runbook_url",
+     "label": "Runbook URL",
+     "type": "url",
+     "req": true,
+     "cover": [
+      "NIST MANAGE 4.1",
+      "ISO 42001 A.6.2.6",
+      "BP runbook"
+     ]
+    },
+    {
+     "id": "oncall",
+     "label": "On-call rota and hours",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "NIST MANAGE 4.1",
+      "ISO 42001 A.3.2",
+      "BP runbook"
+     ]
+    },
+    {
+     "id": "provider_status",
+     "label": "Model provider status page / support contact",
+     "type": "text",
+     "forms": [
+      "genai"
+     ],
+     "cover": [
+      "NIST MANAGE 3.1",
+      "ISO 42001 A.10.3",
+      "BP runbook"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alerts",
+   "part": "part_c_support",
+   "gate": "G3",
+   "title": "Alert → action matrix",
+   "owner": [
+    "eng",
+    "support"
+   ],
+   "fields": [
+    {
+     "id": "matrix",
+     "label": "Alerts",
+     "type": "table",
+     "req": true,
+     "default": {
+      "ml": [
+       {
+        "alert": "Pipeline failed / no output",
+        "first_action": "Re-run per runbook",
+        "escalate": "Engineering"
+       },
+       {
+        "alert": "Drift critical",
+        "first_action": "Open retraining-review ticket",
+        "escalate": "DS owner"
+       },
+       {
+        "alert": "Fairness gap critical",
+        "first_action": "Open potential-incident ticket",
+        "escalate": "AI governance + Legal",
+        "within": "Same day"
+       },
+       {
+        "alert": "Endpoint down / latency breach",
+        "first_action": "Switch to fallback",
+        "escalate": "Engineering"
+       },
+       {
+        "alert": "Complaint about an AI decision",
+        "first_action": "Route to human reviewer",
+        "escalate": "Business owner"
+       }
+      ],
+      "genai": [
+       {
+        "alert": "LLM provider outage",
+        "first_action": "Fail over / handover mode",
+        "escalate": "Engineering"
+       },
+       {
+        "alert": "Tool anomaly (amounts, volume)",
+        "first_action": "Freeze tool via kill switch",
+        "escalate": "Engineering + Business",
+        "within": "Immediately"
+       },
+       {
+        "alert": "Injection / jailbreak spike",
+        "first_action": "Review samples, tighten guard per runbook",
+        "escalate": "Security"
+       },
+       {
+        "alert": "Quality drop",
+        "first_action": "Roll back to last good config",
+        "escalate": "AI owner"
+       },
+       {
+        "alert": "Harmful / wrong answer reported",
+        "first_action": "Capture session ID, preserve logs",
+        "escalate": "AI governance (+ Legal)",
+        "within": "Same day"
+       },
+       {
+        "alert": "Cost budget breach",
+        "first_action": "Throttle per runbook",
+        "escalate": "Engineering"
+       }
+      ]
+     },
+     "cover": [
+      "NIST MANAGE 4.1",
+      "ISO 42001 A.6.2.6",
+      "BP sre-slo"
+     ],
+     "columns": [
+      {
+       "id": "alert",
+       "label": "Alert"
+      },
+      {
+       "id": "severity",
+       "label": "Severity",
+       "type": "select",
+       "options": [
+        "P1",
+        "P2",
+        "P3"
+       ]
+      },
+      {
+       "id": "first_action",
+       "label": "First action (support)"
+      },
+      {
+       "id": "escalate",
+       "label": "Escalate to"
+      },
+      {
+       "id": "within",
+       "label": "Within"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "incident",
+   "part": "part_c_support",
+   "gate": "G3",
+   "title": "Incident handling",
+   "owner": [
+    "eng",
+    "support",
+    "governance"
+   ],
+   "fields": [
+    {
+     "id": "procedure",
+     "label": "Procedure",
+     "type": "textarea",
+     "req": true,
+     "default": "Open the ticket immediately and record the awareness time. Preserve logs and the model / config version; no changes before investigation sign-off (approved rollback excepted). High-risk serious incidents: reporting clock 15 days standard, 10 days death, 2 days widespread infringement or critical infrastructure — Legal decides. Data leak: GDPR breach process (72 hours to authority).",
+     "cover": [
+      "AIA 73",
+      "GDPR 33",
+      "NIST GOVERN 4.3",
+      "NIST MANAGE 4.3",
+      "ISO 42001 A.8.4",
+      "BP itil-incident"
+     ]
+    },
+    {
+     "id": "legal_contact",
+     "label": "Legal contact",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "AIA 73",
+      "NIST GOVERN 4.3",
+      "NIST MANAGE 4.3",
+      "ISO 42001 A.3.2",
+      "BP itil-incident"
+     ]
+    },
+    {
+     "id": "corrective_actions",
+     "label": "Corrective actions and who is told (high-risk)",
+     "type": "textarea",
+     "req_if": [
+      "regulatory.risk_tier",
+      [
+       "high"
+      ]
+     ],
+     "cover": [
+      "AIA 20",
+      "NIST GOVERN 4.3",
+      "NIST MANAGE 4.3",
+      "ISO 42001 A.8.3",
+      "BP itil-incident"
+     ]
+    },
+    {
+     "id": "dpo_contact",
+     "label": "DPO contact",
+     "type": "text",
+     "cover": [
+      "GDPR 33",
+      "GDPR 37",
+      "NIST GOVERN 4.3",
+      "NIST MANAGE 4.3",
+      "ISO 42001 A.3.2",
+      "BP itil-incident"
+     ]
+    },
+    {
+     "id": "incidents",
+     "label": "Incident register",
+     "type": "table",
+     "cover": [
+      "AIA 73",
+      "NIST GOVERN 4.3",
+      "NIST MANAGE 4.3",
+      "ISO 42001 A.8.4",
+      "ISO 42001 A.8.3",
+      "BP itil-incident"
+     ],
+     "columns": [
+      {
+       "id": "id",
+       "label": "ID"
+      },
+      {
+       "id": "title",
+       "label": "Incident"
+      },
+      {
+       "id": "severity",
+       "label": "Severity",
+       "type": "select",
+       "options": [
+        "sev1",
+        "sev2",
+        "sev3",
+        "sev4"
+       ]
+      },
+      {
+       "id": "status",
+       "label": "Status",
+       "type": "select",
+       "options": [
+        "open",
+        "mitigated",
+        "closed"
+       ]
+      },
+      {
+       "id": "detected",
+       "label": "Detected",
+       "type": "date"
+      },
+      {
+       "id": "aware_on",
+       "label": "Aware on (starts the Art. 73 clock)",
+       "type": "date",
+       "req_if": [
+        "serious",
+        [
+         "yes"
+        ]
+       ]
+      },
+      {
+       "id": "closed",
+       "label": "Closed",
+       "type": "date"
+      },
+      {
+       "id": "components",
+       "label": "Components"
+      },
+      {
+       "id": "trace_ids",
+       "label": "Trace IDs"
+      },
+      {
+       "id": "serious",
+       "label": "Serious incident (AI Act Art. 3(49))?",
+       "type": "select",
+       "options": [
+        "yes",
+        "no",
+        "assessing"
+       ]
+      },
+      {
+       "id": "serious_kind",
+       "label": "Kind (sets the reporting clock)",
+       "type": "select",
+       "options": [
+        "general",
+        "widespread",
+        "death"
+       ],
+       "req_if": [
+        "serious",
+        [
+         "yes"
+        ]
+       ]
+      },
+      {
+       "id": "reported_to",
+       "label": "Reported to (market surveillance authority)",
+       "req_if": [
+        "serious",
+        [
+         "yes"
+        ]
+       ]
+      },
+      {
+       "id": "reported_on",
+       "label": "Reported on",
+       "type": "date",
+       "req_if": [
+        "serious",
+        [
+         "yes"
+        ]
+       ]
+      },
+      {
+       "id": "summary",
+       "label": "Summary"
+      },
+      {
+       "id": "root_cause",
+       "label": "Root cause"
+      },
+      {
+       "id": "remediation",
+       "label": "Remediation (separate with ;)",
+       "req_if": [
+        "status",
+        [
+         "closed"
+        ]
+       ]
+      },
+      {
+       "id": "eval_cases_added",
+       "label": "Evaluation cases added"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "changes",
+   "part": "part_c_support",
+   "gate": "G3",
+   "title": "Change management",
+   "owner": [
+    "eng",
+    "support"
+   ],
+   "fields": [
+    {
+     "id": "rules",
+     "label": "Change rules",
+     "type": "table",
+     "req": true,
+     "default": {
+      "ml": [
+       {
+        "change": "Retrain on new data (same features, same purpose)",
+        "approvers": "DS + Eng",
+        "regate": "Yes"
+       },
+       {
+        "change": "New features / algorithm",
+        "approvers": "DS + Eng + Governance",
+        "regate": "Yes + substantial-modification check"
+       },
+       {
+        "change": "Threshold change",
+        "approvers": "Business + Governance",
+        "regate": "Yes"
+       },
+       {
+        "change": "New use / purpose",
+        "approvers": "Legal",
+        "regate": "Restart at G1"
+       }
+      ],
+      "genai": [
+       {
+        "change": "Prompt edit",
+        "approvers": "AI owner + Eng",
+        "regate": "Yes"
+       },
+       {
+        "change": "Model / provider version change",
+        "approvers": "AI owner + Eng + Governance",
+        "regate": "Yes + full regression"
+       },
+       {
+        "change": "Knowledge base refresh (routine)",
+        "approvers": "Content owner",
+        "regate": "Automated evals"
+       },
+       {
+        "change": "New tool or higher limits",
+        "approvers": "Business + Governance + Security",
+        "regate": "Yes + red team"
+       },
+       {
+        "change": "New channel / user group / purpose",
+        "approvers": "Legal",
+        "regate": "Restart at G1"
+       }
+      ]
+     },
+     "cover": [
+      "AIA 43(4)",
+      "NIST MANAGE 4.2",
+      "ISO 42001 A.6.1.3",
+      "BP itil-change"
+     ],
+     "columns": [
+      {
+       "id": "change",
+       "label": "Change"
+      },
+      {
+       "id": "approvers",
+       "label": "Who approves"
+      },
+      {
+       "id": "regate",
+       "label": "Re-run gate?"
+      },
+      {
+       "id": "substantial",
+       "label": "Substantial modification?",
+       "type": "select",
+       "options": [
+        "No",
+        "Yes — new conformity assessment",
+        "Assess each time"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "predetermined_changes",
+     "label": "Changes pre-determined at the conformity assessment",
+     "type": "textarea",
+     "req_if": [
+      "regulatory.risk_tier",
+      [
+       "high"
+      ]
+     ],
+     "cover": [
+      "AIA 43(4)",
+      "AIA Annex IV 2(f)",
+      "NIST MANAGE 4.2",
+      "ISO 42001 A.6.1.3"
+     ]
+    },
+    {
+     "id": "known_issues",
+     "label": "Known issues and limitations",
+     "type": "textarea",
+     "cover": [
+      "NIST MAP 2.2",
+      "ISO 42001 A.8.2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "post_market_monitoring",
+   "part": "part_c_support",
+   "gate": "G3",
+   "title": "Post-market monitoring",
+   "owner": [
+    "support",
+    "governance"
+   ],
+   "fields": [
+    {
+     "id": "pmm_owner",
+     "label": "Who reviews how the system performs in use",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "AIA 72(1)",
+      "NIST GOVERN 2.1",
+      "NIST MANAGE 4.1",
+      "ISO 42001 A.3.2"
+     ]
+    },
+    {
+     "id": "pmm_cadence",
+     "label": "Review cadence",
+     "type": "select",
+     "req": true,
+     "options": [
+      "monthly",
+      "quarterly",
+      "half-yearly",
+      "annual"
+     ],
+     "cover": [
+      "AIA 72(2)",
+      "NIST MANAGE 4.1",
+      "NIST MEASURE 3.1",
+      "ISO 42001 A.6.2.6"
+     ]
+    },
+    {
+     "id": "pmm_feedback",
+     "label": "How users and affected people can report problems",
+     "type": "text",
+     "req": true,
+     "cover": [
+      "AIA 72(2)",
+      "NIST MEASURE 3.3",
+      "NIST GOVERN 5.1",
+      "ISO 42001 A.3.3"
+     ]
+    },
+    {
+     "id": "pmm_plan_url",
+     "label": "Post-market monitoring plan (high-risk)",
+     "type": "url",
+     "req_if": [
+      "regulatory.risk_tier",
+      [
+       "high"
+      ]
+     ],
+     "cover": [
+      "AIA 72(3)",
+      "NIST MANAGE 4.1",
+      "NIST MEASURE 3.1",
+      "ISO 42001 A.6.2.6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "decommission",
+   "part": "part_c_support",
+   "gate": "G3",
+   "title": "Decommissioning",
+   "owner": [
+    "eng",
+    "support"
+   ],
+   "fields": [
+    {
+     "id": "plan",
+     "label": "How the system is switched off or replaced safely",
+     "type": "textarea",
+     "req": true,
+     "cover": [
+      "NIST GOVERN 1.7",
+      "NIST MANAGE 2.4",
+      "ISO 42001 A.6.2.6"
+     ]
+    },
+    {
+     "id": "data_retention",
+     "label": "What happens to data, logs and models at retirement",
+     "type": "textarea",
+     "cover": [
+      "GDPR 5",
+      "NIST GOVERN 1.7",
+      "NIST MANAGE 2.4",
+      "ISO 42001 A.7.2"
+     ]
+    },
+    {
+     "id": "user_notice",
+     "label": "Who is told when it is retired",
+     "type": "text",
+     "cover": [
+      "NIST GOVERN 1.7",
+      "NIST MANAGE 2.4",
+      "ISO 42001 A.8.5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3_signoff",
+   "part": "part_c_support",
+   "gate": "G3",
+   "title": "G3 · Support acceptance",
+   "owner": [
+    "eng",
+    "support"
+   ],
+   "fields": [
+    {
+     "id": "acceptance",
+     "label": "Acceptance checks",
+     "type": "checks",
+     "req": true,
+     "options": [
+      "Runbook walked through",
+      "Alerts tested to the support channel",
+      "Access granted (dashboards, masked logs)",
+      "Fallback / kill-switch drill done with support",
+      "Approval-queue roles assigned"
+     ],
+     "cover": [
+      "NIST GOVERN 2.1",
+      "ISO 42001 A.6.2.6",
+      "BP dod"
+     ]
+    },
+    {
+     "id": "signoff",
+     "label": "Sign-off",
+     "type": "table",
+     "req": true,
+     "default": [
+      {
+       "role": "Engineering owner"
+      },
+      {
+       "role": "Support owner"
+      }
+     ],
+     "cover": [
+      "NIST GOVERN 2.1",
+      "ISO 42001 A.3.2",
+      "BP four-eyes"
+     ],
+     "columns": [
+      {
+       "id": "role",
+       "label": "Role"
+      },
+      {
+       "id": "name",
+       "label": "Name"
+      },
+      {
+       "id": "decision",
+       "label": "Decision",
+       "type": "select",
+       "options": [
+        "Handed over",
+        "Accepted",
+        "Rejected"
+       ]
+      },
+      {
+       "id": "date",
+       "label": "Date",
+       "type": "date"
+      },
+      {
+       "id": "evidence",
+       "label": "Evidence of the sign-off (link to the signed electronic version or approval record, or the path or reference of the email)"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
