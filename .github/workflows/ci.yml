@@ -118,12 +118,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Start MinIO and SeaweedFS
+      - name: Start SeaweedFS and MinIO
+        # MinIO no longer publishes images on Docker Hub: use its Quay image, or else its release binary
         run: |
-          docker run -d --name minio -p 9000:9000 -e MINIO_ROOT_USER=raitest -e MINIO_ROOT_PASSWORD=raitest-secret \
-            minio/minio:RELEASE.2025-04-22T22-12-26Z server /data
           docker run -d --name seaweedfs -p 8333:8333 -e AWS_ACCESS_KEY_ID=raitest -e AWS_SECRET_ACCESS_KEY=raitest-secret \
             chrislusf/seaweedfs:4.57 server -s3 -dir=/data
+          MINIO=RELEASE.2025-04-22T22-12-26Z
+          if docker pull -q quay.io/minio/minio:$MINIO; then
+            docker run -d --name minio -p 9000:9000 -e MINIO_ROOT_USER=raitest -e MINIO_ROOT_PASSWORD=raitest-secret \
+              quay.io/minio/minio:$MINIO server /data
+          else
+            curl -fsSL -o /tmp/minio https://dl.min.io/server/minio/release/linux-amd64/archive/minio.$MINIO
+            chmod +x /tmp/minio && mkdir -p /tmp/minio-data
+            MINIO_ROOT_USER=raitest MINIO_ROOT_PASSWORD=raitest-secret nohup /tmp/minio server /tmp/minio-data \
+              --address :9000 > /tmp/minio.log 2>&1 &
+          fi
       - name: Install with the recorder and both backends
         run: python -m pip install ".[test,recorder,kafka,valkey]" "moto[server]"
       - name: Wait for the object stores
@@ -132,7 +141,7 @@ jobs:
             curl -sf http://localhost:9000/minio/health/live >/dev/null && curl -s -o /dev/null http://localhost:8333/ && exit 0
             sleep 1
           done
-          docker logs minio | tail -20; docker logs seaweedfs | tail -40
+          (docker logs minio || cat /tmp/minio.log) 2>&1 | tail -20; docker logs seaweedfs 2>&1 | tail -40
           exit 1
       - name: Recorder on a folder, moto, MinIO, SeaweedFS, Valkey and Kafka
         env:
@@ -148,5 +157,5 @@ jobs:
       - name: Store logs
         if: failure()
         run: |
-          docker logs minio | tail -50
-          docker logs seaweedfs | tail -100
+          (docker logs minio || cat /tmp/minio.log) 2>&1 | tail -50
+          docker logs seaweedfs 2>&1 | tail -100
