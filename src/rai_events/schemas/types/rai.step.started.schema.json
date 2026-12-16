@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rai:schema:rai.step.started:1.0.0",
+  "title": "rai.step.started data",
+  "type": "object",
+  "required": [
+    "step_id",
+    "name"
+  ],
+  "properties": {
+    "step_id": {},
+    "name": {}
+  },
+  "additionalProperties": true,
+  "x-stage": "experiment",
+  "x-evidenceclass": "operational",
+  "x-status": "N",
+  "x-origin": "docs/plan/events.md part 6"
+}

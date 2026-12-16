@@ -214,7 +214,7 @@ def parse(md: str) -> dict[str, dict]:
                 continue
             if sub.startswith("recorder"):
                 status, fields, cls_cell = cells[1], cells[2], cells[3]
-            elif sub == "Added for coverage":
+            elif sub in ("Added for coverage", "Added for the SDK"):
                 status, fields, cls_cell = "N", cells[3], cells[4]
             else:
                 status, fields, cls_cell = cells[1], cells[3], cells[4]
@@ -226,7 +226,7 @@ def parse(md: str) -> dict[str, dict]:
                     stage = "change" if t.startswith("rai.change.") else "retirement"
                 elif sub.startswith("recorder"):
                     stage = "platform" if status == "N" else "governance"
-                elif sub == "Added for coverage":
+                elif sub in ("Added for coverage", "Added for the SDK"):
                     stage = cells[1]
                 else:
                     stage = sub

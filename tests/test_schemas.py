@@ -9,9 +9,9 @@ from rai_events.envelope import STAGES, EVIDENCE_CLASSES, SchemaStore, check, co
 
 def test_catalog_has_every_type_from_the_plan():
     s = store()
-    assert len(s.types()) == 234
+    assert len(s.types()) == 239
     statuses = [s.info(t)["status"] for t in s.types()]
-    assert statuses.count("E") == 28 and statuses.count("N") == 206
+    assert statuses.count("E") == 28 and statuses.count("N") == 211
     for t in s.types():
         info = s.info(t)
         assert info["stage"] in STAGES and info["evidenceclass"] in EVIDENCE_CLASSES, t

@@ -272,6 +272,12 @@
       "evidenceclass": "governance",
       "status": "N"
     },
+    "rai.evaluation.failed": {
+      "version": "1.0.0",
+      "stage": "evaluation",
+      "evidenceclass": "operational",
+      "status": "N"
+    },
     "rai.evaluation.judge_calibrated": {
       "version": "1.0.0",
       "stage": "evaluation",
@@ -375,6 +381,12 @@
       "status": "N"
     },
     "rai.experiment.completed": {
+      "version": "1.0.0",
+      "stage": "experiment",
+      "evidenceclass": "operational",
+      "status": "N"
+    },
+    "rai.experiment.failed": {
       "version": "1.0.0",
       "stage": "experiment",
       "evidenceclass": "operational",
@@ -1266,6 +1278,24 @@
       "version": "1.0.0",
       "stage": "security",
       "evidenceclass": "security",
+      "status": "N"
+    },
+    "rai.step.completed": {
+      "version": "1.0.0",
+      "stage": "experiment",
+      "evidenceclass": "operational",
+      "status": "N"
+    },
+    "rai.step.failed": {
+      "version": "1.0.0",
+      "stage": "experiment",
+      "evidenceclass": "operational",
+      "status": "N"
+    },
+    "rai.step.started": {
+      "version": "1.0.0",
+      "stage": "experiment",
+      "evidenceclass": "operational",
       "status": "N"
     },
     "rai.system.changed": {
