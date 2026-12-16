@@ -3,9 +3,9 @@
 Universal responsible AI (RAI) events: every step of an AI system's life, from the first idea to retirement, recorded
 as a standard CloudEvents event and kept as tamper-evident evidence.
 
-**Status: plan approved; phase 1 (envelope, schemas, validator, file, memory and HTTP backends, SDK, CLI), phase 2
-(a class for every handover input), phase 3 (Kafka and Valkey backends, backend contract) and phase 4 (decorators,
-steps, controls in code, Jupyter) merged; phase 5 (evidence recorder, chains, anchors, `verify`) in review.** One pull request per phase.
+**Status: plan approved; phases 1 to 5 (envelope and schemas, a class for every handover input, Kafka and Valkey,
+decorators and Jupyter, the evidence recorder) merged here; phase 6 (governance) merged in the RAI server; phase 7
+(control rules and the evaluator) in review.** One pull request per phase.
 
 ## Try phase 1
 
@@ -265,9 +265,46 @@ CI kills the recorder with `SIGKILL` in the middle of a segment and restarts it,
 over the file bus, Valkey and Kafka: every event is recorded exactly once and the chain verifies. MinIO no longer
 publishes community images or binaries, so CI and the compose file build its last open-source commit (Feb 2026).
 
+## Try phase 7: control rules and the evaluator
+
+```bash
+pip install "rai-events[evaluator]"
+rai-events controls check                       # the starter rules, and that every field they read exists
+rai-events controls eval --events run.ndjson --context context.json --fail-on fail
+rai-events evaluator                            # a consumer: reads the bus, sends rai.control.evaluated
+```
+
+A control rule says where the expected value comes from (usually the handover), where the observed value comes from
+(an event field, an aggregate over a window, or a `rai.control.observed` value) and the comparison, in the RAI server's
+safe expression language:
+
+```yaml
+- id: CTRL-FAIR-001
+  expected: handover:evaluation.fairness[*].threshold          # the limit the team declared, per group
+  observed: event:rai.evaluation.completed.data.fairness[*].value
+  match_by: group
+  rule: observed <= expected
+  evidence: {events: [rai.evaluation.completed], max_age: P90D, files: [report]}
+  on_fail: {severity: high, block_gate: G2, open_risk: true}
+```
+
+Each verdict is `pass`, `fail`, `missing` (no evidence, or a limit that is not a number), `stale` (evidence older than
+`max_age`), `waived` (an approved exception, with the verdict underneath kept) or `not_applicable` (the rule's
+`applies` does not cover the system). The evaluator sends a new `rai.control.evaluated` only when the verdict, its
+inputs or its evidence change, and keeps its state in SQLite so a restart does not repeat itself. With
+`RAI_EVENTS_CONTROLS_URL` and `RAI_EVENTS_CONTROLS_TOKEN` it takes the approved rule set and each system's context
+(form, risk tier, handover values, exceptions) from the RAI server and posts the verdicts back; the server refuses to
+sign G2 while a rule that blocks G2 is failing or has no evidence. Without them it uses the starter catalog in
+`src/rai_events/controls/catalog/starter.yaml`.
+
+In a notebook, `rai.controls(context=...)` evaluates the events the session just sent and shows the verdicts as a table.
+
+CI runs `rai-events controls check` and `tests/test_controls_coverage.py`: a rule that names an event type, an event
+field or a handover input that does not exist fails the build.
+
 ## Build order
 
-Each phase is one pull request with tests. Nothing is merged, tagged or released without your yes.
+Each phase is one pull request with tests, merged once CI passes. Nothing is tagged or released without your yes.
 
 | Phase | Delivers | Done when |
 |---|---|---|
